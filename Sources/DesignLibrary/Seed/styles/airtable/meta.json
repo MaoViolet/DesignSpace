@@ -1,0 +1,16 @@
+{
+  "name": "Airtable · 编辑工作台",
+  "slug": "airtable",
+  "platform": "web",
+  "palette": [
+    "#181D26",
+    "#AA2D00",
+    "#FCAB79",
+    "#F5E9D4",
+    "#A8D8C4"
+  ],
+  "license": "MIT · VoltAgent/awesome-design-md",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/airtable",
+  "subtitle": "深墨色文字、细分隔线和低饱和色块，适合组织工作信息。",
+  "isBuiltIn": true
+}
