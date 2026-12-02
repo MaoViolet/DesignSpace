@@ -1,11 +1,27 @@
 """Exercise the installed stdio server using Codex's real initialization envelope."""
+import base64
 import hashlib
 import json
 import os
 from pathlib import Path
 import subprocess
+import struct
 import sys
 import tempfile
+
+
+def save_from_browser(binary, env, capture):
+    origin = "chrome-extension://ihhbcpjoodemnhmdanhkppfpmbbdkfgb/"
+    payload = json.dumps({"id": "popup", "action": "save", "mode": "prototype",
+                          "capture": capture}).encode()
+    process = subprocess.run(
+        [binary, "--browser-host", origin], env=env,
+        input=struct.pack("<I", len(payload)) + payload,
+        stdout=subprocess.PIPE, check=True, timeout=10)
+    length, = struct.unpack("<I", process.stdout[:4])
+    assert length == len(process.stdout) - 4
+    reply = json.loads(process.stdout[4:])
+    assert reply["id"] == "popup" and "error" not in reply, reply
 
 
 def verify(binary, root):
@@ -45,7 +61,13 @@ def verify(binary, root):
             assert init["serverInfo"]["name"] == "designspec"
             send("notifications/initialized", {}, True)
             catalog = {item["name"]: item for item in send("tools/list", {})["tools"]}
-            assert len(catalog) == 12
+            assert len(catalog) == 19
+            for kind in ["component", "motion", "icon", "palette", "font"]:
+                assert info(tool("list_elements", {"kind":kind}))["count"] >= 1
+            assert info(tool("get_inspiration", {"site":"govuk-tables"}))["sourceURL"].startswith("https://")
+            assert info(tool("list_inspirations"))["count"] >= 1
+            assert info(tool("list_capture_tabs")) == []
+            tool("capture_webpage", {"tab":"missing"}, error=True)
             assert catalog["list_styles"]["annotations"]["readOnlyHint"]
             assert info(tool("list_styles", {"scope": "builtin", "platform": "web"}))["styles"][0]["slug"] == "airtable"
             card = info(tool("get_style", {"style": "airtable"}))
@@ -77,6 +99,19 @@ def verify(binary, root):
             assert info(tool("list_prototypes"))["prototypes"][0]["style"] == "airtable"
             rev = info(tool("revise_prototype", dict(args, instruction="修改标题")))
             assert Path(rev["draft_path"]).read_text() == html
+            new = info(tool("add_page", dict(args, title="订单详情")))
+            assert len(new["published_pages"]) == 1 and len(new["draft_pages"]) == 2
+            other = Path(new["new_page_path"])
+            assert not other.exists() and "draft_sha256" not in new
+            assert info(tool("add_page", dict(args, title="订单详情")))["new_page_path"] == str(other)
+            other.write_text('<!doctype html><html><body><a href="index.html">返回</a></body></html>')
+            unlinked = info(tool("get_prototype",args))["draft_sha256"]
+            tool("publish_prototype",dict(args,digest=unlinked,checks="缺少入口"),error=True)
+            assert Path(p["published_path"]).read_text() == html
+            Path(p["draft_path"]).write_text('<!doctype html><html><body><a href="'+other.name+'">详情</a></body></html>')
+            sha = info(tool("get_prototype",args))["draft_sha256"]
+            tool("publish_prototype",dict(args,digest=sha,checks="结构测试"))
+            assert len(info(tool("get_prototype",args))["published_pages"]) == 2
             doc = info(tool("create_doc", dict(args, scope="页面需求")))
             assert Path(doc["template_path"]).is_file()
             Path(doc["doc_path"]).write_text("# 范围\n\n支持查看列表。")
@@ -85,7 +120,36 @@ def verify(binary, root):
             Path(p["published_path"]).parent.rename(root / "removed-prototype")
             recovered = info(tool("get_doc", {"doc": doc["id"]}))
             assert recovered["doc_path"] == doc["doc_path"] and "prototype_issue" in recovered
-            print("Codex handshake, 11 compatible tools, draft publication, and invalid input checks passed.")
+            image = root / "mark.png"
+            image.write_bytes(base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGNQqfMnCTGMahjVMHw1AAD1oPEBvP3S8AAAAABJRU5ErkJggg=="))
+            image_card = info(tool("extract_style", {"file": str(image), "title": "绿色参考"}))
+            assert image_card["palette"] == "#247E4F"
+            image_draft = info(tool("import_prototype", {"file": str(image)}))
+            assert image_draft["state"] == "pending" and Path(image_draft["reference_files"]).is_file()
+            source = root / "reference.html"
+            source.write_text('<!doctype html><html><body style="color:#23352b"><img src="mark.png"></body></html>')
+            local_card = info(tool("extract_style", {"file": str(source)}))
+            assert "#23352B" in local_card["palette"]
+            imported = info(tool("import_prototype", {"file": str(source)}))
+            assert imported["state"] == "needs_resources" and imported["source_missing_resources"] == ["mark.png"]
+            capture = {"title": "完整网页", "url": "https://example.org/orders", "html": html,
+                       "colors": [], "fonts": [], "missing": [],
+                       "screenshot": "data:image/png;base64," + base64.b64encode(image.read_bytes()).decode()}
+            for title, missing in [("完整网页", []), ("网页缺图", ["订单状态图标"])]:
+                save_from_browser(binary, env, dict(capture, title=title, missing=missing))
+                found, = info(tool("list_prototypes", {"query": title}))["prototypes"]
+                saved = info(tool("get_prototype", {"prototype": found["id"]}))
+                preview = Path(saved["published_path"])
+                assert Path(saved["draft_path"]).read_text() == html
+                assert (preview.parent / "references/reference.png").read_bytes() == image.read_bytes()
+                assert "published_checks" not in saved
+                if missing:
+                    assert saved["state"] == "needs_resources" and not preview.exists()
+                    assert saved["source_missing_resources"] == missing and not saved["published_pages"]
+                else:
+                    assert saved["state"] == "ready" and preview.read_text() == html
+                    assert len(saved["published_pages"]) == 1
+            print("Passed: MCP handshake, 13 compatible tools, multipage publishing, local imports and native browser saves.")
         finally:
             server.stdin.close()
             try:

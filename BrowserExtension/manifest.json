@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "DesignSpec 本地设计参考",
+  "version": "0.2.0",
+  "description": "将选中的页面共享给本机 DesignSpec，保存设计快照与截图。",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApBuFlhXBpz8HSZmlS518EoRN0u5btoFpnZI131MbavmI2XLauN/NtAM+kpmMyi3BZ+gjUj1Qbl77SVhZkCcQGEj+i+WbB4CBto+KMovQ4DY+DYW9XQ6Sh/RXyoOfX1ottxNbrOr8s4imtnnZY1WjQcAK3DoBlWJpZ1cRNdwwuDHG+CUKl/QKxzQaeqRdidfUDHpZcArfpNoUu+jvYFBF10WTAPXiaCF+RmA2NkbBFXae06dH7oCThD5CssTF7o5sDrCj7e+n9ss4IqmJFTs6Q+v++Z5FdK9WuIf5aNQ67g/mmapz+r20qBaE00fYZHw0AOVLIsvD31KBZUPIAJwAgQIDAQAB",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "nativeMessaging",
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "DesignSpec 设计参考"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

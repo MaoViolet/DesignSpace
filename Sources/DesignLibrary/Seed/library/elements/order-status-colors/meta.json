@@ -1,0 +1,8 @@
+{
+  "name": "订单状态色",
+  "slug": "order-status-colors",
+  "kind": "palette",
+  "subtitle": "以文字和底色区分待处理、待复核与已完成，适合订单列表。",
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/library/elements/order-status-colors"
+}

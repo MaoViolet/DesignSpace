@@ -3,10 +3,11 @@ import Darwin
 import Foundation
 
 public enum CollectionKind: String, CaseIterable, Codable, Sendable {
-  case styles, elements, prototypes, docs, templates
+  case styles, elements, inspirations, prototypes, docs, templates
   public var folder: String {
     switch self {
     case .elements: "library/elements"
+    case .inspirations: "library/inspirations"
     case .templates: "doc-templates"
     default: rawValue
     }
@@ -15,6 +16,7 @@ public enum CollectionKind: String, CaseIterable, Codable, Sendable {
     switch self {
     case .styles: "风格卡"
     case .elements: "素材库"
+    case .inspirations: "灵感"
     case .prototypes: "原型"
     case .docs: "需求文档"
     case .templates: "文档模板"
@@ -38,6 +40,7 @@ public struct Metadata: Codable, Equatable, Sendable {
   public var template: String?
   public var prototype: String?
   public var references: [String]?
+  public var missingResources: [String]?
 }
 
 public struct Asset: Identifiable, Equatable, Sendable {
@@ -97,7 +100,7 @@ public struct Library: Sendable {
     }
   }
 
-  private func locked<T>(_ body: () throws -> T) throws -> T {
+  func locked<T>(_ body: () throws -> T) throws -> T {
     let descriptor = open(
       root.appendingPathComponent(".designspec.lock").path, O_CREAT | O_RDWR | O_NOFOLLOW, 0o600)
     guard descriptor >= 0 else { throw LibraryIssue("无法写入资产库 \(root.path)，请检查目录权限。") }
@@ -107,7 +110,7 @@ public struct Library: Sendable {
     return try body()
   }
 
-  private func checked(_ url: URL) throws -> URL {
+  func checked(_ url: URL) throws -> URL {
     let normalized = url.standardizedFileURL
     guard normalized.path.hasPrefix(root.path + "/") else { throw LibraryIssue("路径超出资产库。") }
     var node = normalized
@@ -131,7 +134,13 @@ public struct Library: Sendable {
     else {
       throw LibraryIssue("无效的资产文件名。")
     }
-    return try checked(folder(asset).appendingPathComponent(name))
+    let location = try folder(asset).appendingPathComponent(name)
+    if asset.collection == .prototypes, PrototypePage.isFilename(name),
+      (try? fm.destinationOfSymbolicLink(atPath: location.path)) == "published/" + name
+    {
+      return try checked(folder(asset).appendingPathComponent("published/" + name))
+    }
+    return try checked(location)
   }
 
   public func text(_ asset: Asset, _ name: String) throws -> String {
@@ -212,7 +221,10 @@ public struct Library: Sendable {
     return result
   }
 
-  private func create(_ collection: CollectionKind, _ meta: Metadata, references: [URL] = []) throws
+  func create(
+    _ collection: CollectionKind, _ meta: Metadata, references: [URL] = [],
+    populate: (URL) throws -> Void = { _ in }
+  ) throws
     -> Asset
   {
     let item = Asset(collection: collection, meta: meta)
@@ -239,6 +251,7 @@ public struct Library: Sendable {
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
     try encoder.encode(meta).write(to: stage.appendingPathComponent("meta.json"), options: .atomic)
+    try populate(stage)
     try fm.moveItem(at: stage, to: target)
     return item
   }
@@ -323,48 +336,4 @@ public struct Library: Sendable {
     return paths.sorted()
   }
 
-  public func publishedChecks(_ prototype: Asset) throws -> String? {
-    let page = try file(prototype, "index.html")
-    guard fm.fileExists(atPath: page.path) else { return nil }
-    let hash = try digest(Data(contentsOf: page))
-    let receipt = try file(prototype, ".checks/\(hash).txt")
-    guard fm.fileExists(atPath: receipt.path) else { return nil }
-    return try String(contentsOf: receipt, encoding: .utf8)
-  }
-
-  public func draftDigest(_ prototype: Asset) throws -> String? {
-    let url = try file(prototype, "draft/index.html")
-    guard fm.fileExists(atPath: url.path) else { return nil }
-    return try digest(Data(contentsOf: url))
-  }
-
-  private func digest(_ data: Data) -> String {
-    SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-  }
-
-  public func publish(_ prototype: Asset, expectedDigest: String, checks: String) throws {
-    try locked {
-      let work = try file(prototype, "draft/index.html")
-      let bytes = try Data(contentsOf: work)
-      guard digest(bytes) == expectedDigest,
-        !checks.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      else {
-        throw LibraryIssue("工作副本已变化或缺少检查结果，请重新验证。")
-      }
-      guard let html = String(data: bytes, encoding: .utf8) else {
-        throw LibraryIssue("HTML 需要 UTF-8 编码。")
-      }
-      let source = html.lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
-      guard source.hasPrefix("<!doctype html>"), source.contains("<html"), source.contains("<body"),
-        source.contains("</html>")
-      else { throw LibraryIssue("工作副本需要是完整 HTML 文档。原版仍可使用。") }
-      // Tie the receipt to the exact bytes. An interrupted publish leaves the prior page and receipt usable.
-      let receipt = try file(prototype, ".checks/\(expectedDigest).txt")
-      try fm.createDirectory(
-        at: receipt.deletingLastPathComponent(), withIntermediateDirectories: true)
-      try checks.write(to: receipt, atomically: true, encoding: .utf8)
-      try bytes.write(to: file(prototype, "index.html"), options: .atomic)
-      // Editors write the working file outside this lock. Preserve any edits made during publication.
-    }
-  }
 }

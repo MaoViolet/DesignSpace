@@ -7,6 +7,7 @@ extension CollectionKind {
     switch self {
     case .styles: "swatchpalette"
     case .elements: "square.grid.2x2"
+    case .inspirations: "bookmark"
     case .prototypes: "rectangle.3.group"
     case .docs, .templates: "doc.text"
     }
@@ -33,7 +34,9 @@ struct LibraryView: View {
     NavigationSplitView {
       List(selection: $collection) {
         Section("本地设计库") {
-          ForEach([CollectionKind.styles, .elements, .prototypes, .docs], id: \.self) { kind in
+          ForEach(
+            [CollectionKind.styles, .elements, .inspirations, .prototypes, .docs], id: \.self
+          ) { kind in
             Label(kind.label, systemImage: kind.symbol).tag(kind)
           }
         }
@@ -125,6 +128,7 @@ struct LibraryView: View {
       let names: [String]
       switch selected.collection {
       case .styles: names = ["preview.html", "DESIGN.md"]
+      case .inspirations: names = ["REFERENCE.md"]
       case .elements: names = ["preview.html", "ELEMENT.md"]
       case .prototypes: names = ["index.html"]
       case .docs: names = ["doc.md"]
@@ -153,12 +157,14 @@ private struct AssetDetail: View {
   @State private var confirmTrash = false
   @State private var bind = false
   @State private var content = ""
+  @State private var linkedPages: [String: String] = [:]
   @State private var issue = ""
   @State private var checks: String?
   private var filename: String {
     switch asset.collection {
     case .styles: showText ? "DESIGN.md" : "preview.html"
     case .elements: showText ? "ELEMENT.md" : "preview.html"
+    case .inspirations: "REFERENCE.md"
     case .prototypes: "index.html"
     case .docs: "doc.md"
     case .templates: "template.md"
@@ -198,6 +204,11 @@ private struct AssetDetail: View {
         }
         .labelsHidden().pickerStyle(.segmented).fixedSize()
       }
+      if asset.collection == .inspirations, let url = URL(string: asset.meta.sourceURL ?? ""),
+        ["https", "http"].contains(url.scheme)
+      {
+        Link("打开原站", destination: url)
+      }
       if asset.collection == .docs {
         if let id = asset.meta.prototype, let proto = try? library.find(.prototypes, id) {
           Button("打开关联原型 · \(proto.meta.name)") { openPrototype(id) }
@@ -215,7 +226,7 @@ private struct AssetDetail: View {
       if !issue.isEmpty {
         Text(issue).foregroundStyle(.secondary).textSelection(.enabled)
       } else {
-        OfflinePreview(html: content)
+        OfflinePreview(html: content, linkedPages: linkedPages)
       }
       Spacer(minLength: 0)
       HStack {
@@ -253,12 +264,24 @@ private struct AssetDetail: View {
 
   private func read() {
     do {
-      checks = asset.collection == .prototypes ? try library.publishedChecks(asset) : nil
+      if asset.collection == .prototypes {
+        let preview = try library.publishedPreview(asset)
+        checks = preview.checks
+        linkedPages = preview.html
+        if let home = preview.html["index.html"] {
+          content = home
+          issue = ""
+          return
+        }
+      }
       let url = try library.file(asset, filename)
       if !FileManager.default.fileExists(atPath: url.path) {
         issue =
           asset.collection == .prototypes
-          ? "等待生成并发布原型。可在 Codex 中按 ID 继续：\(asset.id)"
+          ? ((asset.meta.missingResources ?? []).isEmpty
+            ? "等待生成并发布原型。可在 Codex 中按 ID 继续：\(asset.id)"
+            : "待补资源：" + (asset.meta.missingResources ?? []).joined(separator: "、") + "。原型 ID："
+              + asset.id)
           : asset.collection == .docs ? "等待写入需求文档。可在 Codex 中按 ID 继续：\(asset.id)" : "当前资产没有此预览。"
         content = ""
       } else {

@@ -6,6 +6,7 @@ struct ConnectionView: View {
   @Environment(\.dismiss) private var dismiss
   @State private var message = ""
   @State private var busy = false
+  @State private var browser = "Chrome"
 
   private var server: URL {
     Bundle.main.executableURL!.deletingLastPathComponent().appendingPathComponent("designspec-mcp")
@@ -34,6 +35,25 @@ struct ConnectionView: View {
           message = "已复制。合并到 Codex 的 config.toml 后打开新会话。"
         }
         Button("检查配置") { run(add: false) }.disabled(busy)
+      }
+      Divider()
+      Text("浏览器采集").font(.headline)
+      HStack {
+        Picker("浏览器", selection: $browser) {
+          ForEach(["Chrome", "Edge", "Arc", "Chromium", "Ego"], id: \.self) { Text($0) }
+        }
+        Button("准备扩展") {
+          do {
+            try Library.installBrowserHost(
+              browser: browser, executable: server,
+              libraryRoot: library.root)
+            guard let folder = Bundle.main.url(forResource: "BrowserExtension", withExtension: nil)
+            else { throw LibraryIssue("安装缺少扩展。") }
+            NSWorkspace.shared.activateFileViewerSelecting([folder])
+            message =
+              "已登记本机连接。在浏览器扩展管理页开启开发者模式，选择「加载已解压的扩展」和刚显示的 BrowserExtension 文件夹。打开目标网页，点击扩展即可共享、保存或提取。"
+          } catch { message = error.localizedDescription }
+        }
       }
       if !message.isEmpty { Text(message).textSelection(.enabled) }
       Text("资产目录　\(library.root.path)").font(.caption).foregroundStyle(.secondary)

@@ -1,6 +1,6 @@
 # DesignSpec
 
-本机 macOS 设计资产库。SwiftUI App 和 stdio MCP 读取同一份风格、元素、HTML 原型与 Markdown 文档。第一版支持 Codex 查参考后直接修改当前项目，或将设计交付为库内原型。
+本机 macOS 设计资产库。把需要改的界面告诉 Codex，它可以结合项目里的字段、组件和操作查找设计参考，再按你的选择直接改项目或先做独立原型。SwiftUI App 和 MCP 共用本地文件，可以打开同一份原型、风格卡或关联需求文档。
 
 ## 本地安装
 
@@ -17,9 +17,23 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 - 在 Codex 指定现有界面，根据真实页面信息选参考，并选择「直接改项目」或「先做独立原型」。
 - 在 App 里新建原型可添加本地图片、HTML 及混搭要求。创建后将已复制的指令发给 Codex，按同一 ID 继续。
-- 独立原型写入工作副本。先记录 `get_prototype` 返回的内容摘要，离线操作通过后用 `publish_prototype` 提交该摘要和检查结果。若 Codex 的写入范围只有当前项目，可以授予返回的草稿目录写入权限，按原 ID 继续。App 展示正式版本。PRD 按关联模板写入 doc.md。
-- 当前兼容工具为首周的 11 项。加页、浏览器扩展、旧库迁移和模型 Key 等后续功能见[开发任务](docs/tickets.md)。
+- 给已有原型加详情页时，Codex 用 `add_page` 取得新页的工作路径，在 `draft/` 中补上首页入口和返回链接。每页都是可离线打开的 HTML。中途退出可按同一原型 ID 续写。
+- Codex 先记录 `get_prototype` 返回的草稿摘要，断网验证页面往返和关键操作，再用 `publish_prototype` 提交摘要和实测结果。整组发布后可从 App 或原有的首页书签打开。若 Codex 只能写当前项目，可以授予草稿目录写入权限。关联 PRD 按模板写入 `doc.md`。
+
+## 从浏览器取参考
+
+1. 在 DesignSpec 的「连接 Codex」中选择实际使用的浏览器，点「准备扩展」。在该浏览器的扩展管理页开启开发者模式，选择「加载已解压的扩展」，选中 Finder 显示的 `BrowserExtension` 文件夹。命令行也可以准备，例如 `"$HOME/Applications/DesignSpec.app/Contents/MacOS/designspec-mcp" --prepare-browser Ego` 会显示同一文件夹的路径。
+2. 在目标网页点 DesignSpec 扩展。选择「提取风格」或「保存为原型」可单次入库。选择「共享此页给 Codex」则允许 Codex 再次读取该页，之后可以关掉弹窗、回到工作页。结束时在该页点「停止共享」。
+3. 在 Codex 说“参考已共享的打样复核页，为当前列表设计状态筛选”。Codex 用 `list_capture_tabs` 找到该页，用 `capture_webpage` 按标识采集，再用 `extract_style` 提取风格或 `import_prototype` 生成原型。后两项也接受指定的本地图片或 HTML 路径。
+
+采集的来源、可见区域截图和 HTML 快照保存在 `library/captures/<id>/`。保存为原型后，完整的网页快照可直接在 App 打开。图片导入后由 Codex 据图生成页面。缺失图片、字体或待重建的交互会列在原型的「待补资源」中。Codex 在草稿中处理每项缺失，离线复核后用 `resolved_resources` 随发布提交逐项处理结果。
+
+## MCP 工具
+
+共 19 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`。各项实测进度见[开发任务](docs/tickets.md)。
 
 ## 验证
 
-运行 `./scripts/test.sh` 执行 Swift 测试。安装后运行 `python3 Tests/stdio_smoke.py`，在临时库中检查真实协议握手、全部首版工具和失败恢复。首批 Airtable 风格规范来自 VoltAgent/awesome-design-md，许可和固定版本来源随风格卡提供。风格预览、表格元素和 PRD 模板为本项目示例。
+运行 `./scripts/test.sh` 执行 Swift 测试。安装后运行 `python3 Tests/stdio_smoke.py`，在临时库中验证 MCP 握手、13 项兼容工具、多页发布、文件导入和浏览器宿主收发。Ego 扩展按钮与真实页面授权另按 DS-08 验收。
+
+Airtable 风格规范来自 VoltAgent/awesome-design-md，许可和固定版本来源随卡提供。五类元素、风格预览、GOV.UK 表格灵感笔记和 PRD 模板为本项目示例。
