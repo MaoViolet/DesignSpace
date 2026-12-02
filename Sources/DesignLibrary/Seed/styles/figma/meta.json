@@ -1,0 +1,16 @@
+{
+  "name": "Figma · 图形工作室",
+  "slug": "figma",
+  "platform": "web",
+  "palette": [
+    "#000000",
+    "#DCEEB1",
+    "#C5B0F4",
+    "#EFD4D4",
+    "#F4ECD6"
+  ],
+  "license": "MIT · VoltAgent/awesome-design-md",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/figma",
+  "subtitle": "用大字号、黑白排版与明亮色块组织创意作品。",
+  "isBuiltIn": true
+}

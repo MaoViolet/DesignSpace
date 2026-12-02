@@ -106,7 +106,7 @@ struct LibraryTests {
     let invalid = library.root.appendingPathComponent("styles/incomplete")
     try FileManager.default.createDirectory(at: invalid, withIntermediateDirectories: false)
     let catalog = try library.scan(.styles)
-    #expect(catalog.assets.map(\.id) == ["airtable"])
+    #expect(Set(catalog.assets.map(\.id)) == ["airtable", "figma", "resend"])
     #expect(catalog.warnings.first?.contains("incomplete") == true)
     let card = try library.find(.styles, "airtable")
     try FileManager.default.removeItem(at: library.file(card, "DESIGN.md"))

@@ -1,0 +1,16 @@
+{
+  "name": "Resend · 开发者报告",
+  "slug": "resend",
+  "platform": "web",
+  "palette": [
+    "#000000",
+    "#FCFDFF",
+    "#464A4D",
+    "#FF801F",
+    "#FFC53D"
+  ],
+  "license": "MIT · VoltAgent/awesome-design-md",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/resend",
+  "subtitle": "深色画布、衬线标题与细线图表，适合技术产品和运行报告。",
+  "isBuiltIn": true
+}

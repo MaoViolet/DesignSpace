@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Form Studies · Graphic workshop</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #17151a; background: #c5b0f4; font: 500 15px -apple-system, sans-serif }
+    header, footer { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 15px 5%; background: #f4ecd6 }
+    header { border-bottom: 2px solid }
+    header strong { font-size: 18px; letter-spacing: -.05em }
+    main { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 5%; padding: 6% 5%; min-height: 46vw }
+    h1 { margin: 0; font-size: clamp(42px, 11.5vw, 128px); line-height: .88; font-weight: 600; letter-spacing: -.082em }
+    p { margin: 1.4em 0 0; font-size: clamp(13px, 2.25vw, 23px) }
+    figure { isolation: isolate; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); aspect-ratio: 1; background: #17151a }
+    figure i { display: block; position: relative; background: #dceeb1; border-radius: 100% 0 0 0 }
+    figure i::after { content: ""; position: absolute; inset: 51% 0 0 51%; border-radius: inherit; background: #17151a }
+    figure i:nth-child(2) { transform: rotate(90deg); background: #efd4d4 }
+    figure i:nth-child(3) { transform: rotate(-90deg); background: #efd4d4 }
+    figure i:nth-child(4) { transform: rotate(180deg) }
+    footer { border-top: 2px solid; font-size: 14px }
+  </style>
+</head>
+<body>
+  <header><strong>Formlab</strong><span>Graphic workshop</span></header>
+  <main>
+    <section><h1>Form<br>Studies</h1><p>A study in quarter circles.</p></section>
+    <figure role="img" aria-label="Four lime and pink quarter circles arranged into a ring"><i></i><i></i><i></i><i></i></figure>
+  </main>
+  <footer><span>Composition · Quarter turn</span><span>Print series</span></footer>
+</body>
+</html>

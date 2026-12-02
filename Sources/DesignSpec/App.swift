@@ -15,6 +15,7 @@ struct DesignSpecApp: App {
           description: Text(error.localizedDescription))
       }
     }
+    .windowStyle(.hiddenTitleBar)
     .defaultSize(width: 1140, height: 730)
   }
 }
