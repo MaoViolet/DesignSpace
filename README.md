@@ -34,6 +34,6 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 ## 验证
 
-运行 `./scripts/test.sh` 执行 Swift 测试。安装后运行 `python3 Tests/stdio_smoke.py`，在临时库中验证 MCP 握手、13 项兼容工具、多页发布、文件导入和浏览器宿主收发。Ego 扩展按钮与真实页面授权另按 DS-08 验收。
+运行 `./scripts/test.sh` 执行 Swift 测试。安装后运行 `python3 Tests/stdio_smoke.py`，在临时库中验证 MCP 握手、13 项兼容工具、多页发布、文件导入和浏览器宿主收发。在 macOS 上，Ego Lite 0.6.3.17 与 Chrome 共用本机连接登记。已在 Ego 实测关掉弹窗后从 Codex 采集指定的后台页，结果与限制见[浏览器验收记录](docs/tickets.md#ds-08--从浏览器或-codex-指定正确的页面)。
 
 Airtable 风格规范来自 VoltAgent/awesome-design-md，许可和固定版本来源随卡提供。五类元素、风格预览、GOV.UK 表格灵感笔记和 PRD 模板为本项目示例。

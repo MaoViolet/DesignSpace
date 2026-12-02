@@ -111,14 +111,16 @@ extension Library {
   public static func installBrowserHost(
     browser: String, executable: URL, libraryRoot: URL
   ) throws {
+    // Ego Lite on macOS discovers native hosts in Chrome's registry, including for its own profiles.
+    let registryBrowser = browser == "Ego" ? "Chrome" : browser
     let locations = [
       "Chrome": "Google/Chrome", "Edge": "Microsoft Edge", "Arc": "Arc/User Data",
-      "Chromium": "Chromium", "Ego": "Citro Labs/ego lite",
+      "Chromium": "Chromium",
     ]
-    guard let location = locations[browser] else { throw LibraryIssue("请选择支持的浏览器。") }
+    guard let location = locations[registryBrowser] else { throw LibraryIssue("请选择支持的浏览器。") }
     let support = try FileManager.default.url(
       for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true)
-    let launcher = support.appendingPathComponent("DesignSpec/Browser/" + browser + "/host")
+    let launcher = support.appendingPathComponent("DesignSpec/Browser/" + registryBrowser + "/host")
     try FileManager.default.createDirectory(
       at: launcher.deletingLastPathComponent(), withIntermediateDirectories: true)
     func quote(_ value: String) -> String {
