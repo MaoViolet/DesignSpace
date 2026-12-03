@@ -96,6 +96,9 @@ struct AssetDetail: View {
           Text("尚无交互验证记录").font(.caption).foregroundStyle(.secondary)
         }
       }
+      if !asset.meta.migrationNotes.isEmpty {
+        Text(asset.meta.migrationNotes.joined(separator: "\n")).font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
+      }
       if !issue.isEmpty {
         Text(issue).foregroundStyle(.secondary).textSelection(.enabled)
       } else {

@@ -10,8 +10,7 @@ public struct PrototypePage: Codable, Equatable, Sendable {
 
   static func isFilename(_ name: String) -> Bool {
     if name == "index.html" { return true }
-    return name.hasPrefix("page-") && name.hasSuffix(".html")
-      && UUID(uuidString: String(name.dropFirst(5).dropLast(5))) != nil
+    return name.wholeMatch(of: /page-[A-Za-z0-9_-]+\.html/) != nil
   }
 }
 

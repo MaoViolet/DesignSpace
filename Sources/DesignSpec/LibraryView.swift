@@ -70,6 +70,7 @@ struct LibraryView: View {
   @State private var errorText = ""
   @State private var catalogWarning = ""
   @State private var showConnection = false
+  @State private var showMigration = false
   @State private var creation: AssetCreation?
   @State private var version: Date?
   @State private var covers: [String: CoverFile] = [:]
@@ -118,6 +119,11 @@ struct LibraryView: View {
             showConnection = true
           } label: {
             sidebarLabel("连接 Codex", "link")
+          }
+          Button {
+            showMigration = true
+          } label: {
+            sidebarLabel("迁移旧资料库", "square.and.arrow.down")
           }
           Button {
             NSWorkspace.shared.open(library.root)
@@ -205,6 +211,7 @@ struct LibraryView: View {
     .ignoresSafeArea(.container, edges: .top)
     .frame(minWidth: 780, minHeight: 470)
     .sheet(isPresented: $showConnection) { ConnectionView(library: library) }
+    .sheet(isPresented: $showMigration, onDismiss: reload) { MigrationView(library: library) }
     .sheet(item: $creation) { request in
       CreateAssetView(
         library: library, document: request.collection == .docs,

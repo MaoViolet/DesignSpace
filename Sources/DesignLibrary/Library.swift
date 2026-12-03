@@ -42,6 +42,8 @@ public struct Metadata: Codable, Equatable, Sendable {
   public var prototype: String?
   public var references: [String]?
   public var missingResources: [String]?
+  public var migrationOrigin: MigrationOrigin?
+  var migrationPending: [String: String]?
 }
 
 public struct Asset: Identifiable, Equatable, Sendable {
@@ -366,6 +368,7 @@ public struct Library: Sendable {
       let url = try file(document, "meta.json")
       var data = try JSONDecoder().decode(Metadata.self, from: Data(contentsOf: url))
       data.prototype = prototype?.id
+      data.migrationPending?.removeValue(forKey: "prototype")
       let encoder = JSONEncoder()
       encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
       try encoder.encode(data).write(to: url, options: .atomic)

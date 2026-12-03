@@ -39,6 +39,8 @@ extension Library {
       meta.slug = UUID().uuidString.lowercased()
       meta.isBuiltIn = false
       meta.style = base.id
+      meta.migrationOrigin = nil
+      meta.migrationPending = nil
       var rules = try design ?? text(base, "DESIGN.md")
       guard !rules.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
         throw LibraryIssue("风格规范不能为空。")
@@ -158,6 +160,8 @@ extension Library {
           let changed = try JSONSerialization.jsonObject(with: JSONEncoder().encode(meta))
             as? [String: Any]
         {
+          fields.removeValue(forKey: "migrationOrigin")
+          fields.removeValue(forKey: "migrationPending")
           fields.merge(changed) { _, new in new }
           try JSONSerialization.data(
             withJSONObject: fields, options: [.prettyPrinted, .sortedKeys]

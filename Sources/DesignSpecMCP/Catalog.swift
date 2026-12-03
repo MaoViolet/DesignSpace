@@ -193,6 +193,9 @@ struct ToolService: Sendable {
     result["kind"] = asset.meta.kind
     result["subtitle"] = asset.meta.subtitle
     result["source_doc"] = asset.meta.sourceDocument
+    if !asset.meta.migrationNotes.isEmpty {
+      result["migration_notes"] = asset.meta.migrationNotes.joined(separator: "\n")
+    }
     switch asset.collection {
     case .styles: result["scope"] = asset.meta.isBuiltIn == true ? "builtin" : "mine"
     case .prototypes, .docs:

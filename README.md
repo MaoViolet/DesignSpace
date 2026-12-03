@@ -52,6 +52,12 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 采集的来源、可见区域截图和 HTML 快照保存在 `library/captures/<id>/`。保存为原型后，完整的网页快照可直接在 App 打开。图片导入后由 Codex 据图生成页面。缺失图片、字体或待重建的交互会列在原型的「待补资源」中。Codex 在草稿中处理每项缺失，离线复核后用 `resolved_resources` 随发布提交逐项处理结果。
 
+## 迁移旧资料库
+
+在侧栏底部打开「迁移旧资料库」。检查默认的 SpaceDesign 资料库，或选择其他库目录。无冲突的条目默认选中，冲突默认跳过。可按条目选择「保留两份」或「替换并备份原条目」。替换会保留目标标识，结果会列出原条目的备份路径。再次导入相同文件会显示「已导入」。
+
+风格、元素、站点参考、模板、多页原型和 Markdown 文档均在本地复制。导入后的关联使用旧库来源和标识匹配。缺少关联时，报告保留候选的源标识，补导缺项后会自动接回。可在 App 正常浏览已迁入的资产，也可用已有的 Codex 工具查回原型和关联文档。
+
 ## MCP 工具
 
 共 25 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style` 和 `create_template`。各项实测进度见[开发任务](docs/tickets.md)。
