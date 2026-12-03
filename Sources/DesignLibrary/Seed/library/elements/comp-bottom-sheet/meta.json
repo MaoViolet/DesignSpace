@@ -1,0 +1,9 @@
+{
+  "name": "底部弹出面板",
+  "slug": "comp-bottom-sheet",
+  "kind": "component",
+  "subtitle": "从屏幕底部选择导出格式。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

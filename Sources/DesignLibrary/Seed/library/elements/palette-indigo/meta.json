@@ -1,0 +1,15 @@
+{
+  "name": "靛蓝科技",
+  "slug": "palette-indigo",
+  "kind": "palette",
+  "subtitle": "在浅色工作台标出主操作与当前筛选。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例",
+  "palette": [
+    "#F2F4FF",
+    "#192250",
+    "#FFFFFF",
+    "#434FCA"
+  ]
+}

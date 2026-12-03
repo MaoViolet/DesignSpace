@@ -20,6 +20,28 @@ struct LibraryTests {
     #expect(try reopened.list(.styles, query: "figma").count == 1)
   }
 
+  @Test func previousElementExamplesAndLocalEditsSurviveTheCatalogUpgrade() throws {
+    let fm = FileManager.default
+    let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? fm.removeItem(at: root) }
+    let fixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+      .deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Examples/elements")
+    let parent = root.appendingPathComponent("library")
+    try fm.createDirectory(at: parent, withIntermediateDirectories: true)
+    try fm.copyItem(at: fixtures, to: parent.appendingPathComponent("elements"))
+    let edited = parent.appendingPathComponent("elements/status-list/ELEMENT.md")
+    try "我的筛选规则".write(to: edited, atomically: true, encoding: .utf8)
+    let oldMeta = parent.appendingPathComponent("elements/status-list/meta.json")
+    let current = try String(contentsOf: oldMeta, encoding: .utf8)
+    try current.replacingOccurrences(of: "Examples/elements", with: "Sources/DesignLibrary/Seed/library/elements")
+      .write(to: oldMeta, atomically: true, encoding: .utf8)
+    let library = try Library(root: root)
+    #expect(try library.find(.elements, "status-list").meta.sourceURL?.contains("Examples/elements/") == true)
+    #expect(try library.list(.elements).count == 83)
+    #expect(try library.list(.elements).first?.id == "motion-island-expand")
+    #expect(try library.text(library.find(.elements, "status-list"), "ELEMENT.md") == "我的筛选规则")
+  }
+
   @Test func draftCanResumeAndFailedRevisionKeepsOriginal() throws {
     let library = try temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }

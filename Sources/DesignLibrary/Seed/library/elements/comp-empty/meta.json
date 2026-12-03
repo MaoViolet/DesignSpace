@@ -1,0 +1,9 @@
+{
+  "name": "空状态",
+  "slug": "comp-empty",
+  "kind": "component",
+  "subtitle": "没有参考时展示添加第一项的入口。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

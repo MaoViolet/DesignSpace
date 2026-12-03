@@ -1,0 +1,15 @@
+{
+  "name": "Catppuccin 拿铁",
+  "slug": "palette-latte",
+  "kind": "palette",
+  "subtitle": "用柔和底色分隔编辑区，紫色标记选中项。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/catppuccin/palette",
+  "license": "原方案色值 · MIT",
+  "palette": [
+    "#EFF1F5",
+    "#4C4F69",
+    "#E6E9EF",
+    "#8839EF"
+  ]
+}

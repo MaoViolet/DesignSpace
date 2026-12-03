@@ -1,0 +1,9 @@
+{
+  "name": "订单确认卡",
+  "slug": "comp-order-summary",
+  "kind": "component",
+  "subtitle": "核对商品、数量和应付金额。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

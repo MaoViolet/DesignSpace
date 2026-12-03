@@ -58,7 +58,7 @@ public struct LibraryIssue: LocalizedError, Sendable {
 public struct Library: Sendable {
   public let root: URL
   let seedRoot: URL
-  private let styleRanks: [String: Int]
+  private let seedRanks: [CollectionKind: [String: Int]]
   private var fm: FileManager { .default }
 
   public static var defaultRoot: URL {
@@ -84,9 +84,13 @@ public struct Library: Sendable {
     }
     guard let seedRoot else { throw LibraryIssue("安装缺少初始资产。") }
     self.seedRoot = seedRoot
-    let styleOrder = try JSONDecoder().decode(
-      [String].self, from: Data(contentsOf: seedRoot.appendingPathComponent("style-order.json")))
-    self.styleRanks = Dictionary(styleOrder.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: min)
+    var ranks: [CollectionKind: [String: Int]] = [:]
+    for (kind, name) in [(CollectionKind.styles, "style-order.json"), (.elements, "element-order.json")] {
+      let order = try JSONDecoder().decode(
+        [String].self, from: Data(contentsOf: seedRoot.appendingPathComponent(name)))
+      ranks[kind] = Dictionary(order.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: min)
+    }
+    self.seedRanks = ranks
     try locked {
       for relative in CollectionKind.allCases.map(\.folder) + ["library/catalog"] {
         let folder = try checked(self.root.appendingPathComponent(relative))
@@ -186,13 +190,21 @@ public struct Library: Sendable {
           continue
         }
         let metaURL = try checked(location.appendingPathComponent("meta.json"))
-        let meta: Metadata
+        var meta: Metadata
         do { meta = try JSONDecoder().decode(Metadata.self, from: Data(contentsOf: metaURL)) } catch
         {
           throw LibraryIssue("无法读取 \(metaURL.path)：\(error.localizedDescription)")
         }
         guard meta.slug == child.lastPathComponent, !meta.name.isEmpty else {
           throw LibraryIssue("名称或 slug 无效：\(metaURL.path)")
+        }
+        if collection == .elements,
+          ["status-list", "disclosure-motion", "disclosure-icon", "order-status-colors", "system-table-type"].contains(meta.slug)
+        {
+          let repository = "https://github.com/MaoViolet/DesignSpace/tree/main/"
+          if meta.sourceURL == repository + "Sources/DesignLibrary/Seed/library/elements/" + meta.slug {
+            meta.sourceURL = repository + "Examples/elements/" + meta.slug
+          }
         }
         if let platform, platform != meta.platform { continue }
         if let kind, kind != meta.kind { continue }
@@ -213,9 +225,9 @@ public struct Library: Sendable {
     }
     return (
       results.sorted {
-        if collection == .styles {
-          let left = $0.meta.isBuiltIn == true ? styleRanks[$0.id] ?? .max : .max
-          let right = $1.meta.isBuiltIn == true ? styleRanks[$1.id] ?? .max : .max
+        if let ranks = seedRanks[collection] {
+          let left = $0.meta.isBuiltIn == true ? ranks[$0.id] ?? .max : .max
+          let right = $1.meta.isBuiltIn == true ? ranks[$1.id] ?? .max : .max
           if left != right { return left < right }
         }
         let order = $0.meta.name.localizedStandardCompare($1.meta.name)

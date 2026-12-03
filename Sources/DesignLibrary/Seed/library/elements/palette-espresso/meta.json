@@ -1,0 +1,15 @@
+{
+  "name": "焦糖暖咖",
+  "slug": "palette-espresso",
+  "kind": "palette",
+  "subtitle": "以咖啡色强调实物目录中的价格与编号。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例",
+  "palette": [
+    "#EEE1D0",
+    "#3F2A21",
+    "#FCF5E9",
+    "#894C2D"
+  ]
+}

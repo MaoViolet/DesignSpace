@@ -1,8 +1,0 @@
-{
-  "name": "系统表格字体",
-  "slug": "system-table-type",
-  "kind": "font",
-  "subtitle": "正文使用本机无衬线字体，单号使用等宽字体，便于对齐扫描。",
-  "license": "DesignSpec 项目原创，自用示例",
-  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/library/elements/system-table-type"
-}

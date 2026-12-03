@@ -1,0 +1,9 @@
+{
+  "name": "Inter + 苹方",
+  "slug": "font-inter",
+  "kind": "font",
+  "subtitle": "中英混排工具页的标题。",
+  "isBuiltIn": true,
+  "sourceURL": "https://rsms.me/inter/",
+  "license": "内嵌样字 · SIL OFL 1.1"
+}

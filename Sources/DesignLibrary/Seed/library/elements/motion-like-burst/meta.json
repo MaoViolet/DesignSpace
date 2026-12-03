@@ -1,0 +1,9 @@
+{
+  "name": "点赞爆开",
+  "slug": "motion-like-burst",
+  "kind": "motion",
+  "subtitle": "收藏时用短促回弹和粒子反馈确认状态。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

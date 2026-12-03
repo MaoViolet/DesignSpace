@@ -1,0 +1,9 @@
+{
+  "name": "分段滑块切换",
+  "slug": "motion-tab-pill",
+  "kind": "motion",
+  "subtitle": "让选中背景在两个分段间平滑移动。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

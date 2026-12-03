@@ -1,0 +1,9 @@
+{
+  "name": "MingCute 圆润双态",
+  "slug": "icon-mingcute",
+  "kind": "icon",
+  "subtitle": "线面双态用于同一文件夹的默认与选中状态。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/iconify/icon-sets/blob/9f6e674514a026841912112f9fe8b17ee3ff4489/json/mingcute.json",
+  "license": "Apache-2.0"
+}

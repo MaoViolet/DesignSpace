@@ -1,0 +1,15 @@
+{
+  "name": "Nord 北欧",
+  "slug": "palette-nord",
+  "kind": "palette",
+  "subtitle": "在深色监控面板中用霜蓝提示当前读数。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/nordtheme/nord",
+  "license": "原方案色值 · MIT",
+  "palette": [
+    "#2E3440",
+    "#ECEFF4",
+    "#3B4252",
+    "#88C0D0"
+  ]
+}

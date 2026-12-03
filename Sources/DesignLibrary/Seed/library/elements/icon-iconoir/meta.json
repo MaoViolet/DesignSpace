@@ -1,0 +1,9 @@
+{
+  "name": "Iconoir 轻盈几何",
+  "slug": "icon-iconoir",
+  "kind": "icon",
+  "subtitle": "用轻盈的几何轮廓组织文件操作。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/iconify/icon-sets/blob/9f6e674514a026841912112f9fe8b17ee3ff4489/json/iconoir.json",
+  "license": "MIT"
+}

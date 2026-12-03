@@ -1,0 +1,9 @@
+{
+  "name": "引导页轮播",
+  "slug": "comp-onboarding",
+  "kind": "component",
+  "subtitle": "逐步介绍资料整理的三个动作。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

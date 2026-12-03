@@ -25,7 +25,7 @@ struct StyleManagementTests {
     defer { try? FileManager.default.removeItem(at: library.root) }
     let base = try library.find(.styles, "figma")
     let donor = try library.find(.styles, "resend")
-    let component = try library.find(.elements, "status-list")
+    let component = try library.find(.elements, "comp-filter-bar")
     let original = try library.text(base, "DESIGN.md")
     let preview = try library.text(base, "preview.html")
     let mixed = try library.saveStyle(base, name: "工单台", paletteFrom: donor, element: component)
@@ -55,6 +55,17 @@ struct StyleManagementTests {
     #expect(try library.text(base, "preview.html") == preview)
   }
 
+  @Test func paletteElementRecolorsTheSavedStyleAndCarriesItsLicense() throws {
+    let library = try LibraryTests().temporaryLibrary()
+    defer { try? FileManager.default.removeItem(at: library.root) }
+    let base = try library.find(.styles, "figma")
+    let nord = try library.find(.elements, "palette-nord")
+    let mixed = try library.saveStyle(base, name: "北欧工作台", element: nord)
+    #expect(mixed.meta.palette == nord.meta.palette)
+    #expect(try library.text(mixed, "preview.html").contains("--bg:#2E3440;--fg:#ECEFF4;--surface:#3B4252"))
+    #expect(try library.referenceFiles(mixed).contains { $0.contains("mix-") && $0.hasSuffix("/LICENSE") })
+  }
+
   @Test func oldResendPreviewCanUseALightCanvasAndReadableLabels() throws {
     let library = try LibraryTests().temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }
@@ -80,7 +91,7 @@ struct StyleManagementTests {
     let oldPreview = try library.text(base, "preview.html")
     let mixed = try library.saveStyle(
       base, name: "工单状态", paletteFrom: library.find(.styles, "ant-design-web"),
-      element: library.find(.elements, "status-list"))
+      element: library.find(.elements, "comp-filter-bar"))
     let preview = try library.text(mixed, "preview.html")
     #expect(oldPreview.contains("data:image/png;base64,"))
     #expect(!preview.contains("data:image/png;base64,"))

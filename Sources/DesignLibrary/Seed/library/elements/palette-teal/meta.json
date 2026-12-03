@@ -1,0 +1,15 @@
+{
+  "name": "青绿清新",
+  "slug": "palette-teal",
+  "kind": "palette",
+  "subtitle": "用偏蓝的绿色区分水域、健康与日程信息。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例",
+  "palette": [
+    "#EAF7F3",
+    "#103C37",
+    "#FFFFFF",
+    "#147264"
+  ]
+}

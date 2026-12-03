@@ -1,0 +1,9 @@
+{
+  "name": "系统苹方",
+  "slug": "font-system",
+  "kind": "font",
+  "subtitle": "系统界面的中文标签与说明。",
+  "isBuiltIn": true,
+  "sourceURL": "https://developer.apple.com/fonts/",
+  "license": "不含字体文件，安装与使用请查阅原厂条款"
+}

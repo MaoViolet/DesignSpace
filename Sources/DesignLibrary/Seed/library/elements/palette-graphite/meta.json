@@ -1,0 +1,15 @@
+{
+  "name": "石墨暗色",
+  "slug": "palette-graphite",
+  "kind": "palette",
+  "subtitle": "用浅灰正文配合低反光的暗色工具面板。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例",
+  "palette": [
+    "#202124",
+    "#ECEBEA",
+    "#2E3035",
+    "#BFCAF2"
+  ]
+}

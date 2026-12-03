@@ -1,0 +1,9 @@
+{
+  "name": "实时在线脉冲指示",
+  "slug": "motion-status-pulse",
+  "kind": "motion",
+  "subtitle": "用扩散圆环标识实时连接，并展示连接文字。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

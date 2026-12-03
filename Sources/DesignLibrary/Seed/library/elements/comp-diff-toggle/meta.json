@@ -1,0 +1,9 @@
+{
+  "name": "改版前后对比卡",
+  "slug": "comp-diff-toggle",
+  "kind": "component",
+  "subtitle": "在同一位置比较同一份数据的两种布局。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "黑白极简",
+  "slug": "palette-mono",
+  "kind": "palette",
+  "subtitle": "用明暗、字重与边线建立黑白目录层级。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例",
+  "palette": [
+    "#F4F4F4",
+    "#171717",
+    "#FFFFFF",
+    "#353535"
+  ]
+}

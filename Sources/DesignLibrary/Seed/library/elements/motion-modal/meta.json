@@ -1,0 +1,9 @@
+{
+  "name": "弹窗缩放进入",
+  "slug": "motion-modal",
+  "kind": "motion",
+  "subtitle": "对话框出现时从较小比例过渡到真实尺寸。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

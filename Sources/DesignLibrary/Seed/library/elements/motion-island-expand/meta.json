@@ -1,0 +1,9 @@
+{
+  "name": "灵动岛展开",
+  "slug": "motion-island-expand",
+  "kind": "motion",
+  "subtitle": "用胶囊的展开和收回显示临时任务状态。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "弹性开关",
+  "slug": "motion-liquid-toggle",
+  "kind": "motion",
+  "subtitle": "开关切换时改变轨道色，并让旋钮短暂拉伸。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

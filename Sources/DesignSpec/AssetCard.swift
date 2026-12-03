@@ -96,6 +96,8 @@ struct AssetCard: View {
   let asset: Asset
   let file: CoverFile?
   @State private var hovered = false
+  @State private var liveHTML: String?
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @State private var bitmap: NSImage?
   @State private var content: CoverFile.Content = .unavailable
   @Environment(\.colorScheme) private var scheme
@@ -113,7 +115,9 @@ struct AssetCard: View {
           GeometryReader { geometry in
             ZStack(alignment: .topLeading) {
               Color(nsColor: .textBackgroundColor)
-              if let bitmap {
+              if let liveHTML {
+                htmlCover(liveHTML, size: geometry.size, onSnapshot: nil)
+              } else if let bitmap {
                 Image(nsImage: bitmap).resizable().aspectRatio(contentMode: .fill)
                   .frame(
                     width: geometry.size.width, height: geometry.size.height, alignment: .topLeading
@@ -121,22 +125,10 @@ struct AssetCard: View {
               } else {
                 switch content {
                 case .html(let html):
-                  let width: CGFloat = asset.collection == .elements ? 370 : 680
-                  let scale = geometry.size.width / width
-                  OfflinePreview(
-                    html: html,
-                    onSnapshot: { image in
-                      guard let file else { return }
-                      store(image, for: file)
-                    }
-                  )
-                  .id(file?.cacheKey)
-                  .frame(width: width, height: geometry.size.height / max(scale, 0.01))
-                  .scaleEffect(scale, anchor: .topLeading)
-                  .frame(
-                    width: geometry.size.width, height: geometry.size.height, alignment: .topLeading
-                  )
-                  .allowsHitTesting(false)
+                  htmlCover(html, size: geometry.size) { image in
+                    guard let file else { return }
+                    store(image, for: file)
+                  }
                 case .note(let title, let excerpt): note(title, excerpt)
                 default:
                   let pending =
@@ -166,6 +158,17 @@ struct AssetCard: View {
       }
     }
     .contentShape(.rect).onHover { hovered = $0 }
+    .task(id: hovered && !reduceMotion && asset.collection == .elements && asset.meta.kind == "motion" ? file : nil) {
+      liveHTML = nil
+      guard hovered, !reduceMotion, asset.collection == .elements, asset.meta.kind == "motion",
+        let file, file.name == "preview.html" else { return }
+      let result = await Task.detached(priority: .userInitiated) {
+        file.read(from: library, asset: asset)
+      }.value
+      if !Task.isCancelled, case .html(let html) = result {
+        liveHTML = html.replacingOccurrences(of: "data-gallery=\"still\"", with: "data-gallery=\"playing\"")
+      }
+    }
     .task(id: file) {
       bitmap = nil
       content = .unavailable
@@ -184,6 +187,17 @@ struct AssetCard: View {
         content = result
       }
     }
+  }
+
+  private func htmlCover(_ html: String, size: CGSize, onSnapshot: ((NSImage) -> Void)?) -> some View {
+    let width: CGFloat = asset.collection == .elements ? 370 : 680
+    let scale = size.width / width
+    return OfflinePreview(html: html, onSnapshot: onSnapshot)
+      .id(file?.cacheKey)
+      .frame(width: width, height: size.height / max(scale, 0.01))
+      .scaleEffect(scale, anchor: .topLeading)
+      .frame(width: size.width, height: size.height, alignment: .topLeading)
+      .allowsHitTesting(false)
   }
 
   private func store(_ image: NSImage, for file: CoverFile) {

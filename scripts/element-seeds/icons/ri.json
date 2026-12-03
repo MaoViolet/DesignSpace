@@ -1,0 +1,31 @@
+{
+  "author": {
+    "name": "Remix Design",
+    "url": "https://github.com/cyberalien/RemixIcon"
+  },
+  "license": {
+    "title": "Apache 2.0",
+    "spdx": "Apache-2.0",
+    "url": "https://github.com/cyberalien/RemixIcon/blob/master/License"
+  },
+  "icons": [
+    {
+      "name": "search-line",
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"currentColor\" d=\"m18.031 16.617l4.283 4.282l-1.415 1.415l-4.282-4.283A8.96 8.96 0 0 1 11 20c-4.968 0-9-4.032-9-9s4.032-9 9-9s9 4.032 9 9a8.96 8.96 0 0 1-1.969 5.617m-2.006-.742A6.98 6.98 0 0 0 18 11c0-3.867-3.133-7-7-7s-7 3.133-7 7s3.133 7 7 7a6.98 6.98 0 0 0 4.875-1.975z\"/>"
+    },
+    {
+      "name": "folder-line",
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"currentColor\" d=\"M4 5v14h16V7h-8.414l-2-2zm8.414 0H21a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h7.414z\"/>"
+    },
+    {
+      "name": "check-line",
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"currentColor\" d=\"m10 15.17l9.192-9.191l1.414 1.414L10 17.999l-6.364-6.364l1.414-1.414z\"/>"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Phosphor",
+  "slug": "icon-phosphor",
+  "kind": "icon",
+  "subtitle": "常规字重图标适合与正文并排的导航项。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/iconify/icon-sets/blob/9f6e674514a026841912112f9fe8b17ee3ff4489/json/ph.json",
+  "license": "MIT"
+}

@@ -1,0 +1,78 @@
+motion-island-expand	灵动岛展开
+motion-number-roll	数字滚动
+motion-notify-stack	通知堆叠
+motion-like-burst	点赞爆开
+motion-skeleton-reveal	骨架屏换内容
+motion-ring-check	进度环完成打勾
+motion-swipe-delete	左滑删除
+motion-liquid-toggle	弹性开关
+motion-subtle	克制过渡
+motion-press	按压回弹
+motion-stagger	列表依次浮现
+motion-shimmer	骨架屏流光
+motion-blur-text	文字模糊浮现
+motion-modal	弹窗缩放进入
+motion-tab-pill	分段滑块切换
+motion-card-lift	卡片轻浮聚焦
+motion-toast-rise	提示条底部浮起
+motion-aurora-border	流光渐变描边
+motion-shiny-text	高光文字扫过
+motion-spotlight-card	鼠标聚光灯卡片
+motion-marquee-strip	无缝滚动标识墙
+motion-copy-morph	复制成功图标变形
+motion-status-pulse	实时在线脉冲指示
+comp-bottom-sheet	底部弹出面板
+comp-onboarding	引导页轮播
+comp-mini-player	迷你播放器
+comp-otp	验证码输入
+comp-avatar-stack	协作者头像组
+comp-upload-drop	文件拖放上传
+comp-order-summary	订单确认卡
+comp-chat-typing	对话与输入中
+comp-cta	首屏 CTA
+comp-empty	空状态
+comp-ai-input	AI 输入框
+comp-ai-result	AI 结果卡
+comp-agent-steps	Agent 执行步骤
+comp-pricing	定价卡
+comp-stats	数据指标卡
+comp-cmd-palette	命令面板（⌘K）
+comp-toast-undo	可撤销提示条
+comp-bento-grid	Bento 特性网格
+comp-filter-bar	筛选工具栏
+comp-ai-thinking	AI 思考链折叠卡
+comp-context-chips	上下文引用胶囊条
+comp-floating-dock	悬浮灵动工具坞
+comp-changelog-card	版本更新日志卡
+comp-diff-toggle	改版前后对比卡
+icon-lucide	Lucide
+icon-phosphor	Phosphor
+icon-tabler	Tabler Icons
+icon-remix	Remix Icon
+icon-heroicons	Heroicons
+icon-solar	Solar 轻圆图标
+icon-radix	Radix Icons 精密工具
+icon-iconoir	Iconoir 轻盈几何
+icon-mingcute	MingCute 圆润双态
+palette-indigo	靛蓝科技
+palette-teal	青绿清新
+palette-nord	Nord 北欧
+palette-latte	Catppuccin 拿铁
+palette-warm-paper	暖纸编辑
+palette-mono	黑白极简
+palette-forest	森林绿
+palette-graphite	石墨暗色
+palette-rose	玫瑰珊瑚
+palette-espresso	焦糖暖咖
+palette-midnight-emerald	暗夜翡翠
+palette-ocean-slate	深海石板
+font-system	系统苹方
+font-noto-sans	思源黑体
+font-serif-title	宋体标题 + 黑体正文
+font-inter	Inter + 苹方
+font-geist	Geist + 苹方
+font-satoshi	Satoshi + 苹方
+font-wenkai	霞鹜文楷标题
+font-mono-data	数据等宽
+font-jakarta	Plus Jakarta + 苹方
+font-playfair	Playfair 杂志衬线

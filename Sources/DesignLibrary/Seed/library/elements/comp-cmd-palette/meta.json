@@ -1,0 +1,9 @@
+{
+  "name": "命令面板（⌘K）",
+  "slug": "comp-cmd-palette",
+  "kind": "component",
+  "subtitle": "用命令面板搜索并执行常用操作。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

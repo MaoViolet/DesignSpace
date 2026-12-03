@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上下文引用胶囊条</title>
+<style>
+:root{color-scheme:light;--paper:#f2f0eb;--ink:#202924;--muted:#516059;--accent:#286246;--line:#c4cec5;--pale:#e1eddf;--card:#fffefb}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:18px;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;display:grid;place-items:center}main{width:min(100%,460px);min-width:0;padding:19px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 25px #2137270a}
+h1,h2,p,ul{margin:0}h1,h2{font-size:1.15rem;letter-spacing:-.02em}small,.muted{color:var(--muted)}button,input,select,textarea{font:inherit}button,select,input,textarea{max-width:100%}button{cursor:pointer;background:var(--accent);color:white;border:0;border-radius:7px;padding:7px 12px}button.secondary,select{background:#eef1ec;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #267caa;outline-offset:2px}
+.stack{display:grid;gap:10px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.tag{display:inline-block;padding:3px 8px;border-radius:20px;background:var(--pale);color:#19472e;font-size:12px}.panel,dialog{padding:12px;border:1px solid var(--line);background:var(--card);border-radius:10px}dialog{max-width:min(360px,90vw);color:var(--ink)}dialog::backdrop{background:#12251e70}.rows{padding:0;list-style:none}.rows li{padding:7px 0;border-bottom:1px solid var(--line)}.big{font-size:clamp(25px,6vw,44px);letter-spacing:-.05em;line-height:1.1}.number{font-variant-numeric:tabular-nums}input,textarea{border:1px solid var(--line);border-radius:6px;padding:7px;background:white;color:var(--ink)}progress{width:100%;accent-color:var(--accent)}[hidden]{display:none!important}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px 4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+</style></head><body data-gallery="still">
+<main class="stack"><small>附加到设计请求</small><div class="row"><button class="secondary" aria-label="移除交班表">交班表 ×</button><button class="secondary" aria-label="移除状态规范">状态规范 ×</button></div><output>2 项参考</output></main>
+<script>
+const $ = selector => document.querySelector(selector);
+for (const b of document.querySelectorAll('button'))
+b.onclick = () => {
+  b.remove();
+  $('output').textContent = document.querySelectorAll('button').length + ' 项参考'
+}
+</script>
+</body></html>

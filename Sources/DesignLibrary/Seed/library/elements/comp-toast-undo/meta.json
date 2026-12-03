@@ -1,0 +1,9 @@
+{
+  "name": "可撤销提示条",
+  "slug": "comp-toast-undo",
+  "kind": "component",
+  "subtitle": "归档记录后可从提示条撤销。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

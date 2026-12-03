@@ -1,0 +1,15 @@
+{
+  "name": "森林绿",
+  "slug": "palette-forest",
+  "kind": "palette",
+  "subtitle": "给巡查记录、自然观察和路线卡片标色。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例",
+  "palette": [
+    "#E9EEE2",
+    "#233626",
+    "#F8FAF4",
+    "#426638"
+  ]
+}

@@ -459,8 +459,8 @@ struct ToolService: Sendable {
       result["palette"] = asset.meta.palette?.joined(separator: " ")
       if isStyle {
         result["design_sha256"] = designDigest(content)
-        result["source_files"] = try library.referenceFiles(asset).joined(separator: "\n")
       }
+      result["source_files"] = try library.referenceFiles(asset).joined(separator: "\n")
       let preview = try library.file(asset, "preview.html")
       if fm.fileExists(atPath: preview.path) {
         result["preview"] = preview.path

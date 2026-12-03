@@ -1,0 +1,9 @@
+{
+  "name": "筛选工具栏",
+  "slug": "comp-filter-bar",
+  "kind": "component",
+  "subtitle": "用状态筛选工作列表并核对字段。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

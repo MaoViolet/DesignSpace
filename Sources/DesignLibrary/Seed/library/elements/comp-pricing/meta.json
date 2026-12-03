@@ -1,0 +1,9 @@
+{
+  "name": "定价卡",
+  "slug": "comp-pricing",
+  "kind": "component",
+  "subtitle": "在同一张卡片里对比按月和按年费用。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

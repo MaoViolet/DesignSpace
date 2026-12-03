@@ -1,0 +1,9 @@
+{
+  "name": "Geist + 苹方",
+  "slug": "font-geist",
+  "kind": "font",
+  "subtitle": "开发工具的英文标题与编号。",
+  "isBuiltIn": true,
+  "sourceURL": "https://vercel.com/font",
+  "license": "内嵌样字 · SIL OFL 1.1"
+}

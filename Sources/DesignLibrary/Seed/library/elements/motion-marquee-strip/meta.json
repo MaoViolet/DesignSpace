@@ -1,0 +1,9 @@
+{
+  "name": "无缝滚动标识墙",
+  "slug": "motion-marquee-strip",
+  "kind": "motion",
+  "subtitle": "在窄区域连续展示一排标识，并允许暂停。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

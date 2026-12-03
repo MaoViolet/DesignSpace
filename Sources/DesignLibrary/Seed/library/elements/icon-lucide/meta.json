@@ -1,0 +1,9 @@
+{
+  "name": "Lucide",
+  "slug": "icon-lucide",
+  "kind": "icon",
+  "subtitle": "圆端线条适合表单和日常工具栏。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/iconify/icon-sets/blob/9f6e674514a026841912112f9fe8b17ee3ff4489/json/lucide.json",
+  "license": "ISC + MIT (Feather)"
+}

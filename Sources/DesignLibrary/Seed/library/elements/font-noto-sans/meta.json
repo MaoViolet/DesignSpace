@@ -1,0 +1,9 @@
+{
+  "name": "思源黑体",
+  "slug": "font-noto-sans",
+  "kind": "font",
+  "subtitle": "多平台中文清单与操作文案。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/notofonts/noto-cjk",
+  "license": "内嵌样字 · SIL OFL 1.1"
+}

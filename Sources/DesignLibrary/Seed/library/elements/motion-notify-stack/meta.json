@@ -1,0 +1,9 @@
+{
+  "name": "通知堆叠",
+  "slug": "motion-notify-stack",
+  "kind": "motion",
+  "subtitle": "多条进度通知按发生顺序叠放，最近一条在前。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

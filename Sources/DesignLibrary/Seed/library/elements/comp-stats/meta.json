@@ -1,0 +1,9 @@
+{
+  "name": "数据指标卡",
+  "slug": "comp-stats",
+  "kind": "component",
+  "subtitle": "让主指标与比较时段一同切换。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

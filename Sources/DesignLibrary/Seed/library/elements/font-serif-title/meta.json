@@ -1,0 +1,9 @@
+{
+  "name": "宋体标题 + 黑体正文",
+  "slug": "font-serif-title",
+  "kind": "font",
+  "subtitle": "编辑型中文标题与黑体正文。",
+  "isBuiltIn": true,
+  "sourceURL": "https://developer.apple.com/fonts/",
+  "license": "不含字体文件，安装与使用请查阅原厂条款"
+}

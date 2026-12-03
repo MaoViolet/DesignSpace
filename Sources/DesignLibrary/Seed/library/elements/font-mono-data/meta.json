@@ -1,0 +1,9 @@
+{
+  "name": "数据等宽",
+  "slug": "font-mono-data",
+  "kind": "font",
+  "subtitle": "编号、读数与等宽数据列。",
+  "isBuiltIn": true,
+  "sourceURL": "https://developer.apple.com/fonts/",
+  "license": "不含字体文件，安装与使用请查阅原厂条款"
+}

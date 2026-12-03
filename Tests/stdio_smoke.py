@@ -68,8 +68,13 @@ def verify(binary, root):
             for name in ("list_inspirations", "get_inspiration"):
                 hints = catalog[name]["annotations"]
                 assert not hints["readOnlyHint"] and hints["openWorldHint"] and not hints["destructiveHint"]
-            for kind in ["component", "motion", "icon", "palette", "font"]:
-                assert info(tool("list_elements", {"kind":kind}))["count"] >= 1
+            expected = {"component":24, "motion":23, "icon":9, "palette":12, "font":10}
+            for kind, count in expected.items():
+                assert info(tool("list_elements", {"kind":kind}))["count"] == count
+            assert info(tool("list_elements"))["count"] == 78
+            icon = info(tool("get_element", {"element":"icon-solar"}))
+            assert "<svg" in icon["example"] and "480 Design" in icon["content"]
+            assert Path(icon["source_files"]).is_file() and icon["license"] == "CC-BY-4.0"
             assert info(tool("get_inspiration", {"site":"govuk-tables"}))["sourceURL"].startswith("https://")
             sites = info(tool("list_inspirations"))
             assert "govuk-tables" in {site["id"] for site in sites["inspirations"]}
@@ -110,7 +115,7 @@ def verify(binary, root):
             tool("refine_style", {"style": "figma", "design": "# 测试说明", "digest": info(tool("get_style", {"style": "figma"}))["design_sha256"]}, error=True)
             tool("trash_style", {"style": "figma"}, error=True)
             copy = info(tool("save_style", {"style": "figma", "title": "验收用风格",
-                                             "palette_from": "resend", "element": "status-list"}))
+                                             "palette_from": "resend", "element": "comp-filter-bar"}))
             mixed = info(tool("get_style", {"style": copy["id"]}))
             donor = info(tool("get_style", {"style": "resend"}))
             assert mixed["in_mine"] and mixed["palette"] == donor["palette"] and "混搭" in mixed["content"]
@@ -134,7 +139,7 @@ def verify(binary, root):
             assert "colors:" in card["content"]
             assert any(path.endswith("/source/LICENSE") for path in card["source_files"].splitlines())
             assert info(tool("list_elements", {"kind": "component"}))["count"] > 0
-            assert "<table" in info(tool("get_element", {"element": "status-list"}))["example"]
+            assert "<table" in info(tool("get_element", {"element": "comp-filter-bar"}))["example"]
             tool("get_style", {"style": 4}, error=True)
             tool("create_prototype", {"requirement": "表格", "style": "figma", "platform": "other"}, error=True)
             assert info(tool("list_prototypes"))["count"] == 0

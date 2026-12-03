@@ -1,0 +1,9 @@
+{
+  "name": "Solar 轻圆图标",
+  "slug": "icon-solar",
+  "kind": "icon",
+  "subtitle": "细线与圆角适合留白较多的个人面板。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/iconify/icon-sets/blob/9f6e674514a026841912112f9fe8b17ee3ff4489/json/solar.json",
+  "license": "CC-BY-4.0"
+}

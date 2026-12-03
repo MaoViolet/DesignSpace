@@ -1,0 +1,9 @@
+{
+  "name": "左滑删除",
+  "slug": "motion-swipe-delete",
+  "kind": "motion",
+  "subtitle": "滑动一行露出删除操作，保留显式按钮入口。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

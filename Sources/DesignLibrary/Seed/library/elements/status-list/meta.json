@@ -1,8 +1,0 @@
-{
-  "name": "带状态筛选的工作列表",
-  "slug": "status-list",
-  "kind": "component",
-  "subtitle": "在状态列识别待处理项，按状态缩小列表。",
-  "license": "DesignSpec 项目原创，自用示例",
-  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/library/elements/status-list"
-}

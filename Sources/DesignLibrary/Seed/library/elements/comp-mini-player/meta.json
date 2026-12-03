@@ -1,0 +1,9 @@
+{
+  "name": "迷你播放器",
+  "slug": "comp-mini-player",
+  "kind": "component",
+  "subtitle": "在紧凑面板中播放一段本地提示音。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

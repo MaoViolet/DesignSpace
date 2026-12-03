@@ -1,0 +1,9 @@
+{
+  "name": "流光渐变描边",
+  "slug": "motion-aurora-border",
+  "kind": "motion",
+  "subtitle": "让渐变沿卡片边缘缓慢移动，突出正在处理的对象。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例"
+}

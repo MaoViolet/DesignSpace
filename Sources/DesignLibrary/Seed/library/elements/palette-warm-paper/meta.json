@@ -1,0 +1,15 @@
+{
+  "name": "暖纸编辑",
+  "slug": "palette-warm-paper",
+  "kind": "palette",
+  "subtitle": "用纸张底色承载长段阅读和档案摘录。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/element-seeds",
+  "license": "DesignSpec 项目原创，自用示例",
+  "palette": [
+    "#F4EDD9",
+    "#382C26",
+    "#FFFBF1",
+    "#94462E"
+  ]
+}

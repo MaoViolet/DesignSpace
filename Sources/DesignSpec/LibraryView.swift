@@ -28,7 +28,7 @@ extension CollectionKind {
     case .styles: [("", "全部"), ("web", "网页/PPT"), ("app", "APP"), ("miniapp", "小程序")]
     case .elements:
       [
-        ("", "全部"), ("component", "组件"), ("motion", "动效"), ("icon", "图标"), ("palette", "配色"),
+        ("", "全部"), ("motion", "动效"), ("component", "组件"), ("icon", "图标"), ("palette", "配色"),
         ("font", "字体"),
       ]
     default: []
@@ -167,16 +167,15 @@ struct LibraryView: View {
           } else {
             ScrollView {
               VStack(alignment: .leading, spacing: 30) {
-                if collection == .styles && filter.isEmpty {
-                  let platforms = collection.filters.dropFirst()
-                  ForEach(Array(platforms), id: \.key) { platform in
-                    shelf(platform.title, items.filter { $0.meta.platform == platform.key })
+                if (collection == .styles || collection == .elements) && filter.isEmpty {
+                  let categories = collection.filters.dropFirst()
+                  let key: (Asset) -> String? = { collection == .styles ? $0.meta.platform : $0.meta.kind }
+                  ForEach(Array(categories), id: \.key) { category in
+                    shelf(category.title, items.filter { key($0) == category.key })
                   }
                   shelf(
-                    "其他平台",
-                    items.filter { asset in
-                      !platforms.contains { $0.key == asset.meta.platform }
-                    })
+                    collection == .styles ? "其他平台" : "其他元素",
+                    items.filter { asset in !categories.contains { $0.key == key(asset) } })
                 } else {
                   shelf(nil, items)
                 }
@@ -210,7 +209,7 @@ struct LibraryView: View {
   }
 
   @ViewBuilder private func galleryHeader(_ collection: CollectionKind) -> some View {
-    if collection == .styles {
+    if collection == .styles || collection == .elements {
       HStack {
         galleryFilters(collection)
         Spacer(minLength: 4)

@@ -61,9 +61,12 @@ extension Library {
       }
       var addition = ""
       var mixNotes: [String] = []
-      let proposedPalette = (paletteFrom ?? base).meta.palette ?? []
+      // An explicitly chosen donor style takes precedence over an attached color study.
+      let elementPalette = element?.meta.kind == "palette" && element?.meta.palette != nil ? element : nil
+      let paletteDonor = paletteFrom ?? elementPalette
+      let proposedPalette = (paletteDonor ?? base).meta.palette ?? []
       let palette = proposedPalette.filter { $0.wholeMatch(of: /#[0-9A-Fa-f]{6}/) != nil }
-      if let donor = paletteFrom {
+      if let donor = paletteDonor {
         guard !palette.isEmpty, palette.count == proposedPalette.count
         else { throw LibraryIssue("所选风格没有可替换的六位十六进制色板。") }
         meta.palette = palette
@@ -81,11 +84,12 @@ extension Library {
         mixNotes.append(
           "使用「\(donor.meta.name)」的配色 " + palette.joined(separator: "、") + "。保留基础风格的布局和字体。")
       }
-      if paletteFrom != nil || (photoReference && element != nil),
+      if paletteDonor != nil || (photoReference && element != nil),
         let canvas = palette.first
       {
         let ink = readableInk(on: canvas, palette: palette)
-        let surface = palette.count > 3 && contrast(palette[3], ink) >= 4.5 ? palette[3] : canvas
+        let surfaceIndex = paletteDonor?.collection == .elements ? 2 : 3
+        let surface = palette.indices.contains(surfaceIndex) && contrast(palette[surfaceIndex], ink) >= 4.5 ? palette[surfaceIndex] : canvas
         var roles = ":root{--bg:\(canvas);--fg:\(ink);--surface:\(surface)}"
         // Existing first-release previews predate palette variables. Keep their layout and artwork.
         if preview.contains("<title>Form Studies · Graphic workshop</title>") {

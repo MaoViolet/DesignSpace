@@ -1,0 +1,9 @@
+{
+  "name": "Heroicons",
+  "slug": "icon-heroicons",
+  "kind": "icon",
+  "subtitle": "在网页操作区用清晰轮廓搭配文字标签。",
+  "isBuiltIn": true,
+  "sourceURL": "https://github.com/iconify/icon-sets/blob/9f6e674514a026841912112f9fe8b17ee3ff4489/json/heroicons.json",
+  "license": "MIT"
+}
