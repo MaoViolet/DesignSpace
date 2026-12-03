@@ -181,6 +181,7 @@ public struct Library: Sendable {
     let children = try fm.contentsOfDirectory(
       at: dir, includingPropertiesForKeys: [.isDirectoryKey], options: .skipsHiddenFiles)
     let favoriteIDs = collection == .styles && scope == "mine" ? try favoriteStyleIDs() : []
+    let siteTerms = query.split { $0.isWhitespace || "、，,".contains($0) }.map(String.init)
     var results: [Asset] = []
     var warnings: [String] = []
     for child in children {
@@ -219,8 +220,17 @@ public struct Library: Sendable {
           default: break
           }
         }
-        if !query.isEmpty, !searchable.localizedCaseInsensitiveContains(query) { continue }
-        results.append(Asset(collection: collection, meta: meta))
+        let asset = Asset(collection: collection, meta: meta)
+        if collection == .inspirations, !siteTerms.isEmpty {
+          searchable += " " + (meta.sourceURL ?? "")
+          if !siteTerms.allSatisfy(searchable.localizedCaseInsensitiveContains) {
+            searchable += " " + (try text(asset, "REFERENCE.md"))
+            guard siteTerms.allSatisfy(searchable.localizedCaseInsensitiveContains) else { continue }
+          }
+        } else if !query.isEmpty, !searchable.localizedCaseInsensitiveContains(query) {
+          continue
+        }
+        results.append(asset)
       } catch { warnings.append("\(child.lastPathComponent)：\(error.localizedDescription)") }
     }
     return (
@@ -242,6 +252,13 @@ public struct Library: Sendable {
     let (items, warnings) = try scan(collection, query: value)
     if let exact = items.first(where: { $0.id == value }) { return exact }
     let byName = items.filter { $0.meta.name.caseInsensitiveCompare(value) == .orderedSame }
+    // Resolve the original client ID before accepting a similarly named personal template.
+    if collection == .templates, value == "prd-standard", byName.isEmpty {
+      guard let standard = try list(.templates, query: "prd").first(where: { $0.id == "prd" }) else {
+        throw LibraryIssue("找不到标准 PRD 模板。")
+      }
+      return standard
+    }
     let matches = byName.isEmpty ? items : byName
     guard matches.count == 1, let result = matches.first else {
       if matches.isEmpty {

@@ -1,0 +1,8 @@
+{
+  "slug": "notion",
+  "name": "Notion",
+  "sourceURL": "https://www.notion.com",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "文档编辑与内容导航",
+  "isBuiltIn": true
+}

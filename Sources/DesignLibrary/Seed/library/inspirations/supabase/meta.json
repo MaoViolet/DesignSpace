@@ -1,0 +1,8 @@
+{
+  "slug": "supabase",
+  "name": "Supabase",
+  "sourceURL": "https://supabase.com",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "数据库表格与记录管理",
+  "isBuiltIn": true
+}

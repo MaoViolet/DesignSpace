@@ -1,0 +1,8 @@
+{
+  "slug": "tailwind",
+  "name": "Tailwind CSS",
+  "sourceURL": "https://tailwindcss.com",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "响应式布局与间距规范",
+  "isBuiltIn": true
+}

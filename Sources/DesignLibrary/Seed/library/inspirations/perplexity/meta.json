@@ -1,0 +1,8 @@
+{
+  "slug": "perplexity",
+  "name": "Perplexity",
+  "sourceURL": "https://www.perplexity.ai",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "问答结果与引用来源",
+  "isBuiltIn": true
+}

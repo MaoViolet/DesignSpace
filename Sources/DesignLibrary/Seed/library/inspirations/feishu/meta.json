@@ -1,0 +1,8 @@
+{
+  "slug": "feishu",
+  "name": "飞书",
+  "sourceURL": "https://www.feishu.cn",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "协作文档、权限与共享",
+  "isBuiltIn": true
+}

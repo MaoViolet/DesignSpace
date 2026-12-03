@@ -1,0 +1,8 @@
+{
+  "slug": "vercel",
+  "name": "Vercel",
+  "sourceURL": "https://vercel.com",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "部署状态与预览入口",
+  "isBuiltIn": true
+}

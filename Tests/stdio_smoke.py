@@ -77,7 +77,24 @@ def verify(binary, root):
             assert Path(icon["source_files"]).is_file() and icon["license"] == "CC-BY-4.0"
             assert info(tool("get_inspiration", {"site":"govuk-tables"}))["sourceURL"].startswith("https://")
             sites = info(tool("list_inspirations"))
-            assert "govuk-tables" in {site["id"] for site in sites["inspirations"]}
+            assert sites["count"] == 28 and not sites["warnings"]
+            for row in sites["inspirations"]:
+                note = info(tool("get_inspiration", {"site": row["id"]}))
+                assert note["id"] == row["id"] and note["sourceURL"].startswith("https://") and note["content"].strip()
+            matches = info(tool("list_inspirations", {"query": "筛选、表格"}))
+            assert {"govuk-tables", "shadcn"} <= {site["id"] for site in matches["inspirations"]}
+            assert info(tool("list_inspirations", {"query":"时区 表格"}))["count"] == 0
+            templates = {row["id"] for row in info(tool("list_docs"))["templates"]}
+            assert templates == {"prd", "one-pager", "iteration-change", "tracking-spec"}
+            similar = root / "doc-templates" / "prd-standard-team"
+            similar.mkdir()
+            (similar / "meta.json").write_text(json.dumps({"slug": similar.name, "name": "团队内部模板"}))
+            (similar / "template.md").write_text("# 团队内部模板")
+            for template in sorted(templates | {"prd-standard"}):
+                document = info(tool("create_doc", {"template": template, "scope": "测试订单列表"}))
+                saved = info(tool("get_doc", {"doc": document["id"]}))
+                assert saved["template"] == ("prd" if template == "prd-standard" else template)
+                assert Path(saved["template_path"]).read_text().count("\n## ") >= 3
             assert feed_manifest.exists() == had_feed
             first = info(tool("list_inspirations", {"scope": "works", "limit": "1"}))
             if feed_manifest.exists():
@@ -133,7 +150,10 @@ def verify(binary, root):
             assert first_skill in by_author["items"]
             tools = info(tool("search_catalog", {"kind": "tools", "query": "Penpot"}))
             assert any("penpot.app" in e["url"] for e in tools["items"])
-            assert info(tool("search_catalog", {"kind": "sites", "query": "govuk-tables"}))["items"][0]["id"] == "govuk-tables"
+            catalog_hits = info(tool("search_catalog", {"kind": "sites", "query": "筛选、表格"}))["items"]
+            assert {row["id"] for row in catalog_hits} == {row["id"] for row in matches["inspirations"]}
+            note, = info(tool("search_catalog", {"kind":"sites", "query":"shadcn"}))["items"]
+            assert note == info(tool("get_inspiration", {"site":"shadcn"}))
             assert info(tool("search_catalog", {"kind": "works", "query": work["title"]}))["items"][0]["id"] == work["id"]
             card = info(tool("get_style", {"style": "figma"}))
             assert "colors:" in card["content"]

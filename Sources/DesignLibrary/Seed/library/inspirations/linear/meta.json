@@ -1,0 +1,8 @@
+{
+  "slug": "linear",
+  "name": "Linear",
+  "sourceURL": "https://linear.app",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "任务列表、状态筛选与详情",
+  "isBuiltIn": true
+}

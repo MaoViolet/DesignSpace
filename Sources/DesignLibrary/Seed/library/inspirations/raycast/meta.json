@@ -1,0 +1,8 @@
+{
+  "slug": "raycast",
+  "name": "Raycast",
+  "sourceURL": "https://www.raycast.com",
+  "license": "DesignSpec 原创参考笔记，原站内容按原站许可使用",
+  "subtitle": "命令面板与键盘导航",
+  "isBuiltIn": true
+}

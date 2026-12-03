@@ -71,7 +71,7 @@ struct CreateAssetView: View {
     .onAppear {
       do {
         choices = try library.list(document ? .templates : .styles)
-        choice = choices.first?.id ?? ""
+        choice = (document ? choices.first { $0.id == "prd" } : nil)?.id ?? choices.first?.id ?? ""
         prototypes = try library.list(.prototypes)
       } catch { errorText = error.localizedDescription }
     }
