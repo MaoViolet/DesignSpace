@@ -1,0 +1,16 @@
+{
+  "name": "Semi 暗夜流光 APP",
+  "slug": "semi-dark-app",
+  "platform": "app",
+  "palette": [
+    "#141721",
+    "#EEF0F5",
+    "#93B9FF",
+    "#202839",
+    "#626BA4"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/DouyinFE/semi-design",
+  "subtitle": "深蓝灰模块与冷色边缘光划分协作任务。",
+  "isBuiltIn": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Notion 暖白协作官网",
+  "slug": "notion-site-web",
+  "platform": "web",
+  "palette": [
+    "#FBFAF6",
+    "#242520",
+    "#384A69",
+    "#F4ECDD",
+    "#DDCDA6"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/notion",
+  "subtitle": "素纸背景配手绘感笔记和少量栏目色。",
+  "isBuiltIn": true
+}

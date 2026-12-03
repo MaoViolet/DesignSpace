@@ -1,0 +1,16 @@
+{
+  "name": "Tesla 极简展厅官网",
+  "slug": "tesla-showroom-web",
+  "platform": "web",
+  "palette": [
+    "#E8EFF2",
+    "#182A30",
+    "#3157AD",
+    "#F4F7F9",
+    "#839DA6"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/tesla",
+  "subtitle": "浅冷色展厅把车身作为唯一大图，标题和规格留在两端。",
+  "isBuiltIn": true
+}

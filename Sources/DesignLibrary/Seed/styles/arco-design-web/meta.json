@@ -1,0 +1,16 @@
+{
+  "name": "Arco Design 字节中台",
+  "slug": "arco-design-web",
+  "platform": "web",
+  "palette": [
+    "#F5F7FA",
+    "#1D2633",
+    "#165DFF",
+    "#FFFFFF",
+    "#9BD8EF"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/arco-design/arco-design",
+  "subtitle": "筛选条件和指标靠近图表，选中态只保留一种高亮蓝。",
+  "isBuiltIn": true
+}

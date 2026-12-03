@@ -1,0 +1,16 @@
+{
+  "name": "Supabase 暗黑绿开发者台",
+  "slug": "supabase-dark-web",
+  "platform": "web",
+  "palette": [
+    "#171A19",
+    "#F4F7F5",
+    "#55CF97",
+    "#222624",
+    "#638A77"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/supabase",
+  "subtitle": "深绿黑工作区突出数据库名称、延迟和运行状态。",
+  "isBuiltIn": true
+}

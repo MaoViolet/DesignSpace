@@ -58,6 +58,7 @@ public struct LibraryIssue: LocalizedError, Sendable {
 public struct Library: Sendable {
   public let root: URL
   let seedRoot: URL
+  private let styleRanks: [String: Int]
   private var fm: FileManager { .default }
 
   public static var defaultRoot: URL {
@@ -83,11 +84,14 @@ public struct Library: Sendable {
     }
     guard let seedRoot else { throw LibraryIssue("安装缺少初始资产。") }
     self.seedRoot = seedRoot
+    let styleOrder = try JSONDecoder().decode(
+      [String].self, from: Data(contentsOf: seedRoot.appendingPathComponent("style-order.json")))
+    self.styleRanks = Dictionary(styleOrder.enumerated().map { ($0.element, $0.offset) }, uniquingKeysWith: min)
     try locked {
-      for category in CollectionKind.allCases {
-        let folder = try checked(self.root.appendingPathComponent(category.folder))
+      for relative in CollectionKind.allCases.map(\.folder) + ["library/catalog"] {
+        let folder = try checked(self.root.appendingPathComponent(relative))
         try fm.createDirectory(at: folder, withIntermediateDirectories: true)
-        let seed = seedRoot.appendingPathComponent(category.folder)
+        let seed = seedRoot.appendingPathComponent(relative)
         guard fm.fileExists(atPath: seed.path) else { continue }
         for source in try fm.contentsOfDirectory(
           at: seed, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)
@@ -172,6 +176,7 @@ public struct Library: Sendable {
     let dir = try checked(root.appendingPathComponent(collection.folder))
     let children = try fm.contentsOfDirectory(
       at: dir, includingPropertiesForKeys: [.isDirectoryKey], options: .skipsHiddenFiles)
+    let favoriteIDs = collection == .styles && scope == "mine" ? try favoriteStyleIDs() : []
     var results: [Asset] = []
     var warnings: [String] = []
     for child in children {
@@ -191,15 +196,28 @@ public struct Library: Sendable {
         }
         if let platform, platform != meta.platform { continue }
         if let kind, kind != meta.kind { continue }
-        if scope == "mine", meta.isBuiltIn == true { continue }
+        if scope == "mine", meta.isBuiltIn == true, !favoriteIDs.contains(meta.slug) { continue }
         if scope == "builtin", meta.isBuiltIn != true { continue }
-        let searchable = [meta.name, meta.slug, meta.subtitle ?? ""].joined(separator: " ")
+        var searchable = [meta.name, meta.slug, meta.subtitle ?? ""].joined(separator: " ")
+        if collection == .styles, meta.isBuiltIn == true {
+          // These cards shipped with shorter IDs. Existing prototypes still refer to them.
+          switch meta.slug {
+          case "figma": searchable += " figma-blocks-web Figma 撞色积木官网"
+          case "resend": searchable += " resend-site-web Resend 黑曜石 API 官网"
+          default: break
+          }
+        }
         if !query.isEmpty, !searchable.localizedCaseInsensitiveContains(query) { continue }
         results.append(Asset(collection: collection, meta: meta))
       } catch { warnings.append("\(child.lastPathComponent)：\(error.localizedDescription)") }
     }
     return (
       results.sorted {
+        if collection == .styles {
+          let left = $0.meta.isBuiltIn == true ? styleRanks[$0.id] ?? .max : .max
+          let right = $1.meta.isBuiltIn == true ? styleRanks[$1.id] ?? .max : .max
+          if left != right { return left < right }
+        }
         let order = $0.meta.name.localizedStandardCompare($1.meta.name)
         return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
       }, warnings.sorted()

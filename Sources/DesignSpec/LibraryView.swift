@@ -25,7 +25,7 @@ extension CollectionKind {
 
   var filters: [(key: String, title: String)] {
     switch self {
-    case .styles: [("", "全部"), ("web", "网页"), ("app", "App"), ("miniapp", "小程序")]
+    case .styles: [("", "全部"), ("web", "网页/PPT"), ("app", "APP"), ("miniapp", "小程序")]
     case .elements:
       [
         ("", "全部"), ("component", "组件"), ("motion", "动效"), ("icon", "图标"), ("palette", "配色"),
@@ -38,12 +38,13 @@ extension CollectionKind {
 
 private enum LibraryPage: Equatable {
   case feed
+  case directory(ResourceDirectoryKind)
   case personalStyles
   case assets(CollectionKind)
 
-  var collection: CollectionKind {
+  var collection: CollectionKind? {
     switch self {
-    case .feed: .inspirations
+    case .feed, .directory: nil
     case .personalStyles: .styles
     case .assets(let kind): kind
     }
@@ -54,7 +55,8 @@ struct LibraryView: View {
   let library: Library
   @Environment(\.colorScheme) private var scheme
   @State private var page: LibraryPage = .feed
-  private var collection: CollectionKind { page.collection }
+  private var collection: CollectionKind? { page.collection }
+  @State private var favorites = Set<String>()
   @State private var items: [Asset] = []
   @State private var selection: String?
   @State private var query = ""
@@ -84,6 +86,8 @@ struct LibraryView: View {
               sidebarItem("灵感库", "lightbulb", .feed)
               sidebarItem("风格库", "swatchpalette", .assets(.styles))
               sidebarItem("元素库", "square.3.layers.3d", .assets(.elements))
+              sidebarItem("Skill 库", "books.vertical", .directory(.skills))
+              sidebarItem("工具库", "wrench.and.screwdriver", .directory(.tools))
               sidebarItem("站点参考", "bookmark", .assets(.inspirations))
             }
             sidebarGroup("风格", "swatchpalette") {
@@ -125,6 +129,8 @@ struct LibraryView: View {
       VStack(alignment: .leading, spacing: 0) {
         if page == .feed {
           InspirationFeedView(library: library)
+        } else if case .directory(let kind) = page {
+          ResourceDirectoryView(library: library, kind: kind).id(kind)
         } else if let selected {
           Button {
             selection = nil
@@ -136,10 +142,13 @@ struct LibraryView: View {
           .padding(.horizontal, 28).padding(.top, 26).padding(.bottom, 16)
           AssetDetail(
             library: library, asset: selected, version: version,
-            openPrototype: { navigate(to: .prototypes, id: $0) }, reportError: { errorText = $0 }
+            openPrototype: { navigate(to: .prototypes, id: $0) },
+            openStyle: { select(.personalStyles, id: $0) },
+            isFavorite: favorites.contains(selected.id),
+            toggleFavorite: { toggleFavorite(selected) }, reportError: { errorText = $0 }
           ).id(selected.collection.rawValue + selected.id)
-        } else {
-          galleryHeader
+        } else if let collection {
+          galleryHeader(collection)
           Divider()
           if items.isEmpty {
             ContentUnavailableView {
@@ -158,9 +167,16 @@ struct LibraryView: View {
           } else {
             ScrollView {
               VStack(alignment: .leading, spacing: 30) {
-                if page == .assets(.styles) {
-                  shelf("内置风格", items.filter { $0.meta.isBuiltIn == true })
-                  shelf("我的风格", items.filter { $0.meta.isBuiltIn != true })
+                if collection == .styles && filter.isEmpty {
+                  let platforms = collection.filters.dropFirst()
+                  ForEach(Array(platforms), id: \.key) { platform in
+                    shelf(platform.title, items.filter { $0.meta.platform == platform.key })
+                  }
+                  shelf(
+                    "其他平台",
+                    items.filter { asset in
+                      !platforms.contains { $0.key == asset.meta.platform }
+                    })
                 } else {
                   shelf(nil, items)
                 }
@@ -193,57 +209,73 @@ struct LibraryView: View {
     .onReceive(refresh) { _ in reload() }
   }
 
-  private var galleryHeader: some View {
-    VStack(alignment: .leading, spacing: 17) {
-      HStack(spacing: 10) {
-        Text(pageTitle).font(.system(size: 24, weight: .semibold))
-        Spacer()
-        HStack(spacing: 7) {
-          Button {
-            searching = true
-          } label: {
-            Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
-          }.buttonStyle(.plain).keyboardShortcut("f", modifiers: .command)
-            .accessibilityLabel("搜索" + pageTitle)
-          TextField("搜索" + pageTitle, text: $query)
-            .textFieldStyle(.plain).focused($searching)
-          if !query.isEmpty {
-            Button {
-              query = ""
-            } label: {
-              Image(systemName: "xmark.circle.fill")
-            }
-            .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("清除搜索")
-          }
-        }.padding(.horizontal, 10).frame(width: 170, height: 29)
-          .background(.primary.opacity(0.045), in: .capsule)
-          .overlay { Capsule().strokeBorder(searching ? Color.accentColor : .clear) }
-        if collection == .prototypes || collection == .docs {
-          Button(collection == .docs ? "新建文档" : "新建原型", systemImage: "plus") {
-            showCreate = true
-          }.controlSize(.regular)
-        }
-      }
-      if !collection.filters.isEmpty {
-        HStack(spacing: 5) {
-          ForEach(collection.filters, id: \.key) { option in
-            Button {
-              filter = option.key
-            } label: {
-              Text(option.title).font(
-                .system(size: 12, weight: filter == option.key ? .semibold : .regular)
-              )
-              .padding(.horizontal, 12).frame(height: 25)
-              .background(
-                filter == option.key ? Color.primary.opacity(0.085) : .clear, in: .capsule
-              )
-              .contentShape(.capsule)
-            }.buttonStyle(.plain)
-              .accessibilityAddTraits(filter == option.key ? .isSelected : [])
+  @ViewBuilder private func galleryHeader(_ collection: CollectionKind) -> some View {
+    if collection == .styles {
+      HStack {
+        galleryFilters(collection)
+        Spacer(minLength: 4)
+        gallerySearch
+      }.padding(.horizontal, 22).padding(.vertical, 12)
+    } else {
+      VStack(alignment: .leading, spacing: 17) {
+        HStack(spacing: 10) {
+          Text(pageTitle).font(.system(size: 24, weight: .semibold))
+          Spacer()
+          gallerySearch
+          if collection == .prototypes || collection == .docs {
+            Button(collection == .docs ? "新建文档" : "新建原型", systemImage: "plus") {
+              showCreate = true
+            }.controlSize(.regular)
           }
         }
+        if !collection.filters.isEmpty {
+          galleryFilters(collection)
+        }
+      }.padding(.horizontal, 26).padding(.top, 27).padding(.bottom, 16)
+    }
+  }
+
+  private var gallerySearch: some View {
+    HStack(spacing: 7) {
+      Button {
+        searching = true
+      } label: {
+        Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+      }.buttonStyle(.plain).keyboardShortcut("f", modifiers: .command)
+        .accessibilityLabel("搜索" + pageTitle)
+      TextField("搜索" + pageTitle, text: $query)
+        .textFieldStyle(.plain).focused($searching)
+      if !query.isEmpty {
+        Button {
+          query = ""
+        } label: {
+          Image(systemName: "xmark.circle.fill")
+        }
+        .buttonStyle(.plain).foregroundStyle(.secondary).accessibilityLabel("清除搜索")
       }
-    }.padding(.horizontal, 26).padding(.top, 27).padding(.bottom, 16)
+    }.padding(.horizontal, 10).frame(width: 170, height: 29)
+      .background(.primary.opacity(0.045), in: .capsule)
+      .overlay { Capsule().strokeBorder(searching ? Color.accentColor : .clear) }
+  }
+
+  private func galleryFilters(_ collection: CollectionKind) -> some View {
+    HStack(spacing: 5) {
+      ForEach(collection.filters, id: \.key) { option in
+        Button {
+          filter = option.key
+        } label: {
+          Text(option.title).font(
+            .system(size: 12, weight: filter == option.key ? .semibold : .regular)
+          )
+          .padding(.horizontal, 12).frame(height: 25)
+          .background(
+            filter == option.key ? Color.primary.opacity(0.085) : .clear, in: .capsule
+          )
+          .contentShape(.capsule)
+        }.buttonStyle(.plain)
+          .accessibilityAddTraits(filter == option.key ? .isSelected : [])
+      }
+    }
   }
 
   @ViewBuilder private func shelf(_ title: String?, _ assets: [Asset]) -> some View {
@@ -267,19 +299,40 @@ struct LibraryView: View {
             }.buttonStyle(.plain)
               .accessibilityLabel(
                 [asset.meta.name, asset.meta.subtitle ?? asset.meta.requirement].compactMap { $0 }
-                  .joined(separator: "，"))
+                  .joined(separator: "，")
+              )
+              .overlay(alignment: .topTrailing) {
+                if asset.collection == .styles {
+                  let favorite = favorites.contains(asset.id)
+                  Button {
+                    toggleFavorite(asset)
+                  } label: {
+                    Image(systemName: favorite ? "bookmark.fill" : "bookmark")
+                      .frame(width: 27, height: 27).background(.regularMaterial, in: .circle)
+                  }.buttonStyle(.plain).padding(7)
+                    .accessibilityLabel((favorite ? "取消收藏" : "收藏") + asset.meta.name)
+                }
+              }
           }
         }
       }
     }
   }
 
+  private func toggleFavorite(_ asset: Asset) {
+    do {
+      try library.setStyleFavorite(asset, favorite: !favorites.contains(asset.id))
+      reload()
+    } catch { errorText = error.localizedDescription }
+  }
+
   private var pageTitle: String {
     switch page {
     case .feed: "灵感库"
+    case .directory(let kind): kind == .skills ? "Skill 库" : "工具库"
     case .personalStyles: "我的风格"
     case .assets(.inspirations): "站点参考"
-    case .assets: collection.title
+    case .assets(let kind): kind.title
     }
   }
 
@@ -294,11 +347,16 @@ struct LibraryView: View {
     }
   }
 
-  private func sidebarItem(_ title: String, _ symbol: String, _ destination: LibraryPage) -> some View {
-    Button { select(destination) } label: {
+  private func sidebarItem(_ title: String, _ symbol: String, _ destination: LibraryPage)
+    -> some View
+  {
+    Button {
+      select(destination)
+    } label: {
       sidebarLabel(title, symbol)
-        .background(page == destination ? Color.primary.opacity(0.075) : .clear,
-                    in: .rect(cornerRadius: 7))
+        .background(
+          page == destination ? Color.primary.opacity(0.075) : .clear,
+          in: .rect(cornerRadius: 7))
     }.accessibilityAddTraits(page == destination ? .isSelected : [])
   }
 
@@ -306,7 +364,9 @@ struct LibraryView: View {
     Button {
       navigate(to: kind)
       showCreate = true
-    } label: { sidebarLabel(title, "square.and.pencil") }
+    } label: {
+      sidebarLabel(title, "square.and.pencil")
+    }
   }
 
   private func sidebarLabel(_ title: String, _ symbol: String) -> some View {
@@ -329,20 +389,25 @@ struct LibraryView: View {
     query = ""
     filter = ""
     searching = false
+    errorText = ""
     reload()
   }
 
   private func reload() {
-    guard page != .feed else {
+    guard let collection else {
       catalogWarning = ""
       return
     }
     do {
-      let (allAssets, warnings) = try library.scan(
+      let (assets, warnings) = try library.scan(
         collection, query: query,
         platform: collection == .styles && !filter.isEmpty ? filter : nil,
+        scope: page == .personalStyles ? "mine" : nil,
         kind: collection == .elements && !filter.isEmpty ? filter : nil)
-      let assets = page == .personalStyles ? allAssets.filter { $0.meta.isBuiltIn != true } : allAssets
+      if collection == .styles {
+        let saved = try library.favoriteStyleIDs()
+        if saved != favorites { favorites = saved }
+      }
       catalogWarning = warnings.joined(separator: "\n")
       if assets != items { items = assets }
       guard let selected else {

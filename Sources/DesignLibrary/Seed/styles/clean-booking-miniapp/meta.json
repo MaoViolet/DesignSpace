@@ -1,0 +1,16 @@
+{
+  "name": "极简黑白服务小程序",
+  "slug": "clean-booking-miniapp",
+  "platform": "miniapp",
+  "palette": [
+    "#F8F8F6",
+    "#252523",
+    "#393B37",
+    "#FFFFFF",
+    "#B7B9A8"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/style-seeds",
+  "subtitle": "黑白时段表和单一确认区让服务预约保持简洁。",
+  "isBuiltIn": true
+}

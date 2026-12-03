@@ -21,6 +21,14 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 在 Codex 里可以说“到灵感库找动效作品”。`list_inspirations(scope="works", category="动效")` 返回可翻页的作品清单，`get_inspiration(scope="works", site="作品 ID")` 可取作者、原站和预览地址。不传 `scope` 时沿用原有的站点参考查询。
 
+## 风格、Skill 与工具
+
+全新资料库有 50 张风格卡，按网页/PPT（24）、App（18）和小程序（8）分组。每张可查看离线预览、色板和设计规范。「我的风格」初始收藏 Ant Design 企业中台、Vant 轻量移动应用和 WeUI 微信原生小程序。升级会给旧库补充缺少的卡，保留已有文件、Airtable 以及原型引用的旧标识。
+
+在风格详情里可并排比较两张卡，或用「混搭另存」选配色和元素，保存成自己的风格。在 Codex 里也可以直接说“用 Figma 的布局、Resend 的配色和订单状态列表，存成我的工单风格”。Codex 用新卡的 ID 创建原型，App 能看到同一张卡。个人卡可编辑规范、移入系统废纸篓。
+
+「素材 → Skill 库」可搜作者或用途，查看来源并把使用说明复制给 Codex。「工具库」可按用途寻找工具、访问原站。Codex 也能用 `search_catalog` 检索同一份本地目录，例如 `kind="skills", query="无障碍"` 或 `kind="tools", query="Penpot"`。目录保存在 `library/catalog/`。
+
 ## 生成与修订
 
 - 在 Codex 指定现有界面，根据真实页面信息选参考，并选择「直接改项目」或「先做独立原型」。
@@ -38,10 +46,10 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 ## MCP 工具
 
-共 19 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`。各项实测进度见[开发任务](docs/tickets.md)。
+共 24 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style`。各项实测进度见[开发任务](docs/tickets.md)。
 
 ## 验证
 
 运行 `./scripts/test.sh` 执行 Swift 测试。安装后运行 `python3 Tests/stdio_smoke.py`，在临时库中验证 MCP 握手、13 项兼容工具、多页发布、文件导入和浏览器宿主收发。在 macOS 上，Ego Lite 0.6.3.17 与 Chrome 共用本机连接登记。已在 Ego 实测关掉弹窗后从 Codex 采集指定的后台页，结果与限制见[浏览器验收记录](docs/tickets.md#ds-08--从浏览器或-codex-指定正确的页面)。
 
-Airtable、Figma 和 Resend 三张风格卡的规范来自 VoltAgent/awesome-design-md，许可和固定版本来源随卡提供。五类元素、风格预览、GOV.UK 表格灵感笔记和 PRD 模板为本项目示例。
+初始风格名称和平台对照 SpaceDesign 1.2.9。48 张卡的规范和预览由本项目编写，引用资料随卡注明。Figma、Resend 沿用来自 VoltAgent/awesome-design-md 的 MIT 规范。旧版 Airtable 也保存在仓库示例目录。[风格来源与生成方式](scripts/style-seeds/README.md) · [Airtable 示例](Examples/styles/airtable)

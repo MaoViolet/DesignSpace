@@ -1,0 +1,16 @@
+{
+  "name": "Revolut 现代数字银行 APP",
+  "slug": "revolut-bank-app",
+  "platform": "app",
+  "palette": [
+    "#F1F2FA",
+    "#1E2235",
+    "#4B4BBA",
+    "#FFFFFF",
+    "#A5ACF0"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/revolut",
+  "subtitle": "大号余额和冷紫卡面明确账户概况。",
+  "isBuiltIn": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "TDesign 腾讯桌面端",
+  "slug": "tdesign-web",
+  "platform": "web",
+  "palette": [
+    "#F3F5F9",
+    "#18253D",
+    "#0052D9",
+    "#FFFFFF",
+    "#9EB9D8"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/Tencent/tdesign",
+  "subtitle": "用深蓝文字和规整的模块间距组织企业桌面操作。",
+  "isBuiltIn": true
+}

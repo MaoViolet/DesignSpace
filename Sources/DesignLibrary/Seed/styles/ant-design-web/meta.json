@@ -1,0 +1,16 @@
+{
+  "name": "Ant Design 企业中台",
+  "slug": "ant-design-web",
+  "platform": "web",
+  "palette": [
+    "#F4F6FA",
+    "#182231",
+    "#165DCC",
+    "#FFFFFF",
+    "#B3CFFA"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/ant-design/ant-design",
+  "subtitle": "用浅灰画布和白色表格分清导航、指标和待办。",
+  "isBuiltIn": true
+}

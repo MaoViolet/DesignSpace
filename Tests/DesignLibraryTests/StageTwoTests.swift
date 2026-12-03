@@ -9,7 +9,7 @@ struct StageTwoTests {
     defer { try? FileManager.default.removeItem(at: root) }
     let library = try Library(root: root)
     let prototype = try library.createPrototype(
-      requirement: "订单列表", style: library.find(.styles, "airtable"))
+      requirement: "订单列表", style: library.find(.styles, "figma"))
     #expect(try library.pages(prototype).isEmpty)
     let home = try library.draft(for: prototype)
     let initial = "<!doctype html><html><body>订单列表</body></html>"

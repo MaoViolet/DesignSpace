@@ -1,0 +1,16 @@
+{
+  "name": "Framer 炫彩动效官网",
+  "slug": "framer-site-web",
+  "platform": "web",
+  "palette": [
+    "#090909",
+    "#F7F7F8",
+    "#D44DF0",
+    "#19191B",
+    "#606AF9"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/framer",
+  "subtitle": "黑色画板中的折面与高饱和渐变集中在作品区。",
+  "isBuiltIn": true
+}

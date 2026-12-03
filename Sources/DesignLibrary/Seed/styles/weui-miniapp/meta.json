@@ -1,0 +1,16 @@
+{
+  "name": "WeUI 微信原生小程序",
+  "slug": "weui-miniapp",
+  "platform": "miniapp",
+  "palette": [
+    "#F1F2EF",
+    "#1D2521",
+    "#147F46",
+    "#FFFFFF",
+    "#A6C9B1"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/Tencent/weui",
+  "subtitle": "绿白界面以清晰的标题和连续单元格组织便民事务。",
+  "isBuiltIn": true
+}

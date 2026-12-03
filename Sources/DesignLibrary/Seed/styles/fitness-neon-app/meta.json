@@ -1,0 +1,16 @@
+{
+  "name": "暗黑高燃运动健身 APP",
+  "slug": "fitness-neon-app",
+  "platform": "app",
+  "palette": [
+    "#13171A",
+    "#E8F2E4",
+    "#A7F15F",
+    "#20282A",
+    "#456D3B"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/style-seeds",
+  "subtitle": "黑底荧光环结合大号数字，方便运动间隙读取。",
+  "isBuiltIn": true
+}

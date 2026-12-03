@@ -1,0 +1,16 @@
+{
+  "name": "Strava 户外运动轨迹 APP",
+  "slug": "strava-run-app",
+  "platform": "app",
+  "palette": [
+    "#FFF7EF",
+    "#302920",
+    "#B94B16",
+    "#FFFFFF",
+    "#F1996D"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/style-seeds",
+  "subtitle": "以橙色轨迹叠在低饱和地图上，并列展示跑步数据。",
+  "isBuiltIn": true
+}

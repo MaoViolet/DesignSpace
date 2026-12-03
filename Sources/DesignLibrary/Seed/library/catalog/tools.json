@@ -1,0 +1,681 @@
+[
+  {
+    "id": "figma",
+    "name": "Figma",
+    "url": "https://figma.com/",
+    "category": "设计素材",
+    "summary": "设计界面、搭建交互原型，并共享组件和设计规范。"
+  },
+  {
+    "id": "framer",
+    "name": "Framer",
+    "url": "https://www.framer.com/",
+    "category": "设计素材",
+    "summary": "在可视化编辑器中搭建响应式网站并交付页面。"
+  },
+  {
+    "id": "rive",
+    "name": "Rive",
+    "url": "https://rive.app/",
+    "category": "设计素材",
+    "summary": "用状态机组织矢量动画，制作能响应操作的界面素材。"
+  },
+  {
+    "id": "paper",
+    "name": "Paper",
+    "url": "https://paper.design/",
+    "category": "设计素材",
+    "summary": "在画布上探索界面布局、色彩和排版。"
+  },
+  {
+    "id": "penpot",
+    "name": "Penpot",
+    "url": "https://penpot.app/",
+    "category": "设计素材",
+    "summary": "开源的协作设计与原型工具，支持查看布局属性。"
+  },
+  {
+    "id": "stitch",
+    "name": "Stitch",
+    "url": "https://stitch.google.com/",
+    "category": "设计素材",
+    "summary": "通过描述或视觉参考生成界面草稿。"
+  },
+  {
+    "id": "lucide",
+    "name": "Lucide",
+    "url": "https://lucide.dev/",
+    "category": "设计素材",
+    "summary": "查找和定制线性 SVG 图标，适合按钮、导航和工具栏。"
+  },
+  {
+    "id": "phosphor-icons",
+    "name": "Phosphor Icons",
+    "url": "https://phosphoricons.com/",
+    "category": "设计素材",
+    "summary": "为同一界面挑选风格一致、粗细可调的图标。"
+  },
+  {
+    "id": "remix-icon",
+    "name": "Remix Icon",
+    "url": "https://remixicon.com/",
+    "category": "设计素材",
+    "summary": "查找线框和填充图标，为菜单或状态选择成对样式。"
+  },
+  {
+    "id": "radix-icons",
+    "name": "Radix Icons",
+    "url": "https://www.radix-ui.com/icons",
+    "category": "设计素材",
+    "summary": "为紧凑控件和工具栏选用小尺寸线性图标。"
+  },
+  {
+    "id": "lordicon",
+    "name": "Lordicon",
+    "url": "https://lordicon.com/",
+    "category": "设计素材",
+    "summary": "查找可交互的动态图标，预览触发方式和颜色。"
+  },
+  {
+    "id": "mosso",
+    "name": "Mosso",
+    "url": "https://mosso.app/",
+    "category": "设计素材",
+    "summary": "为按钮和菜单选择带动作反馈的图标。"
+  },
+  {
+    "id": "fontshare",
+    "name": "Fontshare",
+    "url": "https://www.fontshare.com/",
+    "category": "设计素材",
+    "summary": "按字族和字重浏览字体，预览标题和正文。"
+  },
+  {
+    "id": "fonts-in-use",
+    "name": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "category": "设计素材",
+    "summary": "从真实设计案例查看字体如何组合和应用。"
+  },
+  {
+    "id": "free-faces",
+    "name": "Free Faces",
+    "url": "https://www.freefaces.gallery/",
+    "category": "设计素材",
+    "summary": "按风格浏览免费字体并进入字体发布方页面。"
+  },
+  {
+    "id": "uncut",
+    "name": "UNCUT",
+    "url": "https://uncut.wtf/",
+    "category": "设计素材",
+    "summary": "寻找独立字体设计，并查看可用的字形与字重。"
+  },
+  {
+    "id": "oklch-color-picker",
+    "name": "OKLCH Color Picker",
+    "url": "https://oklch.com/",
+    "category": "设计素材",
+    "summary": "用 OKLCH 调整色相、明度和彩度，生成配色数值。"
+  },
+  {
+    "id": "color-review",
+    "name": "Color.review",
+    "url": "https://color.review/",
+    "category": "设计素材",
+    "summary": "比较文本色和背景色的对比度与阅读效果。"
+  },
+  {
+    "id": "easing-functions",
+    "name": "Easing Functions",
+    "url": "https://easings.net/",
+    "category": "设计素材",
+    "summary": "预览常用缓动曲线，比较加速与减速方式。"
+  },
+  {
+    "id": "easing-editor",
+    "name": "Easing Editor",
+    "url": "https://animejs.com/easing-editor",
+    "category": "设计素材",
+    "summary": "交互调整缓动曲线，取得动画所需的参数。"
+  },
+  {
+    "id": "easing-gradients",
+    "name": "Easing Gradients",
+    "url": "https://larsenwork.com/easing-gradients/",
+    "category": "设计素材",
+    "summary": "用缓动控制渐变中过渡色的位置与分布。"
+  },
+  {
+    "id": "svgomg",
+    "name": "SVGOMG",
+    "url": "https://jakearchibald.github.io/svgomg/",
+    "category": "设计素材",
+    "summary": "在浏览器中精简 SVG，并比较处理后的图像。"
+  },
+  {
+    "id": "ray-so",
+    "name": "Ray.so",
+    "url": "https://ray.so/",
+    "category": "设计素材",
+    "summary": "将代码片段排版成可分享的图片。"
+  },
+  {
+    "id": "ui-camera",
+    "name": "ui.camera",
+    "url": "https://ui.camera/",
+    "category": "设计素材",
+    "summary": "录制界面操作并生成产品演示画面。"
+  },
+  {
+    "id": "shadcn-ui",
+    "name": "shadcn/ui",
+    "url": "https://ui.shadcn.com/",
+    "category": "组件库",
+    "summary": "浏览可纳入项目自行维护的 React UI 组件。"
+  },
+  {
+    "id": "21st-dev",
+    "name": "21st.dev",
+    "url": "https://21st.dev/",
+    "category": "组件库",
+    "summary": "按界面用途查找社区制作的组件和区块。"
+  },
+  {
+    "id": "component-gallery",
+    "name": "Component Gallery",
+    "url": "https://component.gallery/",
+    "category": "组件库",
+    "summary": "对比不同设计系统中同类组件的名称与用法。"
+  },
+  {
+    "id": "motion-primitives",
+    "name": "Motion Primitives",
+    "url": "https://motion-primitives.com/",
+    "category": "组件库",
+    "summary": "查找 React 界面中可复用的过渡与反馈组件。"
+  },
+  {
+    "id": "react-bits",
+    "name": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "category": "组件库",
+    "summary": "预览 React 动效组件和互动背景，查看实现。"
+  },
+  {
+    "id": "fancy-components",
+    "name": "Fancy Components",
+    "url": "https://www.fancycomponents.dev/",
+    "category": "组件库",
+    "summary": "选择带交互和动效的 React 组件作为实现参考。"
+  },
+  {
+    "id": "number-flow",
+    "name": "Number Flow",
+    "url": "https://number-flow.barvian.me/",
+    "category": "组件库",
+    "summary": "为金额、计数或指标添加数值滚动过渡。"
+  },
+  {
+    "id": "framer-university",
+    "name": "Framer University",
+    "url": "https://framer.university/resources",
+    "category": "组件库",
+    "summary": "查找 Framer 设计教程、组件和示例。"
+  },
+  {
+    "id": "base-ui",
+    "name": "Base UI",
+    "url": "https://base-ui.com/",
+    "category": "组件库",
+    "summary": "用无样式的 React 基础组件实现自有视觉规范。"
+  },
+  {
+    "id": "magic-ui",
+    "name": "Magic UI",
+    "url": "https://magicui.design/",
+    "category": "组件库",
+    "summary": "预览和选取动效组件及网页展示区块。"
+  },
+  {
+    "id": "aceternity-ui",
+    "name": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "category": "组件库",
+    "summary": "为网页选用带交互效果的组件和预制区块。"
+  },
+  {
+    "id": "coss-ui",
+    "name": "coss ui",
+    "url": "https://coss.com/ui",
+    "category": "组件库",
+    "summary": "查找以 Base UI 为基础的常用表单和界面组件。"
+  },
+  {
+    "id": "kibo-ui",
+    "name": "Kibo UI",
+    "url": "https://www.kibo-ui.com/",
+    "category": "组件库",
+    "summary": "为业务界面补充数据展示、编辑和流程组件。"
+  },
+  {
+    "id": "heroui",
+    "name": "HeroUI",
+    "url": "https://www.heroui.com/",
+    "category": "组件库",
+    "summary": "浏览 React 组件的样式、状态与使用示例。"
+  },
+  {
+    "id": "untitled-ui-react",
+    "name": "Untitled UI React",
+    "url": "https://www.untitledui.com/react",
+    "category": "组件库",
+    "summary": "查找产品页面所需的 React 组件与页面实例。"
+  },
+  {
+    "id": "tweakcn",
+    "name": "tweakcn",
+    "url": "https://tweakcn.com/",
+    "category": "组件库",
+    "summary": "可视化调整 shadcn/ui 主题，并导出样式变量。"
+  },
+  {
+    "id": "jitter",
+    "name": "Jitter",
+    "url": "https://jitter.video/",
+    "category": "动效 3D",
+    "summary": "在浏览器中编排图形、界面与文字动画。"
+  },
+  {
+    "id": "lottie-creator",
+    "name": "Lottie Creator",
+    "url": "https://lottiefiles.com/lottie-creator",
+    "category": "动效 3D",
+    "summary": "制作可导出为 Lottie 的轻量矢量动画。"
+  },
+  {
+    "id": "lottielab",
+    "name": "Lottielab",
+    "url": "https://www.lottielab.com/",
+    "category": "动效 3D",
+    "summary": "编辑矢量动效的时间线，预览播放与交互效果。"
+  },
+  {
+    "id": "cavalry",
+    "name": "Cavalry",
+    "url": "https://cavalry.studio/",
+    "category": "动效 3D",
+    "summary": "用程序化参数控制二维图形和动画。"
+  },
+  {
+    "id": "theatre-js",
+    "name": "Theatre.js",
+    "url": "https://www.theatrejs.com/",
+    "category": "动效 3D",
+    "summary": "通过时间轴调整网页动画和场景对象的属性。"
+  },
+  {
+    "id": "unicorn-studio",
+    "name": "Unicorn Studio",
+    "url": "https://www.unicorn.studio/",
+    "category": "动效 3D",
+    "summary": "在可视化环境中创建可嵌入网页的动态视觉效果。"
+  },
+  {
+    "id": "shadertoy",
+    "name": "Shadertoy",
+    "url": "https://www.shadertoy.com/",
+    "category": "动效 3D",
+    "summary": "在线编写着色器并预览像素效果与动态场景。"
+  },
+  {
+    "id": "touchdesigner",
+    "name": "TouchDesigner",
+    "url": "https://derivative.ca/",
+    "category": "动效 3D",
+    "summary": "使用节点构建实时影像和互动装置。"
+  },
+  {
+    "id": "cables-gl",
+    "name": "cables.gl",
+    "url": "https://cables.gl/",
+    "category": "动效 3D",
+    "summary": "在浏览器中连接节点，搭建互动图形和 WebGL 场景。"
+  },
+  {
+    "id": "nodes-io",
+    "name": "Nodes.io",
+    "url": "https://nodes.io/",
+    "category": "动效 3D",
+    "summary": "在节点编辑环境中组织实时图形与创意代码。"
+  },
+  {
+    "id": "spline",
+    "name": "Spline",
+    "url": "https://spline.design/",
+    "category": "动效 3D",
+    "summary": "设计可交互的三维场景，并用于产品或网页展示。"
+  },
+  {
+    "id": "blender",
+    "name": "Blender",
+    "url": "https://www.blender.org/",
+    "category": "动效 3D",
+    "summary": "建立三维模型、制作材质、动画和渲染图。"
+  },
+  {
+    "id": "bezi",
+    "name": "Bezi",
+    "url": "https://www.bezi.com/",
+    "category": "动效 3D",
+    "summary": "进入 Bezi 查看面向三维场景创作的工具。"
+  },
+  {
+    "id": "womp",
+    "name": "Womp",
+    "url": "https://womp.com/",
+    "category": "动效 3D",
+    "summary": "在浏览器中组合与雕刻三维形体。"
+  },
+  {
+    "id": "houdini",
+    "name": "Houdini",
+    "url": "https://www.sidefx.com/",
+    "category": "动效 3D",
+    "summary": "使用节点和参数制作三维模型、模拟和特效。"
+  },
+  {
+    "id": "luma-ai",
+    "name": "Luma AI",
+    "url": "https://lumalabs.ai/interactive-scenes",
+    "category": "动效 3D",
+    "summary": "从拍摄内容创建可浏览的三维空间。"
+  },
+  {
+    "id": "polycam",
+    "name": "Polycam",
+    "url": "https://poly.cam/",
+    "category": "动效 3D",
+    "summary": "用照片或深度扫描获取三维模型与空间资料。"
+  },
+  {
+    "id": "supersplat",
+    "name": "SuperSplat",
+    "url": "https://superspl.at/editor",
+    "category": "动效 3D",
+    "summary": "在网页中编辑并检查高斯泼溅三维场景。"
+  },
+  {
+    "id": "needle-viewer",
+    "name": "Needle Viewer",
+    "url": "https://viewer.needle.tools/",
+    "category": "动效 3D",
+    "summary": "预览 glTF 模型的材质、动画和场景结构。"
+  },
+  {
+    "id": "gltfjsx",
+    "name": "gltfjsx",
+    "url": "https://github.com/pmndrs/gltfjsx",
+    "category": "动效 3D",
+    "summary": "把 glTF 场景转换为 React Three Fiber 组件代码。"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "url": "https://www.cursor.com/",
+    "category": "AI 编程",
+    "summary": "在编辑器内结合项目代码与 AI 对话开发。"
+  },
+  {
+    "id": "v0",
+    "name": "v0",
+    "url": "https://v0.app/",
+    "category": "AI 编程",
+    "summary": "通过文字描述和参考生成可调整的 Web 界面。"
+  },
+  {
+    "id": "claude-code",
+    "name": "Claude Code",
+    "url": "https://claude.com/product/claude-code",
+    "category": "AI 编程",
+    "summary": "在终端与编程智能体协作，阅读和修改项目。"
+  },
+  {
+    "id": "cline",
+    "name": "Cline",
+    "url": "https://cline.bot/",
+    "category": "AI 编程",
+    "summary": "在开发环境内查看和执行 AI 建议的项目修改。"
+  },
+  {
+    "id": "codex",
+    "name": "Codex",
+    "url": "https://openai.com/codex/",
+    "category": "AI 编程",
+    "summary": "通过编程智能体阅读代码、实现需求和验证改动。"
+  },
+  {
+    "id": "devin-desktop",
+    "name": "Devin Desktop",
+    "url": "https://devin.ai/desktop",
+    "category": "AI 编程",
+    "summary": "使用带编程智能体的桌面开发环境。"
+  },
+  {
+    "id": "zed",
+    "name": "Zed",
+    "url": "https://zed.dev/agentic",
+    "category": "AI 编程",
+    "summary": "在代码编辑器中使用智能体协助开发。"
+  },
+  {
+    "id": "skills-sh",
+    "name": "skills.sh",
+    "url": "https://skills.sh/",
+    "category": "AI 编程",
+    "summary": "搜索面向编程智能体的公开 Skill 及其来源。"
+  },
+  {
+    "id": "flowstep",
+    "name": "Flowstep",
+    "url": "https://flowstep.ai/",
+    "category": "AI 编程",
+    "summary": "按需求草拟多屏产品界面与流程。"
+  },
+  {
+    "id": "lovable",
+    "name": "Lovable",
+    "url": "https://lovable.dev/",
+    "category": "AI 编程",
+    "summary": "在浏览器中从产品描述开始生成和修改应用。"
+  },
+  {
+    "id": "bolt",
+    "name": "Bolt",
+    "url": "https://bolt.new/",
+    "category": "AI 编程",
+    "summary": "在在线开发环境中用对话创建、运行和迭代应用。"
+  },
+  {
+    "id": "screen-studio",
+    "name": "Screen Studio",
+    "url": "https://screen.studio/",
+    "category": "录屏效率",
+    "summary": "录制屏幕操作，制作带光标与缩放的演示视频。"
+  },
+  {
+    "id": "recordly",
+    "name": "Recordly",
+    "url": "https://recordly.dev/",
+    "category": "录屏效率",
+    "summary": "录制操作过程，用于展示产品和功能。"
+  },
+  {
+    "id": "obs-studio",
+    "name": "OBS Studio",
+    "url": "https://obsproject.com/",
+    "category": "录屏效率",
+    "summary": "采集屏幕、窗口与音频，进行录屏或直播。"
+  },
+  {
+    "id": "sharex",
+    "name": "ShareX",
+    "url": "https://getsharex.com/",
+    "category": "录屏效率",
+    "summary": "在 Windows 上截图、录屏并整理输出文件。"
+  },
+  {
+    "id": "davinci-resolve",
+    "name": "DaVinci Resolve",
+    "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+    "category": "录屏效率",
+    "summary": "剪辑演示视频，完成调色、音频和输出。"
+  },
+  {
+    "id": "opencut",
+    "name": "OpenCut",
+    "url": "https://opencut.app/",
+    "category": "录屏效率",
+    "summary": "使用开源视频编辑器剪辑素材与时间线。"
+  },
+  {
+    "id": "losslesscut",
+    "name": "LosslessCut",
+    "url": "https://losslesscut.app/",
+    "category": "录屏效率",
+    "summary": "对支持的媒体格式快速裁剪，减少重新编码。"
+  },
+  {
+    "id": "parsec",
+    "name": "Parsec",
+    "url": "https://parsec.app/",
+    "category": "录屏效率",
+    "summary": "通过低延迟远程桌面操作图形工作站。"
+  },
+  {
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "url": "https://elevenlabs.io/",
+    "category": "录屏效率",
+    "summary": "生成和编辑语音，制作演示配音。"
+  },
+  {
+    "id": "splice",
+    "name": "Splice",
+    "url": "https://splice.com/features/sounds",
+    "category": "录屏效率",
+    "summary": "查找用于视频、动效或交互展示的声音素材。"
+  },
+  {
+    "id": "raycast",
+    "name": "Raycast",
+    "url": "https://www.raycast.com/",
+    "category": "录屏效率",
+    "summary": "从键盘快速启动应用、命令与工作流。"
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "url": "https://linear.app/",
+    "category": "录屏效率",
+    "summary": "管理产品问题、研发任务与项目进度。"
+  },
+  {
+    "id": "eagle",
+    "name": "Eagle",
+    "url": "https://en.eagle.cool/",
+    "category": "录屏效率",
+    "summary": "整理本地图片、截图及设计参考并添加标签。"
+  },
+  {
+    "id": "are-na",
+    "name": "Are.na",
+    "url": "https://www.are.na/",
+    "category": "录屏效率",
+    "summary": "在集合中整理图像、链接和研究资料。"
+  },
+  {
+    "id": "obsidian",
+    "name": "Obsidian",
+    "url": "https://obsidian.md/",
+    "category": "录屏效率",
+    "summary": "用本地 Markdown 文件记录项目和设计经验。"
+  },
+  {
+    "id": "affine",
+    "name": "AFFiNE",
+    "url": "https://affine.pro/",
+    "category": "录屏效率",
+    "summary": "用文档和白板共同整理思路、需求与资料。"
+  },
+  {
+    "id": "excalidraw",
+    "name": "Excalidraw",
+    "url": "https://excalidraw.com/",
+    "category": "录屏效率",
+    "summary": "绘制手绘风格的流程图、系统图和线框图。"
+  },
+  {
+    "id": "tldraw",
+    "name": "tldraw",
+    "url": "https://www.tldraw.com/",
+    "category": "录屏效率",
+    "summary": "在网页画布上绘图并组织自由布局内容。"
+  },
+  {
+    "id": "figjam",
+    "name": "FigJam",
+    "url": "https://www.figma.com/figjam/",
+    "category": "录屏效率",
+    "summary": "在在线白板上组织流程、头脑风暴和团队讨论。"
+  },
+  {
+    "id": "miro",
+    "name": "Miro",
+    "url": "https://miro.com/",
+    "category": "录屏效率",
+    "summary": "在共享白板上梳理流程、需求和设计活动。"
+  },
+  {
+    "id": "allume",
+    "name": "Allume",
+    "url": "https://allume.com/",
+    "category": "录屏效率",
+    "summary": "在空间画布上组织笔记和关联想法。"
+  },
+  {
+    "id": "claude-cowork",
+    "name": "Claude Cowork",
+    "url": "https://claude.com/product/cowork",
+    "category": "录屏效率",
+    "summary": "在桌面工作环境中与 Claude 处理文件任务。"
+  },
+  {
+    "id": "granola",
+    "name": "Granola",
+    "url": "https://www.granola.ai/",
+    "category": "录屏效率",
+    "summary": "记录会议并整理讨论要点和后续事项。"
+  },
+  {
+    "id": "warp",
+    "name": "Warp",
+    "url": "https://www.warp.dev/",
+    "category": "录屏效率",
+    "summary": "在终端中组织命令、输出与智能体协作。"
+  },
+  {
+    "id": "wispr-flow",
+    "name": "Wispr Flow",
+    "url": "https://wisprflow.ai/",
+    "category": "录屏效率",
+    "summary": "将口述内容转为文本，用于笔记和日常输入。"
+  },
+  {
+    "id": "localsend",
+    "name": "LocalSend",
+    "url": "https://localsend.org/",
+    "category": "录屏效率",
+    "summary": "在本地网络中的设备之间传输文件。"
+  }
+]

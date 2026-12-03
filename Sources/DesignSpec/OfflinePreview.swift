@@ -54,6 +54,12 @@ struct OfflinePreview: NSViewRepresentable {
         webView.load(action.request)
         return
       }
+      if action.targetFrame?.isMainFrame == false,
+        action.request.url?.absoluteString == "about:srcdoc"
+      {
+        decisionHandler(.allow)
+        return
+      }
       guard action.targetFrame?.isMainFrame == true,
         ["about", "designspec-page"].contains(action.request.url?.scheme)
       else {
@@ -77,6 +83,7 @@ struct OfflinePreview: NSViewRepresentable {
     let rules = """
       [{"trigger":{"url-filter":".*"},"action":{"type":"block"}},
        {"trigger":{"url-filter":"^about:blank"},"action":{"type":"ignore-previous-rules"}},
+       {"trigger":{"url-filter":"^about:srcdoc"},"action":{"type":"ignore-previous-rules"}},
        {"trigger":{"url-filter":"^designspec-page://preview/"},"action":{"type":"ignore-previous-rules"}},
        {"trigger":{"url-filter":"^data:"},"action":{"type":"ignore-previous-rules"}},
        {"trigger":{"url-filter":"^blob:"},"action":{"type":"ignore-previous-rules"}}]

@@ -1,0 +1,16 @@
+{
+  "name": "Notion 暖白笔记清单 APP",
+  "slug": "notion-notes-app",
+  "platform": "app",
+  "palette": [
+    "#FBFAF6",
+    "#2C2B28",
+    "#795D40",
+    "#FFFFFF",
+    "#D7C8B0"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/notion",
+  "subtitle": "暖白移动笔记按内容层级排列，图标只辅助识别类型。",
+  "isBuiltIn": true
+}

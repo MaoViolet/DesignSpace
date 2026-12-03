@@ -6,6 +6,9 @@ struct AssetDetail: View {
   let asset: Asset
   let version: Date?
   let openPrototype: (String) -> Void
+  let openStyle: (String) -> Void
+  let isFavorite: Bool
+  let toggleFavorite: () -> Void
   let reportError: (String) -> Void
   @State private var showText = false
   @State private var confirmTrash = false
@@ -52,6 +55,10 @@ struct AssetDetail: View {
         }
       }
       if asset.collection == .styles || asset.collection == .elements {
+        StyleActions(
+          library: library, asset: asset, isFavorite: isFavorite, toggleFavorite: toggleFavorite,
+          openStyle: openStyle,
+          reportError: reportError)
         Picker("内容", selection: $showText) {
           Text("预览").tag(false)
           Text("使用说明").tag(true)

@@ -12,18 +12,18 @@ struct LibraryTests {
   @Test func seedIsSharedAndEditsSurviveReopening() throws {
     let library = try temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }
-    let card = try library.find(.styles, "airtable")
+    let card = try library.find(.styles, "figma")
     let url = try library.file(card, "DESIGN.md")
     try "用户编辑的规范".write(to: url, atomically: true, encoding: .utf8)
     let reopened = try Library(root: library.root)
     #expect(try reopened.text(card, "DESIGN.md") == "用户编辑的规范")
-    #expect(try reopened.list(.styles, query: "Airtable").count == 1)
+    #expect(try reopened.list(.styles, query: "figma").count == 1)
   }
 
   @Test func draftCanResumeAndFailedRevisionKeepsOriginal() throws {
     let library = try temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }
-    let card = try library.find(.styles, "airtable")
+    let card = try library.find(.styles, "figma")
     let prototype = try library.createPrototype(requirement: "筛选订单", style: card, title: "订单")
     let draft = try library.draft(for: prototype)
     #expect(try library.draft(for: prototype) == draft)
@@ -50,7 +50,7 @@ struct LibraryTests {
   @Test func documentsKeepTheirPrototypeAndTemplate() throws {
     let library = try temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }
-    let style = try library.find(.styles, "airtable")
+    let style = try library.find(.styles, "figma")
     let proto = try library.createPrototype(requirement: "筛选订单", style: style)
     let template = try library.find(.templates, "prd")
     let doc = try library.createDocument(template: template, prototype: proto, scope: "筛选")
@@ -67,7 +67,7 @@ struct LibraryTests {
   @Test func ambiguousNamesAndSymlinkedFilesAreRejected() throws {
     let library = try temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }
-    let style = try library.find(.styles, "airtable")
+    let style = try library.find(.styles, "figma")
     _ = try library.createPrototype(requirement: "A", style: style, title: "订单")
     _ = try library.createPrototype(requirement: "B", style: style, title: "订单")
     #expect(throws: LibraryIssue.self) { try library.find(.prototypes, "订单") }
@@ -103,12 +103,13 @@ struct LibraryTests {
   @Test func brokenCardsAreReportedAlongsideUsableResults() throws {
     let library = try temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }
+    let before = try library.list(.styles)
     let invalid = library.root.appendingPathComponent("styles/incomplete")
     try FileManager.default.createDirectory(at: invalid, withIntermediateDirectories: false)
     let catalog = try library.scan(.styles)
-    #expect(Set(catalog.assets.map(\.id)) == ["airtable", "figma", "resend"])
+    #expect(catalog.assets == before)
     #expect(catalog.warnings.first?.contains("incomplete") == true)
-    let card = try library.find(.styles, "airtable")
+    let card = try library.find(.styles, "figma")
     try FileManager.default.removeItem(at: library.file(card, "DESIGN.md"))
     #expect(throws: LibraryIssue.self) {
       try library.createPrototype(requirement: "详情", style: card)
@@ -120,7 +121,7 @@ struct LibraryTests {
     let library = try temporaryLibrary()
     defer { try? FileManager.default.removeItem(at: library.root) }
     let item = try library.createPrototype(
-      requirement: "续写", style: library.find(.styles, "airtable"))
+      requirement: "续写", style: library.find(.styles, "figma"))
     let draft = try library.draft(for: item)
     let folder = draft.deletingLastPathComponent()
     let fm = FileManager.default

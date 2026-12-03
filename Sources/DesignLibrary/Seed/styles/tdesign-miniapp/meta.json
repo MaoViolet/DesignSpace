@@ -1,0 +1,16 @@
+{
+  "name": "TDesign 微信小程序版",
+  "slug": "tdesign-miniapp",
+  "platform": "miniapp",
+  "palette": [
+    "#F3F5F8",
+    "#172638",
+    "#0058CE",
+    "#FFFFFF",
+    "#A2C6ED"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/Tencent/tdesign-miniprogram",
+  "subtitle": "蓝色服务入口和分组单元格保留小程序轻量层级。",
+  "isBuiltIn": true
+}

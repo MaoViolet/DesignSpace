@@ -1,0 +1,16 @@
+{
+  "name": "杂志感内容社区小程序",
+  "slug": "sspai-content-miniapp",
+  "platform": "miniapp",
+  "palette": [
+    "#F8F3EA",
+    "#342D28",
+    "#A73B30",
+    "#FFFAF0",
+    "#D8BA9D"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/style-seeds",
+  "subtitle": "用红色小栏目和衬线标题建立移动杂志阅读顺序。",
+  "isBuiltIn": true
+}

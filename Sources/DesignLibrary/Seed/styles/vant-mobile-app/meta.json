@@ -1,0 +1,16 @@
+{
+  "name": "Vant 轻量移动应用",
+  "slug": "vant-mobile-app",
+  "platform": "app",
+  "palette": [
+    "#F6F7F9",
+    "#283442",
+    "#1969BB",
+    "#FFFFFF",
+    "#A9D4F1"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/youzan/vant",
+  "subtitle": "浅底分组单元格、克制圆角和明确的订单状态适合单手浏览。",
+  "isBuiltIn": true
+}

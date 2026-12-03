@@ -1,0 +1,16 @@
+{
+  "name": "TDesign 移动客户端",
+  "slug": "tdesign-mobile-app",
+  "platform": "app",
+  "palette": [
+    "#F2F5FA",
+    "#19273F",
+    "#0052D9",
+    "#FFFFFF",
+    "#ADC8EB"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/Tencent/tdesign-mobile-vue",
+  "subtitle": "企业蓝配规整的触控列表，优先显示当前用户待办。",
+  "isBuiltIn": true
+}

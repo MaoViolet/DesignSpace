@@ -1,7 +1,7 @@
 import Foundation
 import UniformTypeIdentifiers
 
-private func escaped(_ value: String) -> String {
+func htmlEscaped(_ value: String) -> String {
   value.replacingOccurrences(of: "&", with: "&amp;")
     .replacingOccurrences(of: "<", with: "&lt;")
     .replacingOccurrences(of: ">", with: "&gt;")
@@ -40,7 +40,7 @@ extension Library {
       for block in blocks.dropFirst(shared).reversed() { body += "</\(block.tag)>" }
       for block in path.dropFirst(shared) { body += "<\(block.tag)>" }
       blocks = path
-      var text = escaped(String(parsed[run.range].characters))
+      var text = htmlEscaped(String(parsed[run.range].characters))
       if let url = run.imageURL {
         let relative = url.path(percentEncoded: false)
         if url.scheme == nil, url.host == nil, !relative.hasPrefix("/"),
@@ -51,7 +51,7 @@ extension Library {
         {
           text = "<img alt=\"\(text)\" src=\"data:\(mime);base64,\(bytes.base64EncodedString())\">"
         } else {
-          text = "<span>无法预览图片 · \(escaped(relative))</span>"
+          text = "<span>无法预览图片 · \(htmlEscaped(relative))</span>"
         }
       } else if let style = run.inlinePresentationIntent {
         if style.contains(.stronglyEmphasized) { text = "<strong>\(text)</strong>" }

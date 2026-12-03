@@ -1,0 +1,16 @@
+{
+  "name": "Spotify 暗夜流媒体音乐 APP",
+  "slug": "spotify-music-app",
+  "platform": "app",
+  "palette": [
+    "#121212",
+    "#F1F3EF",
+    "#1ED760",
+    "#20241F",
+    "#989449"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/spotify",
+  "subtitle": "深色播放器把封面与当前曲目放在同一视觉中心。",
+  "isBuiltIn": true
+}

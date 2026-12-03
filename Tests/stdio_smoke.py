@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+from collections import Counter
 import subprocess
 import struct
 import sys
@@ -63,7 +64,7 @@ def verify(binary, root):
             assert init["serverInfo"]["name"] == "designspec"
             send("notifications/initialized", {}, True)
             catalog = {item["name"]: item for item in send("tools/list", {})["tools"]}
-            assert len(catalog) == 19
+            assert len(catalog) == 24
             for name in ("list_inspirations", "get_inspiration"):
                 hints = catalog[name]["annotations"]
                 assert not hints["readOnlyHint"] and hints["openWorldHint"] and not hints["destructiveHint"]
@@ -94,14 +95,48 @@ def verify(binary, root):
             assert info(tool("list_capture_tabs")) == []
             tool("capture_webpage", {"tab":"missing"}, error=True)
             assert catalog["list_styles"]["annotations"]["readOnlyHint"]
-            assert info(tool("list_styles", {"scope": "builtin", "platform": "web"}))["styles"][0]["slug"] == "airtable"
-            card = info(tool("get_style", {"style": "airtable"}))
+            builtins = info(tool("list_styles", {"scope": "builtin"}))["styles"]
+            assert Counter(row["platform"] for row in builtins) == {"web": 24, "app": 18, "miniapp": 8}
+            web = info(tool("list_styles", {"scope": "builtin", "platform": "web"}))["styles"]
+            assert "figma" in {row["slug"] for row in web} and len(web) == 24
+            defaults = info(tool("list_styles", {"scope": "mine"}))["styles"]
+            assert {s["id"] for s in defaults} == {"ant-design-web", "vant-mobile-app", "weui-miniapp"}
+            assert all(s["favorite"] and s["in_mine"] and s["scope"] == "builtin" for s in defaults)
+            for alias, expected in [("figma-blocks-web", "figma"), ("resend-site-web", "resend")]:
+                assert info(tool("get_style", {"style": alias}))["id"] == expected
+            assert info(tool("set_style_favorite", {"style": "figma", "action": "add"}))["favorite"]
+            assert info(tool("list_styles", {"scope": "mine", "query": "figma"}))["count"] == 1
+            assert not info(tool("set_style_favorite", {"style": "figma", "action": "remove"}))["in_mine"]
+            tool("refine_style", {"style": "figma", "design": "# 测试说明", "digest": info(tool("get_style", {"style": "figma"}))["design_sha256"]}, error=True)
+            tool("trash_style", {"style": "figma"}, error=True)
+            copy = info(tool("save_style", {"style": "figma", "title": "验收用风格",
+                                             "palette_from": "resend", "element": "status-list"}))
+            mixed = info(tool("get_style", {"style": copy["id"]}))
+            donor = info(tool("get_style", {"style": "resend"}))
+            assert mixed["in_mine"] and mixed["palette"] == donor["palette"] and "混搭" in mixed["content"]
+            tool("refine_style", {"style": copy["id"], "digest": mixed["design_sha256"], "design": mixed["content"] + "\n客户编号对齐。"})
+            tool("refine_style", {"style": copy["id"], "digest": mixed["design_sha256"], "design": "过期"}, error=True)
+            assert "客户编号对齐。" in info(tool("get_style", {"style": copy["id"]}))["content"]
+            tool("trash_style", {"style": copy["id"]})
+            tool("get_style", {"style": copy["id"]}, error=True)
+            hints = catalog["search_catalog"]["annotations"]
+            assert hints["readOnlyHint"] and not hints["openWorldHint"]
+            directory = info(tool("search_catalog", {"kind": "skills", "limit": "1"}))
+            first_skill, = directory["items"]
+            assert first_skill["author"] and first_skill["agent_reference"]
+            by_author = info(tool("search_catalog", {"kind": "skills", "query": first_skill["author"], "limit": "100"}))
+            assert first_skill in by_author["items"]
+            tools = info(tool("search_catalog", {"kind": "tools", "query": "Penpot"}))
+            assert any("penpot.app" in e["url"] for e in tools["items"])
+            assert info(tool("search_catalog", {"kind": "sites", "query": "govuk-tables"}))["items"][0]["id"] == "govuk-tables"
+            assert info(tool("search_catalog", {"kind": "works", "query": work["title"]}))["items"][0]["id"] == work["id"]
+            card = info(tool("get_style", {"style": "figma"}))
             assert "colors:" in card["content"]
             assert any(path.endswith("/source/LICENSE") for path in card["source_files"].splitlines())
             assert info(tool("list_elements", {"kind": "component"}))["count"] > 0
             assert "<table" in info(tool("get_element", {"element": "status-list"}))["example"]
             tool("get_style", {"style": 4}, error=True)
-            tool("create_prototype", {"requirement": "表格", "style": "airtable", "platform": "other"}, error=True)
+            tool("create_prototype", {"requirement": "表格", "style": "figma", "platform": "other"}, error=True)
             assert info(tool("list_prototypes"))["count"] == 0
             assert info(tool("list_docs"))["templates"][0]["id"] == "prd"
             standalone = info(tool("create_doc", {"scope": "独立订单说明"}))
@@ -110,7 +145,7 @@ def verify(binary, root):
             assert resumed["template"] == "prd" and resumed["scope"] == "独立订单说明"
             Path(resumed["doc_path"]).write_text("# 独立订单说明")
             assert info(tool("get_doc", {"doc": standalone["id"]}))["state"] == "ready"
-            p = info(tool("create_prototype", {"requirement": "待处理清单", "style": "airtable"}))
+            p = info(tool("create_prototype", {"requirement": "待处理清单", "style": "figma"}))
             args = {"prototype": p["id"]}
             assert info(tool("get_prototype", args))["state"] == "pending"
             html = "<!doctype html><html><head><title>清单</title></head><body>清单</body></html>"
@@ -121,7 +156,7 @@ def verify(binary, root):
             tool("publish_prototype", dict(args, digest=sha, checks="结构测试"))
             assert Path(p["published_path"]).read_text() == html
             assert info(tool("get_prototype", args))["published_checks"] == "结构测试"
-            assert info(tool("list_prototypes"))["prototypes"][0]["style"] == "airtable"
+            assert info(tool("list_prototypes"))["prototypes"][0]["style"] == "figma"
             rev = info(tool("revise_prototype", dict(args, instruction="修改标题")))
             assert Path(rev["draft_path"]).read_text() == html
             new = info(tool("add_page", dict(args, title="订单详情")))
@@ -188,7 +223,7 @@ def verify(binary, root):
             cover.parent.mkdir(exist_ok=True)
             cover.write_bytes(image.read_bytes())
             assert info(tool("get_inspiration", args))["posterURL"] == cover.resolve().as_uri()
-            print("Passed: MCP handshake, 13 compatible tools, multipage publishing, local imports and native browser saves.")
+            print("Passed: MCP handshake, 24 tools, style collection and mixing, shared resource catalogs, multipage publishing, local imports and native browser saves.")
         finally:
             server.stdin.close()
             try:

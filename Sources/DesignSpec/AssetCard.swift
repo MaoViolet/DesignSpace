@@ -17,7 +17,11 @@ struct CoverFile: Equatable {
         UTType(filenameExtension: URL(fileURLWithPath: $0).pathExtension)?.conforms(to: .image)
           == true
       }
-      candidates = images + ["preview.html", "DESIGN.md"]
+      if asset.meta.style != nil {
+        candidates = ["preview.html"] + images + ["DESIGN.md"]
+      } else {
+        candidates = images + ["preview.html", "DESIGN.md"]
+      }
     case .elements: candidates = ["preview.html", "ELEMENT.md"]
     case .inspirations: candidates = ["REFERENCE.md"]
     case .prototypes: candidates = ["index.html"]

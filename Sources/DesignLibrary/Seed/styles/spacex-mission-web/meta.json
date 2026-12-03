@@ -1,0 +1,16 @@
+{
+  "name": "SpaceX 任务黑幕官网",
+  "slug": "spacex-mission-web",
+  "platform": "web",
+  "palette": [
+    "#080A0F",
+    "#F8F9FA",
+    "#BECBE4",
+    "#191E28",
+    "#7E8497"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/spacex",
+  "subtitle": "低亮天空、倾斜航迹和宽幅任务标题突出发射信息。",
+  "isBuiltIn": true
+}

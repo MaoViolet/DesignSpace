@@ -1,0 +1,16 @@
+{
+  "name": "精品民宿预订小程序",
+  "slug": "travel-stay-miniapp",
+  "platform": "miniapp",
+  "palette": [
+    "#F1EDDF",
+    "#33382C",
+    "#606F41",
+    "#FBFAEF",
+    "#B8BB91"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/style-seeds",
+  "subtitle": "山景插画、米色房型卡与清晰价格营造安静的预订体验。",
+  "isBuiltIn": true
+}

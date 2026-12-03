@@ -1,0 +1,16 @@
+{
+  "name": "Lamborghini 黑金超跑官网",
+  "slug": "lamborghini-noir-web",
+  "platform": "web",
+  "palette": [
+    "#101110",
+    "#F7F3E7",
+    "#FFC000",
+    "#20211F",
+    "#A78343"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/lamborghini",
+  "subtitle": "黑金配色、低矮车身和窄字大标题强调动力。",
+  "isBuiltIn": true
+}

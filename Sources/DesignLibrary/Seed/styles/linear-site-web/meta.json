@@ -1,0 +1,16 @@
+{
+  "name": "Linear 极光暗夜官网",
+  "slug": "linear-site-web",
+  "platform": "web",
+  "palette": [
+    "#0C0D10",
+    "#F2F3F5",
+    "#A5A8FA",
+    "#1B1C25",
+    "#6059AD"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/linear.app",
+  "subtitle": "低照度背景上的细轨道和紫色光晕突出产品流程。",
+  "isBuiltIn": true
+}

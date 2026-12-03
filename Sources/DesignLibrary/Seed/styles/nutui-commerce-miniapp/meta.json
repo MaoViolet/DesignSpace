@@ -1,0 +1,16 @@
+{
+  "name": "NutUI 零售交易小程序",
+  "slug": "nutui-commerce-miniapp",
+  "platform": "miniapp",
+  "palette": [
+    "#FFF5F0",
+    "#452928",
+    "#BD3525",
+    "#FFFFFF",
+    "#F3A988"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/jd-opensource/nutui",
+  "subtitle": "暖红交易色搭配块状商品缩略图，引导商品选择。",
+  "isBuiltIn": true
+}

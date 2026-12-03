@@ -1,0 +1,16 @@
+{
+  "name": "Nike 运动大字报官网",
+  "slug": "nike-athletic-web",
+  "platform": "web",
+  "palette": [
+    "#F4EFE9",
+    "#141414",
+    "#B63A27",
+    "#E4D5C0",
+    "#F14B26"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/nike",
+  "subtitle": "紧排粗体、跑道切线和强烈尺度对比形成运动海报。",
+  "isBuiltIn": true
+}

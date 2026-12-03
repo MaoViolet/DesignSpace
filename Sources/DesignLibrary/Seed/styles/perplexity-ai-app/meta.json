@@ -1,0 +1,16 @@
+{
+  "name": "AI 问答探索 APP",
+  "slug": "perplexity-ai-app",
+  "platform": "app",
+  "palette": [
+    "#F2F4ED",
+    "#202E2B",
+    "#2B736F",
+    "#FCFCF6",
+    "#A8BEB6"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/MaoViolet/DesignSpace/tree/main/scripts/style-seeds",
+  "subtitle": "用灰绿色留白区分问题、摘要与可追溯的阅读材料。",
+  "isBuiltIn": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "极简留白画册 APP",
+  "slug": "apple-editorial-app",
+  "platform": "app",
+  "palette": [
+    "#F8F8F6",
+    "#202124",
+    "#245E95",
+    "#FFFFFF",
+    "#ACBCCA"
+  ],
+  "license": "DesignSpec 项目原创，自用示例",
+  "sourceURL": "https://github.com/VoltAgent/awesome-design-md/tree/fcc70284932276d085f01ef9f83edde90b1258cb/design-md/apple",
+  "subtitle": "大留白和克制的物件插画给移动展览留出呼吸。",
+  "isBuiltIn": true
+}
