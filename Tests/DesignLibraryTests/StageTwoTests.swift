@@ -4,6 +4,39 @@ import Testing
 @testable import DesignLibrary
 
 struct StageTwoTests {
+  @Test func browserRequestRoundTripWorksInTemporaryLibrary() async throws {
+    let root = URL(fileURLWithPath: "/tmp", isDirectory: true)
+      .appendingPathComponent("designspec-bridge-" + UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: root) }
+    let bridge = try Library(root: root)
+    let client = try Library(root: root)
+    let session = try bridge.startBrowserSession()
+    let tab = SharedBrowserTab(key: UUID().uuidString, title: "B 页", url: "http://localhost/b.html")
+    _ = try bridge.pollBrowser(session, tabs: [tab])
+    #expect(try client.sharedBrowserTabs().map(\.key) == [tab.key])
+    let receipt = Task.detached { try client.captureBrowserTab(tab.key) }
+    let clock = ContinuousClock()
+    let deadline = clock.now + .seconds(2)
+    while clock.now < deadline {
+      if let command = try bridge.pollBrowser(session, tabs: [tab]) {
+        let image = try Data(contentsOf: bridge.seedRoot.appendingPathComponent(
+          "inspiration-feed/media-cache/form-studies.png"))
+        let captured = try bridge.storeCapture(WebCapture(
+          url: tab.url, title: tab.title, html: "<html><body>B 页</body></html>", colors: [],
+          fonts: [], missing: [], screenshot: "data:image/png;base64," + image.base64EncodedString()))
+        try bridge.finishBrowserRequest(command, session: session, capture: captured, error: nil)
+        let id = try await receipt.value
+        #expect(id == captured)
+        #expect(try String(contentsOf: client.captureFolder(id).appendingPathComponent("snapshot.html"),
+                           encoding: .utf8).contains("B 页"))
+        return
+      }
+      try await clock.sleep(for: .milliseconds(20))
+    }
+    _ = try await receipt.value
+    Issue.record("浏览器宿主未收到测试采集请求。")
+  }
+
   @Test func failedPageCommitKeepsPriorReleaseAndCanResume() throws {
     let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     defer { try? FileManager.default.removeItem(at: root) }

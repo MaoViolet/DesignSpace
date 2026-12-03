@@ -54,7 +54,10 @@ extension Library {
     guard fm.fileExists(atPath: parent.path) else { return [] }
     let dirs = try fm.contentsOfDirectory(at: parent, includingPropertiesForKeys: nil)
     var tabs: [(URL, SharedBrowserTab)] = []
-    for dir in dirs where UUID(uuidString: dir.lastPathComponent) != nil {
+    for id in dirs.map(\.lastPathComponent) where UUID(uuidString: id) != nil {
+      // Directory enumeration can return /private/tmp when the library uses /tmp.
+      // Keep future request and result paths anchored to the library's root spelling.
+      let dir = parent.appendingPathComponent(id)
       let list = try checked(dir.appendingPathComponent("tabs.json"))
       guard
         let date = try? list.resourceValues(forKeys: [.contentModificationDateKey])
