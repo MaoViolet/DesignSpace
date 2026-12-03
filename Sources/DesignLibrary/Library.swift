@@ -38,6 +38,7 @@ public struct Metadata: Codable, Equatable, Sendable {
   public var style: String?
   public var mix: String?
   public var template: String?
+  public var sourceDocument: String?
   public var prototype: String?
   public var references: [String]?
   public var missingResources: [String]?
@@ -339,6 +340,24 @@ public struct Library: Sendable {
     meta.prototype = prototype?.id
     meta.requirement = scope
     return try create(.docs, meta)
+  }
+
+  public func createTemplate(from document: Asset, title: String, markdown: String) throws -> Asset {
+    guard document.collection == .docs else { throw LibraryIssue("请选择需求文档。") }
+    let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !name.isEmpty, !markdown.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+      throw LibraryIssue("请填写模板名称和 Markdown 内容。")
+    }
+    let source = try requiredFile(document, "doc.md")
+    let sourceText = try String(contentsOf: source, encoding: .utf8)
+    guard !sourceText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+      throw LibraryIssue("来源文档尚未填写内容。")
+    }
+    var meta = Metadata(name: name, slug: UUID().uuidString.lowercased())
+    meta.sourceDocument = document.id
+    return try create(.templates, meta) { stage in
+      try markdown.write(to: stage.appendingPathComponent("template.md"), atomically: true, encoding: .utf8)
+    }
   }
 
   public func bind(_ document: Asset, to prototype: Asset?) throws {

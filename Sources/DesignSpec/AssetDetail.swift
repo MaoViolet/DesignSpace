@@ -7,6 +7,7 @@ struct AssetDetail: View {
   let version: Date?
   let openPrototype: (String) -> Void
   let openStyle: (String) -> Void
+  let useTemplate: (String) -> Void
   let isFavorite: Bool
   let toggleFavorite: () -> Void
   let reportError: (String) -> Void
@@ -17,6 +18,7 @@ struct AssetDetail: View {
   @State private var linkedPages: [String: String] = [:]
   @State private var issue = ""
   @State private var checks: String?
+  @State private var copiedTemplateRequest = false
   private var filename: String {
     switch asset.collection {
     case .styles: showText ? "DESIGN.md" : "preview.html"
@@ -74,7 +76,18 @@ struct AssetDetail: View {
         if let id = asset.meta.prototype, let proto = try? library.find(.prototypes, id) {
           Button("打开关联原型 · \(proto.meta.name)") { openPrototype(id) }
         }
-        Button("绑定原型") { bind = true }
+        HStack {
+          Button("绑定原型") { bind = true }
+          Button(copiedTemplateRequest ? "已复制给 Codex" : "提取模板 · 复制给 Codex") {
+            NSPasteboard.general.clearContents()
+            copiedTemplateRequest = NSPasteboard.general.setString(
+              "请从 DesignSpec 文档 \(asset.id) 提取章节、填写要求和可复用的表格结构，并用 create_template 保存个人模板。",
+              forType: .string)
+          }.disabled(!issue.isEmpty || content.isEmpty)
+        }
+      }
+      if asset.collection == .templates {
+        Button("用此模板写文档") { useTemplate(asset.id) }.disabled(!issue.isEmpty || content.isEmpty)
       }
       if asset.collection == .prototypes, issue.isEmpty {
         if let checks {
@@ -150,6 +163,11 @@ struct AssetDetail: View {
         content = ""
       } else {
         let source = try library.text(asset, filename)
+        if asset.collection == .docs, source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+          content = ""
+          issue = "文档尚未填写内容。可在 Codex 中按 ID 继续：\(asset.id)"
+          return
+        }
         content =
           filename.hasSuffix(".md") ? try library.markdownPreview(source, for: asset) : source
         issue = ""

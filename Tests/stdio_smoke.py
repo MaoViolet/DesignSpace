@@ -64,7 +64,7 @@ def verify(binary, root):
             assert init["serverInfo"]["name"] == "designspec"
             send("notifications/initialized", {}, True)
             catalog = {item["name"]: item for item in send("tools/list", {})["tools"]}
-            assert len(catalog) == 24
+            assert len(catalog) == 25
             for name in ("list_inspirations", "get_inspiration"):
                 hints = catalog[name]["annotations"]
                 assert not hints["readOnlyHint"] and hints["openWorldHint"] and not hints["destructiveHint"]
@@ -170,6 +170,25 @@ def verify(binary, root):
             assert resumed["template"] == "prd" and resumed["scope"] == "独立订单说明"
             Path(resumed["doc_path"]).write_text("# 独立订单说明")
             assert info(tool("get_doc", {"doc": standalone["id"]}))["state"] == "ready"
+            source = info(tool("create_doc", {"scope": "设备停机模拟 PRD"}))
+            source_path = Path(source["doc_path"])
+            draft = {"doc": source["id"], "title": "后台流程模板", "markdown": "# {{需求名称}}\n\n## 状态流转\n写明角色、触发条件和结果。\n"}
+            tool("create_template", draft, error=True)
+            source_path.write_text("   ")
+            tool("create_template", draft, error=True)
+            fixture = Path(__file__).resolve().parents[1] / "Examples/document-templates/maintenance-prd.md"
+            original = fixture.read_bytes()
+            source_path.write_bytes(original)
+            tool("create_template", {**draft, "markdown": "  "}, error=True)
+            personal = info(tool("create_template", draft))
+            assert personal["source_doc"] == source["id"]
+            assert Path(personal["template_path"]).read_text() == draft["markdown"]
+            listed = [row for row in info(tool("list_docs"))["templates"] if row["name"] == draft["title"]]
+            assert [row["id"] for row in listed] == [personal["id"]]
+            generated = info(tool("create_doc", {"template": personal["id"], "scope": "会议室预约"}))
+            readback = info(tool("get_doc", {"doc": generated["id"]}))
+            assert readback["template"] == personal["id"] and readback["template_path"] == personal["template_path"]
+            assert source_path.read_bytes() == original
             p = info(tool("create_prototype", {"requirement": "待处理清单", "style": "figma"}))
             args = {"prototype": p["id"]}
             assert info(tool("get_prototype", args))["state"] == "pending"
@@ -248,7 +267,7 @@ def verify(binary, root):
             cover.parent.mkdir(exist_ok=True)
             cover.write_bytes(image.read_bytes())
             assert info(tool("get_inspiration", args))["posterURL"] == cover.resolve().as_uri()
-            print("Passed: MCP handshake, 24 tools, style collection and mixing, shared resource catalogs, multipage publishing, local imports and native browser saves.")
+            print("Passed: MCP handshake, 25 tools, personal templates, style collection and mixing, shared resource catalogs, multipage publishing, local imports and native browser saves.")
         finally:
             server.stdin.close()
             try:

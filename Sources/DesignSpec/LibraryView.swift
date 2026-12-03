@@ -51,6 +51,12 @@ private enum LibraryPage: Equatable {
   }
 }
 
+private struct AssetCreation: Identifiable {
+  let collection: CollectionKind
+  var template: String?
+  var id: CollectionKind { collection }
+}
+
 struct LibraryView: View {
   let library: Library
   @Environment(\.colorScheme) private var scheme
@@ -64,7 +70,7 @@ struct LibraryView: View {
   @State private var errorText = ""
   @State private var catalogWarning = ""
   @State private var showConnection = false
-  @State private var showCreate = false
+  @State private var creation: AssetCreation?
   @State private var version: Date?
   @State private var covers: [String: CoverFile] = [:]
   @FocusState private var searching: Bool
@@ -144,6 +150,9 @@ struct LibraryView: View {
             library: library, asset: selected, version: version,
             openPrototype: { navigate(to: .prototypes, id: $0) },
             openStyle: { select(.personalStyles, id: $0) },
+            useTemplate: { id in
+              creation = AssetCreation(collection: .docs, template: id)
+            },
             isFavorite: favorites.contains(selected.id),
             toggleFavorite: { toggleFavorite(selected) }, reportError: { errorText = $0 }
           ).id(selected.collection.rawValue + selected.id)
@@ -196,8 +205,11 @@ struct LibraryView: View {
     .ignoresSafeArea(.container, edges: .top)
     .frame(minWidth: 780, minHeight: 470)
     .sheet(isPresented: $showConnection) { ConnectionView(library: library) }
-    .sheet(isPresented: $showCreate) {
-      CreateAssetView(library: library, document: collection == .docs) { asset in
+    .sheet(item: $creation) { request in
+      CreateAssetView(
+        library: library, document: request.collection == .docs,
+        preferredTemplate: request.template
+      ) { asset in
         navigate(to: asset.collection, id: asset.id)
       }
     }
@@ -223,7 +235,7 @@ struct LibraryView: View {
           gallerySearch
           if collection == .prototypes || collection == .docs {
             Button(collection == .docs ? "新建文档" : "新建原型", systemImage: "plus") {
-              showCreate = true
+              creation = AssetCreation(collection: collection)
             }.controlSize(.regular)
           }
         }
@@ -362,7 +374,7 @@ struct LibraryView: View {
   private func creationButton(_ title: String, kind: CollectionKind) -> some View {
     Button {
       navigate(to: kind)
-      showCreate = true
+      creation = AssetCreation(collection: kind)
     } label: {
       sidebarLabel(title, "square.and.pencil")
     }

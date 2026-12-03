@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct CreateAssetView: View {
   let library: Library
   let document: Bool
+  let preferredTemplate: String?
   let created: (Asset) -> Void
   @Environment(\.dismiss) private var dismiss
   @State private var choices: [Asset] = []
@@ -71,7 +72,8 @@ struct CreateAssetView: View {
     .onAppear {
       do {
         choices = try library.list(document ? .templates : .styles)
-        choice = (document ? choices.first { $0.id == "prd" } : nil)?.id ?? choices.first?.id ?? ""
+        let preferred = preferredTemplate ?? "prd"
+        choice = (document ? choices.first { $0.id == preferred } : nil)?.id ?? choices.first?.id ?? ""
         prototypes = try library.list(.prototypes)
       } catch { errorText = error.localizedDescription }
     }

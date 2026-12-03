@@ -35,7 +35,7 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 「素材 → Skill 库」可搜作者或用途，查看来源并把使用说明复制给 Codex。「工具库」可按用途寻找工具、访问原站。Codex 也能用 `search_catalog` 检索同一份本地目录，例如 `kind="skills", query="无障碍"` 或 `kind="tools", query="Penpot"`。目录保存在 `library/catalog/`。
 
-新建文档可选标准 PRD、一页纸需求、迭代变更说明或埋点需求。App 与 Codex 默认使用标准 PRD。通过 `list_docs` 可查看模板 ID，`create_doc` 返回所选模板和文档的本地路径。
+新建文档可选标准 PRD、一页纸需求、迭代变更说明或埋点需求。App 与 Codex 默认使用标准 PRD。通过 `list_docs` 可查看模板 ID，`create_doc` 返回所选模板和文档的本地路径。 打开已有文档可以复制提取指令给 Codex。Codex 从文档提炼章节与填写要求，用 `create_template` 保存到本地模板库。可在「模板管理」打开新模板，点击「用此模板写文档」，也可把新模板 ID 交给 `create_doc`。
 
 ## 生成与修订
 
@@ -54,7 +54,7 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 ## MCP 工具
 
-共 24 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style`。各项实测进度见[开发任务](docs/tickets.md)。
+共 25 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style` 和 `create_template`。各项实测进度见[开发任务](docs/tickets.md)。
 
 ## 验证
 
