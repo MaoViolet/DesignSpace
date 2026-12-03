@@ -57,6 +57,7 @@ public struct LibraryIssue: LocalizedError, Sendable {
 
 public struct Library: Sendable {
   public let root: URL
+  let seedRoot: URL
   private var fm: FileManager { .default }
 
   public static var defaultRoot: URL {
@@ -68,6 +69,7 @@ public struct Library: Sendable {
   }
 
   public init(root: URL = Library.defaultRoot) throws {
+    let fm = FileManager.default
     self.root = root.standardizedFileURL.resolvingSymlinksInPath()
     try fm.createDirectory(at: self.root, withIntermediateDirectories: true)
     let installedSeed = Bundle.main.executableURL?
@@ -80,6 +82,7 @@ public struct Library: Sendable {
       seedRoot = Bundle.module.url(forResource: "Seed", withExtension: nil)
     }
     guard let seedRoot else { throw LibraryIssue("安装缺少初始资产。") }
+    self.seedRoot = seedRoot
     try locked {
       for category in CollectionKind.allCases {
         let folder = try checked(self.root.appendingPathComponent(category.folder))

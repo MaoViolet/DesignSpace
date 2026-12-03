@@ -16,6 +16,6 @@ struct DesignSpecApp: App {
       }
     }
     .windowStyle(.hiddenTitleBar)
-    .defaultSize(width: 1140, height: 730)
+    .defaultSize(width: 1366, height: 913)
   }
 }

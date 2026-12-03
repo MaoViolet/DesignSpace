@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "form-studies",
+      "title": "Form Studies · 图形工坊",
+      "category": "Branding",
+      "creatorName": "DesignSpec",
+      "sourceUrl": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/styles/figma",
+      "posterUrl": "/media/form-studies.png",
+      "aspectW": 800,
+      "aspectH": 600,
+      "isVideo": false
+    },
+    {
+      "id": "mailroom",
+      "title": "Mailroom · 投递报告",
+      "category": "Web",
+      "creatorName": "DesignSpec",
+      "sourceUrl": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/styles/resend",
+      "posterUrl": "/media/mailroom.png",
+      "aspectW": 800,
+      "aspectH": 540,
+      "isVideo": false
+    },
+    {
+      "id": "design-review",
+      "title": "设计评审清单",
+      "category": "Product",
+      "creatorName": "DesignSpec",
+      "sourceUrl": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/styles/airtable",
+      "posterUrl": "/media/design-review.png",
+      "aspectW": 700,
+      "aspectH": 460,
+      "isVideo": false
+    },
+    {
+      "id": "state-filter",
+      "title": "订单状态筛选",
+      "category": "Product",
+      "creatorName": "DesignSpec",
+      "sourceUrl": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/library/elements/status-list",
+      "posterUrl": "/media/state-filter.png",
+      "aspectW": 640,
+      "aspectH": 440,
+      "isVideo": false
+    },
+    {
+      "id": "disclosure-motion",
+      "title": "展开配送说明",
+      "category": "Motion",
+      "creatorName": "DesignSpec",
+      "sourceUrl": "https://github.com/MaoViolet/DesignSpace/tree/main/Sources/DesignLibrary/Seed/library/elements/disclosure-motion",
+      "posterUrl": "/media/disclosure-motion.png",
+      "aspectW": 640,
+      "aspectH": 420,
+      "isVideo": false
+    }
+  ]
+}

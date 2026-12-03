@@ -26,6 +26,8 @@ def save_from_browser(binary, env, capture):
 
 def verify(binary, root):
     env = dict(os.environ, DESIGNSPEC_LIBRARY=str(root))
+    feed_manifest = root / "inspiration-feed" / "feed.json"
+    had_feed = feed_manifest.exists()
     with subprocess.Popen([binary], env=env, text=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE) as server:
         seq = 0
 
@@ -62,10 +64,33 @@ def verify(binary, root):
             send("notifications/initialized", {}, True)
             catalog = {item["name"]: item for item in send("tools/list", {})["tools"]}
             assert len(catalog) == 19
+            for name in ("list_inspirations", "get_inspiration"):
+                hints = catalog[name]["annotations"]
+                assert not hints["readOnlyHint"] and hints["openWorldHint"] and not hints["destructiveHint"]
             for kind in ["component", "motion", "icon", "palette", "font"]:
                 assert info(tool("list_elements", {"kind":kind}))["count"] >= 1
             assert info(tool("get_inspiration", {"site":"govuk-tables"}))["sourceURL"].startswith("https://")
-            assert info(tool("list_inspirations"))["count"] >= 1
+            sites = info(tool("list_inspirations"))
+            assert "govuk-tables" in {site["id"] for site in sites["inspirations"]}
+            assert feed_manifest.exists() == had_feed
+            first = info(tool("list_inspirations", {"scope": "works", "limit": "1"}))
+            if feed_manifest.exists():
+                assert "note" not in first
+            else:
+                assert "离线示例" in first["note"]
+            work, = first["inspirations"]
+            assert first["total"] >= 2 and first["count"] == 1 and first["next_offset"] == "1"
+            second = info(tool("list_inspirations", {"scope": "works", "limit": "1", "offset": first["next_offset"]}))
+            assert second["inspirations"][0]["id"] != work["id"]
+            detail = info(tool("get_inspiration", {"scope": "works", "site": work["id"]}))
+            assert detail["title"] == work["title"] and detail["sourceURL"] == work["sourceURL"]
+            assert detail.get("note") == first.get("note")
+            assert detail["posterURL"].startswith(("file://", "https://"))
+            filtered = info(tool("list_inspirations", {"scope": "works", "query": work["title"], "category": work["category"]}))
+            assert work["id"] in {row["id"] for row in filtered["inspirations"]}
+            assert info(tool("list_inspirations", {"scope": "works", "offset": str(first["total"])}))["count"] == 0
+            tool("list_inspirations", {"scope": "works", "limit": "101"}, error=True)
+            tool("get_inspiration", {"scope": "works", "site": "absent-work"}, error=True)
             assert info(tool("list_capture_tabs")) == []
             tool("capture_webpage", {"tab":"missing"}, error=True)
             assert catalog["list_styles"]["annotations"]["readOnlyHint"]
@@ -149,6 +174,20 @@ def verify(binary, root):
                 else:
                     assert saved["state"] == "ready" and preview.read_text() == html
                     assert len(saved["published_pages"]) == 1
+            # An open MCP connection must notice another process importing a feed or caching a preview.
+            entry = {"id": "feed-update", "title": "Revised Work", "category": "Web",
+                     "creatorName": "Jane", "sourceUrl": "https://example.org/work", "aspectW": 4,
+                     "aspectH": 3, "posterUrl": "/media/cover.png"}
+            feed_manifest.parent.mkdir(exist_ok=True)
+            replacement = feed_manifest.with_suffix(".new")
+            replacement.write_text(json.dumps({"version": 1, "mediaBaseUrl": "https://example.org", "items": [entry]}))
+            replacement.replace(feed_manifest)
+            args = {"scope": "works", "site": entry["id"]}
+            assert info(tool("get_inspiration", args))["posterURL"] == "https://example.org/media/cover.png"
+            cover = feed_manifest.parent / "media-cache" / "cover.png"
+            cover.parent.mkdir(exist_ok=True)
+            cover.write_bytes(image.read_bytes())
+            assert info(tool("get_inspiration", args))["posterURL"] == cover.resolve().as_uri()
             print("Passed: MCP handshake, 13 compatible tools, multipage publishing, local imports and native browser saves.")
         finally:
             server.stdin.close()

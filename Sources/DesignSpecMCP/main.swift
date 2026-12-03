@@ -27,12 +27,13 @@ do {
   let server = Server(
     name: "designspec", version: "0.2.0", instructions: instructions,
     capabilities: .init(tools: .init(listChanged: false)))
+  let service = ToolService(library: library)
   await server.withMethodHandler(ListTools.self) { _ in
     .init(tools: operations.map(\.tool))
   }
   await server.withMethodHandler(CallTool.self) { request in
     do {
-      let output = try ToolService(library: library).run(request.name, request.arguments ?? [:])
+      let output = try await service.run(request.name, request.arguments ?? [:])
       return .init(content: [.text(text: output, annotations: nil, _meta: nil)])
     } catch {
       return .init(

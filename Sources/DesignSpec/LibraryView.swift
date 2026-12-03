@@ -36,10 +36,25 @@ extension CollectionKind {
   }
 }
 
+private enum LibraryPage: Equatable {
+  case feed
+  case personalStyles
+  case assets(CollectionKind)
+
+  var collection: CollectionKind {
+    switch self {
+    case .feed: .inspirations
+    case .personalStyles: .styles
+    case .assets(let kind): kind
+    }
+  }
+}
+
 struct LibraryView: View {
   let library: Library
   @Environment(\.colorScheme) private var scheme
-  @State private var collection: CollectionKind = .styles
+  @State private var page: LibraryPage = .feed
+  private var collection: CollectionKind { page.collection }
   @State private var items: [Asset] = []
   @State private var selection: String?
   @State private var query = ""
@@ -57,14 +72,35 @@ struct LibraryView: View {
 
   var body: some View {
     HStack(spacing: 0) {
-      VStack(alignment: .leading, spacing: 26) {
+      VStack(alignment: .leading, spacing: 18) {
         HStack(spacing: 8) {
           Image(systemName: "square.3.layers.3d")
-            .font(.system(size: 21, weight: .medium)).accessibilityHidden(true)
-          Text("DesignSpec").font(.system(size: 20, weight: .semibold)).tracking(-0.7)
+            .font(.system(size: 16, weight: .medium)).accessibilityHidden(true)
+          Text("DesignSpec").font(.system(size: 16, weight: .semibold))
         }.padding(.horizontal, 9)
-        sidebarGroup("参考资料", [.inspirations, .styles, .elements])
-        sidebarGroup("工作区", [.prototypes, .docs, .templates])
+        ScrollView {
+          VStack(alignment: .leading, spacing: 17) {
+            sidebarGroup("素材", "square.grid.2x2") {
+              sidebarItem("灵感库", "lightbulb", .feed)
+              sidebarItem("风格库", "swatchpalette", .assets(.styles))
+              sidebarItem("元素库", "square.3.layers.3d", .assets(.elements))
+              sidebarItem("站点参考", "bookmark", .assets(.inspirations))
+            }
+            sidebarGroup("风格", "swatchpalette") {
+              sidebarItem("我的风格", "folder", .personalStyles)
+            }
+            sidebarGroup("设计", "rectangle.on.rectangle") {
+              creationButton("新建设计", kind: .prototypes)
+              sidebarItem("我的设计", "folder", .assets(.prototypes))
+            }
+            sidebarGroup("文档", "doc.text") {
+              creationButton("新建文档", kind: .docs)
+              sidebarItem("模板管理", "doc.on.doc", .assets(.templates))
+              sidebarItem("我的文档", "doc.text", .assets(.docs))
+            }
+          }
+        }
+        .scrollIndicators(.hidden)
         Spacer()
         VStack(alignment: .leading, spacing: 5) {
           Divider().padding(.bottom, 7)
@@ -82,16 +118,18 @@ struct LibraryView: View {
         }
       }
       .buttonStyle(.plain)
-      .padding(.top, 48).padding(.bottom, 14).padding(.horizontal, 13).frame(width: 184)
+      .padding(.top, 43).padding(.bottom, 12).padding(.horizontal, 9).frame(width: 182)
       .background(
         scheme == .light ? Color(red: 0.96, green: 0.956, blue: 0.945) : Color(white: 0.115))
       Divider()
       VStack(alignment: .leading, spacing: 0) {
-        if let selected {
+        if page == .feed {
+          InspirationFeedView(library: library)
+        } else if let selected {
           Button {
             selection = nil
           } label: {
-            Label("返回" + collection.title, systemImage: "chevron.left")
+            Label("返回" + pageTitle, systemImage: "chevron.left")
           }
           .buttonStyle(.plain).foregroundStyle(.secondary)
           .keyboardShortcut("[", modifiers: .command)
@@ -120,7 +158,7 @@ struct LibraryView: View {
           } else {
             ScrollView {
               VStack(alignment: .leading, spacing: 30) {
-                if collection == .styles {
+                if page == .assets(.styles) {
                   shelf("内置风格", items.filter { $0.meta.isBuiltIn == true })
                   shelf("我的风格", items.filter { $0.meta.isBuiltIn != true })
                 } else {
@@ -158,7 +196,7 @@ struct LibraryView: View {
   private var galleryHeader: some View {
     VStack(alignment: .leading, spacing: 17) {
       HStack(spacing: 10) {
-        Text(collection.title).font(.system(size: 24, weight: .semibold))
+        Text(pageTitle).font(.system(size: 24, weight: .semibold))
         Spacer()
         HStack(spacing: 7) {
           Button {
@@ -166,8 +204,8 @@ struct LibraryView: View {
           } label: {
             Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
           }.buttonStyle(.plain).keyboardShortcut("f", modifiers: .command)
-            .accessibilityLabel("搜索" + collection.title)
-          TextField("搜索" + collection.title, text: $query)
+            .accessibilityLabel("搜索" + pageTitle)
+          TextField("搜索" + pageTitle, text: $query)
             .textFieldStyle(.plain).focused($searching)
           if !query.isEmpty {
             Button {
@@ -236,21 +274,39 @@ struct LibraryView: View {
     }
   }
 
-  private func sidebarGroup(_ title: String, _ kinds: [CollectionKind]) -> some View {
-    VStack(alignment: .leading, spacing: 3) {
-      Text(title).font(.caption.weight(.medium)).foregroundStyle(.secondary)
-        .padding(.leading, 11).padding(.bottom, 4)
-      ForEach(kinds, id: \.self) { kind in
-        Button {
-          navigate(to: kind)
-        } label: {
-          sidebarLabel(kind.title, kind.symbol)
-            .background(
-              collection == kind ? Color.primary.opacity(0.075) : .clear,
-              in: .rect(cornerRadius: 7))
-        }.accessibilityAddTraits(collection == kind ? .isSelected : [])
-      }
+  private var pageTitle: String {
+    switch page {
+    case .feed: "灵感库"
+    case .personalStyles: "我的风格"
+    case .assets(.inspirations): "站点参考"
+    case .assets: collection.title
     }
+  }
+
+  private func sidebarGroup<Content: View>(
+    _ title: String, _ symbol: String, @ViewBuilder items: () -> Content
+  ) -> some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Label(title, systemImage: symbol)
+        .font(.system(size: 13, weight: .semibold))
+        .padding(.leading, 7).padding(.bottom, 4)
+      items()
+    }
+  }
+
+  private func sidebarItem(_ title: String, _ symbol: String, _ destination: LibraryPage) -> some View {
+    Button { select(destination) } label: {
+      sidebarLabel(title, symbol)
+        .background(page == destination ? Color.primary.opacity(0.075) : .clear,
+                    in: .rect(cornerRadius: 7))
+    }.accessibilityAddTraits(page == destination ? .isSelected : [])
+  }
+
+  private func creationButton(_ title: String, kind: CollectionKind) -> some View {
+    Button {
+      navigate(to: kind)
+      showCreate = true
+    } label: { sidebarLabel(title, "square.and.pencil") }
   }
 
   private func sidebarLabel(_ title: String, _ symbol: String) -> some View {
@@ -264,7 +320,11 @@ struct LibraryView: View {
   }
 
   private func navigate(to kind: CollectionKind, id: String? = nil) {
-    collection = kind
+    select(.assets(kind), id: id)
+  }
+
+  private func select(_ destination: LibraryPage, id: String? = nil) {
+    page = destination
     selection = id
     query = ""
     filter = ""
@@ -273,11 +333,16 @@ struct LibraryView: View {
   }
 
   private func reload() {
+    guard page != .feed else {
+      catalogWarning = ""
+      return
+    }
     do {
-      let (assets, warnings) = try library.scan(
+      let (allAssets, warnings) = try library.scan(
         collection, query: query,
         platform: collection == .styles && !filter.isEmpty ? filter : nil,
         kind: collection == .elements && !filter.isEmpty ? filter : nil)
+      let assets = page == .personalStyles ? allAssets.filter { $0.meta.isBuiltIn != true } : allAssets
       catalogWarning = warnings.joined(separator: "\n")
       if assets != items { items = assets }
       guard let selected else {

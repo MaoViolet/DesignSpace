@@ -13,6 +13,14 @@ open "$HOME/Applications/DesignSpec.app"
 
 App 左下角选择「连接 Codex」，可一键登记或复制配置。在当前项目打开新的 Codex 会话，指定页面后说“帮我设计一下这个页面”。Codex 可查询本地参考，在写入前让你选「直接改项目」或「先做独立原型」。资产默认位于 ~/Documents/DesignSpec/。通过 `DESIGNSPEC_LIBRARY` 环境变量可为开发验证指定另一目录，接入配置会带上当前库的位置。
 
+## 灵感首页
+
+打开 App 直接进入「素材 → 灵感库」。顶部可按作品分类筛选，搜索框可查标题或作者。点卡片可查看大图、播放作品附带的视频或打开原站。「站点参考」保留原有的网站笔记。
+
+首次联网取用作品流时，DesignSpec 把公开清单保存到独立库的 `inspiration-feed/feed.json`。后续优先读取这份本地清单。已浏览并成功读取的海报、头像保存在同目录的 `media-cache/`。已有本地视频可以离线播放，其余视频播放时需要联网。首次离线且库中没有清单时，随包提供五个来自本项目页面或组件的预览。[公开作品清单](https://pub-325bddd3e16a47439141ff316ce3df95.r2.dev/feed.json)
+
+在 Codex 里可以说“到灵感库找动效作品”。`list_inspirations(scope="works", category="动效")` 返回可翻页的作品清单，`get_inspiration(scope="works", site="作品 ID")` 可取作者、原站和预览地址。不传 `scope` 时沿用原有的站点参考查询。
+
 ## 生成与修订
 
 - 在 Codex 指定现有界面，根据真实页面信息选参考，并选择「直接改项目」或「先做独立原型」。
