@@ -47,34 +47,32 @@ struct CreatePrototypeView: View {
   private var borrowedStyle: Asset? {
     styles.first { $0.id == styleID && $0.meta.platform != platform }
   }
-  private var surface: Color {
-    scheme == .light ? Color(red: 0.986, green: 0.981, blue: 0.972) : Color(white: 0.108)
+  private let workspaceWidth: CGFloat = 770
+  private let accent = Color(red: 0.19, green: 0.35, blue: 0.31)
+  private var selectionInk: Color { scheme == .light ? accent : Color(red: 0.64, green: 0.81, blue: 0.74) }
+  private var paper: Color { scheme == .light ? .white : Color(white: 0.09) }
+  private var panel: Color {
+    scheme == .light ? Color(red: 0.969, green: 0.957, blue: 0.934) : Color(white: 0.15)
   }
+  private var hairline: Color { Color.primary.opacity(0.12) }
 
   var body: some View {
     VStack(spacing: 0) {
       ScrollView {
-        VStack(alignment: .leading, spacing: 22) {
-          Text("新建设计").font(.system(size: 26, weight: .semibold))
-            .accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: 23) {
+          Text("新建设计").font(.system(size: 25, weight: .semibold)).accessibilityAddTraits(.isHeader)
+          deliveryOverview
           platformSection
           styleSection
           mixSection
-          VStack(alignment: .leading, spacing: 9) {
-            Text("设计需求").font(.headline)
-            TextField("描述使用者、要展示的内容和需要完成的操作", text: $requirement, axis: .vertical)
-              .lineLimit(4...9).padding(9).textFieldStyle(.plain)
-              .background(.background, in: .rect(cornerRadius: 7))
-              .overlay { RoundedRectangle(cornerRadius: 7).strokeBorder(.secondary.opacity(0.25)) }
-            TextField("设计名称（可选）", text: $title, prompt: Text("默认从需求取名"))
-          }
+          requirementSection
           referencesSection
         }
         .disabled(saving)
-        .frame(maxWidth: 860)
-        .padding(.horizontal, 30).padding(.top, 30).padding(.bottom, 26)
+        .frame(maxWidth: workspaceWidth)
+        .padding(.horizontal, 28).padding(.top, 42).padding(.bottom, 24)
         .frame(maxWidth: .infinity)
-      }.background(surface)
+      }.background(paper)
       Divider()
       actions
     }
@@ -96,23 +94,59 @@ struct CreatePrototypeView: View {
     }
   }
 
+  private var deliveryOverview: some View {
+    HStack(alignment: .top, spacing: 18) {
+      deliveryItem("交给 Codex", "复制任务，在 Codex 中继续制作。", symbol: "terminal")
+      deliveryItem("在 App 内生成", "工作稿会保存在「我的设计」，预览后可发布。", symbol: "macwindow")
+    }
+    .padding(.horizontal, 17).padding(.vertical, 15)
+    .frame(maxWidth: .infinity, alignment: .leading)
+    .background(panel, in: .rect(cornerRadius: 12))
+  }
+
+  private func deliveryItem(_ title: String, _ detail: String, symbol: String) -> some View {
+    VStack(alignment: .leading, spacing: 5) {
+      Image(systemName: symbol).font(.system(size: 15, weight: .medium))
+        .foregroundStyle(selectionInk).frame(width: 30, height: 29)
+        .background(paper, in: .rect(cornerRadius: 7)).accessibilityHidden(true)
+      Text(title).font(.system(size: 13, weight: .semibold))
+      Text(detail).font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+    }.frame(maxWidth: .infinity, alignment: .leading)
+  }
+
   private var platformSection: some View {
-    VStack(alignment: .leading, spacing: 8) {
-      Text("目标平台").font(.headline)
-      Picker("目标平台", selection: $platform) {
-        ForEach(platforms, id: \.key) { Text($0.title).tag($0.key) }
-      }.pickerStyle(.segmented).labelsHidden()
+    VStack(alignment: .leading, spacing: 9) {
+      Text("目标平台").font(.headline).accessibilityAddTraits(.isHeader)
+      HStack(spacing: 7) {
+        ForEach(platforms, id: \.key) { entry in
+          let selected = platform == entry.key
+          Button { platform = entry.key } label: {
+            Label(entry.title, systemImage: entry.key == "web" ? "globe" : entry.key == "app" ? "iphone" : "square.grid.2x2")
+              .font(.system(size: 13, weight: selected ? .semibold : .medium))
+              .foregroundStyle(selected ? selectionInk : Color.secondary)
+              .frame(maxWidth: .infinity, minHeight: 34)
+              .background(selected ? panel : paper, in: .rect(cornerRadius: 7))
+              .overlay { RoundedRectangle(cornerRadius: 7).strokeBorder(selected ? selectionInk.opacity(0.28) : hairline) }
+              .contentShape(.rect)
+          }
+          .buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+        }
+      }
     }
   }
 
   private var styleSection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      HStack {
-        Text("主风格").font(.headline)
+      HStack(alignment: .firstTextBaseline) {
+        Text("主风格").font(.headline).accessibilityAddTraits(.isHeader)
         Spacer()
-        Picker("风格范围", selection: $source) {
-          ForEach(StyleSource.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-        }.pickerStyle(.segmented).labelsHidden().fixedSize()
+        Menu {
+          ForEach(StyleSource.allCases, id: \.self) { item in
+            Button(item.rawValue, systemImage: item == source ? "checkmark" : "tray") { source = item }
+          }
+        } label: {
+          Label(source.rawValue + " · \(platformStyles.count) 张", systemImage: "line.3.horizontal.decrease")
+        }.menuStyle(.borderlessButton).fixedSize().accessibilityLabel("风格范围：" + source.rawValue)
       }
       if platformStyles.isEmpty, borrowedStyle == nil {
         Text("当前范围内暂无这个平台的风格。").font(.callout).foregroundStyle(.secondary)
@@ -133,7 +167,7 @@ struct CreatePrototypeView: View {
             }
           }
         }
-      }.fixedSize()
+      }.menuStyle(.borderlessButton).fixedSize()
     }
   }
 
@@ -142,33 +176,36 @@ struct CreatePrototypeView: View {
     return Button {
       styleID = asset.id
     } label: {
-      AssetCard(library: library, asset: asset, file: CoverFile(library: library, asset: asset))
-        .padding(8)
-        .frame(width: 190)
-        .background(.background, in: .rect(cornerRadius: 10))
+      VStack(alignment: .leading, spacing: 7) {
+        AssetCard(
+          library: library, asset: asset, file: CoverFile(library: library, asset: asset),
+          showsCaption: false
+        )
         .overlay {
-          RoundedRectangle(cornerRadius: 10)
-            .strokeBorder(selected ? Color.accentColor : Color.secondary.opacity(0.19), lineWidth: selected ? 2 : 1)
+          if selected { RoundedRectangle(cornerRadius: 10).strokeBorder(selectionInk, lineWidth: 1.5) }
         }
-        .overlay(alignment: .topTrailing) {
+        .overlay(alignment: .topLeading) {
           if selected {
             Image(systemName: "checkmark.circle.fill").symbolRenderingMode(.palette)
-              .foregroundStyle(.white, Color.accentColor).font(.system(size: 19)).padding(13)
+              .foregroundStyle(.white, accent).font(.system(size: 17)).padding(8)
               .accessibilityHidden(true)
           }
         }
+        Text(asset.meta.name).font(.system(size: 12, weight: selected ? .semibold : .medium))
+          .lineLimit(1).padding(.horizontal, 2)
+      }.frame(width: 177, alignment: .leading)
     }
     .buttonStyle(.plain)
     .accessibilityLabel(asset.meta.name)
     .accessibilityAddTraits(selected ? .isSelected : [])
-    .overlay(alignment: .topLeading) {
+    .overlay(alignment: .topTrailing) {
       Button { inspectedStyle = asset } label: {
         Image(systemName: "arrow.up.left.and.arrow.down.right")
           .frame(width: 25, height: 25).background(.regularMaterial, in: .circle)
       }
       .buttonStyle(.plain)
       .accessibilityLabel("放大预览 " + asset.meta.name)
-      .padding(14)
+      .padding(7)
     }
   }
 
@@ -188,11 +225,31 @@ struct CreatePrototypeView: View {
         TextField("额外说明（可选）", text: $mixNote)
       }.padding(.top, 9)
     } label: {
-      Text("混搭").font(.headline)
+      HStack(spacing: 7) {
+        Text("混搭").font(.subheadline.weight(.semibold))
+        if !mixing {
+          Text(mixSelection.values.contains { !$0.isEmpty } || !mixNote.isEmpty ? "已设置" : "调整主风格的局部元素（可选）")
+            .font(.caption).foregroundStyle(.secondary)
+        }
+      }
     }
-    .padding(13)
-    .background(.background, in: .rect(cornerRadius: 9))
-    .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(.secondary.opacity(0.18)) }
+    .padding(11)
+    .background(panel, in: .rect(cornerRadius: 8))
+  }
+
+  private var requirementSection: some View {
+    VStack(alignment: .leading, spacing: 9) {
+      HStack {
+        Text("设计需求").font(.headline).accessibilityAddTraits(.isHeader)
+        Spacer()
+        TextField("设计名称（可选）", text: $title, prompt: Text("默认从需求取名"))
+          .font(.caption).frame(width: 158)
+      }
+      TextField("描述使用者、要展示的内容和需要完成的操作", text: $requirement, axis: .vertical)
+        .lineLimit(5...10).padding(11).textFieldStyle(.plain)
+        .background(paper, in: .rect(cornerRadius: 8))
+        .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(hairline) }
+    }
   }
 
   private struct MixOption: Hashable {
@@ -212,14 +269,16 @@ struct CreatePrototypeView: View {
 
   private var referencesSection: some View {
     VStack(alignment: .leading, spacing: 10) {
-      Text("参考资料").font(.headline)
+      HStack {
+        Text("参考资料").font(.headline).accessibilityAddTraits(.isHeader)
+        Spacer()
+        Text("图片或 HTML · 可直接拖入").font(.caption).foregroundStyle(.secondary)
+      }
       VStack(alignment: .leading, spacing: 8) {
         HStack(spacing: 10) {
           Button("选择图片或 HTML…", systemImage: "plus", action: chooseFiles)
           Button("粘贴截图", systemImage: "document.on.clipboard", action: pasteScreenshot)
         }
-        Text("可将图片或 HTML 拖到这里。参考影响布局和内容，样式采用所选风格。")
-          .font(.caption).foregroundStyle(.secondary)
         ForEach(attachments) { entry in
           HStack {
             Text(entry.name).lineLimit(1)
@@ -232,8 +291,8 @@ struct CreatePrototypeView: View {
       }
       .frame(maxWidth: .infinity, alignment: .leading)
       .padding(14)
-      .background(dropTarget ? Color.accentColor.opacity(0.10) : Color.secondary.opacity(0.04), in: .rect(cornerRadius: 9))
-      .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(.secondary.opacity(0.35), style: StrokeStyle(dash: [4, 4])) }
+      .background(dropTarget ? selectionInk.opacity(0.10) : panel.opacity(0.45), in: .rect(cornerRadius: 9))
+      .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(hairline, style: StrokeStyle(dash: [4, 4])) }
       .dropDestination(for: URL.self) { urls, _ in
         !saving && addFiles(urls)
       } isTargeted: { dropTarget = $0 }
@@ -257,9 +316,9 @@ struct CreatePrototypeView: View {
         }
       }
     }
-    .frame(maxWidth: 860)
-    .padding(.horizontal, 30).padding(.vertical, 11)
-    .frame(maxWidth: .infinity).background(surface)
+    .frame(maxWidth: workspaceWidth)
+    .padding(.horizontal, 28).padding(.vertical, 11)
+    .frame(maxWidth: .infinity).background(paper)
   }
 
   private var modelStatus: some View {
@@ -275,6 +334,7 @@ struct CreatePrototypeView: View {
       Button("创建并复制给 Codex") { save(useModel: false) }
         .keyboardShortcut(.return, modifiers: .command)
         .buttonStyle(.borderedProminent)
+        .tint(accent)
     }.disabled(!canCreate).fixedSize()
   }
 

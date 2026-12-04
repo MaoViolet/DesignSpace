@@ -95,6 +95,7 @@ struct AssetCard: View {
   let library: Library
   let asset: Asset
   let file: CoverFile?
+  var showsCaption = true
   @State private var hovered = false
   @State private var liveHTML: String?
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -120,7 +121,8 @@ struct AssetCard: View {
               } else if let bitmap {
                 Image(nsImage: bitmap).resizable().aspectRatio(contentMode: .fill)
                   .frame(
-                    width: geometry.size.width, height: geometry.size.height, alignment: .topLeading
+                    width: geometry.size.width, height: geometry.size.height,
+                    alignment: showsCaption ? .topLeading : .center
                   )
               } else {
                 switch content {
@@ -145,16 +147,18 @@ struct AssetCard: View {
         .overlay {
           RoundedRectangle(cornerRadius: 10).strokeBorder(.primary.opacity(hovered ? 0.32 : 0.12))
         }
-      HStack(alignment: .top, spacing: 8) {
-        Image(systemName: asset.collection.symbol).font(.system(size: 13, weight: .medium))
-          .frame(width: 23, height: 23)
-          .background(.primary.opacity(0.055), in: .rect(cornerRadius: 6))
-        VStack(alignment: .leading, spacing: 4) {
-          Text(asset.meta.name).font(.system(size: 13, weight: .semibold)).lineLimit(1)
-          if let subtitle = asset.meta.subtitle ?? asset.meta.requirement ?? asset.meta.sourceURL {
-            Text(subtitle).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
-          }
-        }.frame(maxWidth: .infinity, alignment: .leading)
+      if showsCaption {
+        HStack(alignment: .top, spacing: 8) {
+          Image(systemName: asset.collection.symbol).font(.system(size: 13, weight: .medium))
+            .frame(width: 23, height: 23)
+            .background(.primary.opacity(0.055), in: .rect(cornerRadius: 6))
+          VStack(alignment: .leading, spacing: 4) {
+            Text(asset.meta.name).font(.system(size: 13, weight: .semibold)).lineLimit(1)
+            if let subtitle = asset.meta.subtitle ?? asset.meta.requirement ?? asset.meta.sourceURL {
+              Text(subtitle).font(.system(size: 11)).foregroundStyle(.secondary).lineLimit(1)
+            }
+          }.frame(maxWidth: .infinity, alignment: .leading)
+        }
       }
     }
     .contentShape(.rect).onHover { hovered = $0 }
