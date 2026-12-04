@@ -64,7 +64,7 @@ def verify(binary, root):
             assert init["serverInfo"]["name"] == "designspec"
             send("notifications/initialized", {}, True)
             catalog = {item["name"]: item for item in send("tools/list", {})["tools"]}
-            assert len(catalog) == 25
+            assert len(catalog) == 26
             for name in ("list_inspirations", "get_inspiration"):
                 hints = catalog[name]["annotations"]
                 assert not hints["readOnlyHint"] and hints["openWorldHint"] and not hints["destructiveHint"]
@@ -192,6 +192,7 @@ def verify(binary, root):
             p = info(tool("create_prototype", {"requirement": "待处理清单", "style": "figma"}))
             args = {"prototype": p["id"]}
             assert info(tool("get_prototype", args))["state"] == "pending"
+            assert info(tool("list_comments", {**args, "page": "home"})) == []
             html = "<!doctype html><html><head><title>清单</title></head><body>清单</body></html>"
             Path(p["draft_path"]).write_text(html)
             sha = info(tool("get_prototype", args))["draft_sha256"]
@@ -267,7 +268,7 @@ def verify(binary, root):
             cover.parent.mkdir(exist_ok=True)
             cover.write_bytes(image.read_bytes())
             assert info(tool("get_inspiration", args))["posterURL"] == cover.resolve().as_uri()
-            print("Passed: MCP handshake, 25 tools, personal templates, style collection and mixing, shared resource catalogs, multipage publishing, local imports and native browser saves.")
+            print("Passed: MCP handshake, 26 tools, personal templates, style collection and mixing, shared resource catalogs, multipage publishing, local imports and native browser saves.")
         finally:
             server.stdin.close()
             try:

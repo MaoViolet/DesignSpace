@@ -44,6 +44,8 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 - 给已有原型加详情页时，Codex 用 `add_page` 取得新页的工作路径，在 `draft/` 中补上首页入口和返回链接。每页都是可离线打开的 HTML。中途退出可按同一原型 ID 续写。
 - Codex 先记录 `get_prototype` 返回的草稿摘要，断网验证页面往返和关键操作，再用 `publish_prototype` 提交摘要和实测结果。整组发布后可从 App 或原有的首页书签打开。若 Codex 只能写当前项目，可以授予草稿目录写入权限。关联 PRD 按模板写入 `doc.md`。
 
+打开已发布的原型后，可以用「点选元素」修改一处静态文字，或在该元素下保存批注。「批注」可以跳回对应页面并标出元素，也可以用「复制给 Codex」把修改交给 Codex。Codex 通过 `list_comments` 读取批注并核对工作稿。动态生成或位置无法确认的文字可以留批注。已有未发布修改时，App 会先提示处理工作稿。
+
 ## 从浏览器取参考
 
 1. 在 DesignSpec 的「连接 Codex」中选择实际使用的浏览器，点「准备扩展」。在该浏览器的扩展管理页开启开发者模式，选择「加载已解压的扩展」，选中 Finder 显示的 `BrowserExtension` 文件夹。命令行也可以准备，例如 `"$HOME/Applications/DesignSpec.app/Contents/MacOS/designspec-mcp" --prepare-browser Ego` 会显示同一文件夹的路径。
@@ -60,7 +62,7 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 ## MCP 工具
 
-共 25 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style` 和 `create_template`。各项实测进度见[开发任务](docs/tickets.md)。
+共 26 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_comments`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style` 和 `create_template`。各项实测进度见[开发任务](docs/tickets.md)。
 
 ## 验证
 

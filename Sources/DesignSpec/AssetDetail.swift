@@ -101,6 +101,8 @@ struct AssetDetail: View {
       }
       if !issue.isEmpty {
         Text(issue).foregroundStyle(.secondary).textSelection(.enabled)
+      } else if asset.collection == .prototypes, !linkedPages.isEmpty {
+        PrototypeFeedbackView(library: library, prototype: asset, content: content, pages: linkedPages, onEdited: read)
       } else {
         OfflinePreview(html: content, linkedPages: linkedPages)
           .clipShape(.rect(cornerRadius: 10))
