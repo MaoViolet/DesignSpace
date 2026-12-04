@@ -132,6 +132,14 @@ struct AssetDetail: View {
           if hasDraft {
             Button("预览工作稿") { showDraft = true }
           }
+          if publishedPages.isEmpty {
+            Button("复制给 Codex") {
+              NSPasteboard.general.clearContents()
+              NSPasteboard.general.setString(
+                "请用 DesignSpec 的 get_prototype 读取 \(asset.id)，查看已保存的参考，完成工作稿并在离线验证后发布。",
+                forType: .string)
+            }
+          }
         }
       }
       if !asset.meta.migrationNotes.isEmpty {

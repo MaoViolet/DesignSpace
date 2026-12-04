@@ -58,7 +58,8 @@ extension Library {
   }
 
   public func importReference(
-    capture: String?, localPath: String?, style: Bool, title: String?, extractedRules: String? = nil
+    capture: String?, localPath: String?, style: Bool, title: String?, extractedRules: String? = nil,
+    referenceURL: URL? = nil
   )
     throws -> Asset
   {
@@ -138,7 +139,7 @@ extension Library {
         throw LibraryIssue("目前接受 UTF-8 HTML 或可解码的图片。")
       }
       source = CaptureSource(
-        title: url.deletingPathExtension().lastPathComponent, url: nil, colors: colors,
+        title: url.deletingPathExtension().lastPathComponent, url: referenceURL?.absoluteString, colors: colors,
         fonts: fonts, missing: missing)
     } else {
       throw LibraryIssue("请提供所选本地文件的绝对路径。")

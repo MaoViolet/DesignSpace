@@ -5,6 +5,7 @@ import SwiftUI
 
 struct InspirationFeedView: View {
   let library: Library
+  let openStyle: (Asset) -> Void
   @State private var feed: InspirationFeed?
   @State private var errorMessage: String?
   @State private var syncIssue: String?
@@ -15,7 +16,7 @@ struct InspirationFeedView: View {
   @State private var visibleLimit = 96
   @State private var selected: InspirationWork?
   @FocusState private var searching: Bool
-  private let rowSpacing: CGFloat = 22
+  private let rowSpacing: CGFloat = 20
 
   var body: some View {
     let matches = feed?.filtered(query: query, category: category) ?? []
@@ -34,7 +35,7 @@ struct InspirationFeedView: View {
           filters
         }
       }
-      .padding(.horizontal, 18).padding(.vertical, 6)
+      .padding(.horizontal, 24).padding(.vertical, 9)
 
       if let errorMessage {
         ContentUnavailableView {
@@ -62,7 +63,7 @@ struct InspirationFeedView: View {
       } else {
         GeometryReader { geometry in
           let gap: CGFloat = 18
-          let available = max(1, geometry.size.width - 60)
+          let available = max(1, geometry.size.width - 48)
           let count = min(4, max(1, Int((available + gap) / (200 + gap))))
           let width = (available - gap * CGFloat(count - 1)) / CGFloat(count)
           let columns = distribute(matches.prefix(visibleLimit), count: count, width: width)
@@ -83,7 +84,7 @@ struct InspirationFeedView: View {
               }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.leading, 26).padding(.top, 9).padding(.bottom, 22)
+            .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 22)
             if matches.count > visibleLimit {
               Button("加载更多（已显示 \(visibleLimit) / \(matches.count)）") {
                 visibleLimit += 96
@@ -141,7 +142,9 @@ struct InspirationFeedView: View {
         if !Task.isCancelled { errorMessage = error.localizedDescription }
       }
     }
-    .sheet(item: $selected) { work in InspirationPreview(library: library, work: work) }
+    .sheet(item: $selected) { work in
+      InspirationPreview(library: library, work: work, openStyle: openStyle)
+    }
   }
 
   private var filters: some View {
@@ -152,9 +155,9 @@ struct InspirationFeedView: View {
         } label: {
           Text(option.isEmpty ? "全部" : option)
             .font(.system(size: 13, weight: category == option ? .semibold : .medium))
-            .foregroundStyle(category == option ? .primary : .secondary)
+            .foregroundStyle(category == option ? Color.accentColor : Color.secondary)
             .padding(.horizontal, 12).frame(height: 30)
-            .background(category == option ? Color.primary.opacity(0.065) : .clear, in: .capsule)
+            .background(category == option ? Color.accentColor.opacity(0.12) : .clear, in: .capsule)
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
@@ -213,6 +216,8 @@ private struct InspirationTile: View {
   let work: InspirationWork
   let width: CGFloat
   @State private var hovered = false
+  @State private var player: AVPlayer?
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
   static let captionHeight: CGFloat = 45
 
   static func previewHeight(for work: InspirationWork, width: CGFloat) -> CGFloat {
@@ -221,14 +226,19 @@ private struct InspirationTile: View {
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
-      FeedImage(
-        library: library, url: work.posterURL, remoteURL: work.remotePosterURL, maxPixelSize: 640
-      )
+      ZStack {
+        FeedImage(
+          library: library, url: work.posterURL, remoteURL: work.remotePosterURL, maxPixelSize: 640
+        )
+        if hovered, !reduceMotion, let player {
+          HoverMovie(player: player).allowsHitTesting(false).accessibilityHidden(true)
+        }
+      }
       .frame(width: width, height: Self.previewHeight(for: work, width: width))
-      .clipShape(.rect(cornerRadius: 9))
+      .clipShape(.rect(cornerRadius: 12))
       .overlay {
-        RoundedRectangle(cornerRadius: 9)
-          .strokeBorder(.primary.opacity(hovered ? 0.3 : 0.085))
+        RoundedRectangle(cornerRadius: 12)
+          .strokeBorder(hovered ? Color.accentColor.opacity(0.55) : Color.primary.opacity(0.075))
       }
       VStack(alignment: .leading, spacing: 4) {
         Text(work.title).font(.system(size: 13, weight: .semibold)).lineLimit(1)
@@ -250,15 +260,48 @@ private struct InspirationTile: View {
     .frame(width: width, alignment: .leading)
     .contentShape(.rect)
     .onHover { hovered = $0 }
+    .task(id: hovered && !reduceMotion) {
+      player?.pause()
+      player = nil
+      guard hovered, !reduceMotion, let url = work.videoURL else { return }
+      do { try await Task.sleep(for: .milliseconds(180)) } catch { return }
+      guard !Task.isCancelled else { return }
+      let preview = AVPlayer(url: url)
+      preview.isMuted = true
+      player = preview
+      preview.play()
+    }
+    .onDisappear { player?.pause(); player = nil }
+  }
+}
+
+private struct HoverMovie: NSViewRepresentable {
+  let player: AVPlayer
+
+  final class Surface: NSView {
+    override func makeBackingLayer() -> CALayer { AVPlayerLayer() }
+  }
+
+  func makeNSView(context: Context) -> Surface {
+    let view = Surface()
+    view.wantsLayer = true
+    (view.layer as? AVPlayerLayer)?.videoGravity = .resizeAspectFill
+    return view
+  }
+
+  func updateNSView(_ view: Surface, context: Context) {
+    (view.layer as? AVPlayerLayer)?.player = player
   }
 }
 
 private struct InspirationPreview: View {
   let library: Library
   let work: InspirationWork
+  let openStyle: (Asset) -> Void
   @State private var player: AVPlayer?
   @State private var playbackIssue: String?
   @State private var analysis: DesignAnalysis?
+  @State private var styleSource: URL?
   @State private var analysisIssue = ""
   @Environment(\.dismiss) private var dismiss
 
@@ -312,6 +355,12 @@ private struct InspirationPreview: View {
             analysisIssue = ""
           } catch { analysisIssue = error.localizedDescription }
         }
+        Button("提取风格") {
+          do {
+            styleSource = try library.designAnalysis(for: work).file
+            analysisIssue = ""
+          } catch { analysisIssue = error.localizedDescription }
+        }
         Link(destination: work.sourceURL) { Label("打开原站", systemImage: "arrow.up.right") }
       }
       if !analysisIssue.isEmpty { Text(analysisIssue).font(.caption).foregroundStyle(.secondary) }
@@ -322,6 +371,13 @@ private struct InspirationPreview: View {
       if let analysis {
         DesignAnalysisView(
           library: library, initialSource: analysis, codexArgument: "work=\(work.id)", allowStyleExtraction: true)
+      }
+    }
+    .sheet(isPresented: Binding(get: { styleSource != nil }, set: { if !$0 { styleSource = nil } })) {
+      if let styleSource {
+        ReferenceImportView(
+          library: library, kind: .style, initialFile: styleSource, initialTitle: work.title, referenceURL: work.sourceURL,
+          created: openStyle)
       }
     }
   }

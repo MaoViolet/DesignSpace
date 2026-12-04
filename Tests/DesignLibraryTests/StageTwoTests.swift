@@ -27,8 +27,17 @@ struct StageTwoTests {
         try bridge.finishBrowserRequest(command, session: session, capture: captured, error: nil)
         let id = try await receipt.value
         #expect(id == captured)
-        #expect(try String(contentsOf: client.captureFolder(id).appendingPathComponent("snapshot.html"),
+        let folder = try client.captureFolder(id)
+        #expect(try String(contentsOf: folder.appendingPathComponent("snapshot.html"),
                            encoding: .utf8).contains("B 页"))
+        let prototype = try client.importReference(capture: id, localPath: nil, style: false, title: "复制 B 页")
+        #expect(prototype.meta.sourceURL == tab.url)
+        #expect(try client.publishedPreview(prototype).html["index.html"]?.contains("B 页") == true)
+        let style = try client.importReference(
+          capture: nil, localPath: folder.appendingPathComponent("screenshot.png").path,
+          style: true, title: "B 页设计", referenceURL: URL(string: tab.url))
+        #expect(style.meta.sourceURL == tab.url)
+        #expect(try client.text(style, "DESIGN.md").contains(tab.url))
         return
       }
       try await clock.sleep(for: .milliseconds(20))

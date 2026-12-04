@@ -73,6 +73,8 @@ struct LibraryView: View {
   @State private var showModelSettings = false
   @State private var showScreenshotAnalysis = false
   @State private var showMigration = false
+  @State private var sidebarVisible = true
+  @State private var referenceImport: ReferenceImport?
   @State private var creation: AssetCreation?
   @State private var version: Date?
   @State private var covers: [String: CoverFile] = [:]
@@ -83,76 +85,74 @@ struct LibraryView: View {
 
   var body: some View {
     HStack(spacing: 0) {
-      VStack(alignment: .leading, spacing: 18) {
-        HStack(spacing: 8) {
-          Image(systemName: "square.3.layers.3d")
-            .font(.system(size: 16, weight: .medium)).accessibilityHidden(true)
-          Text("DesignSpec").font(.system(size: 16, weight: .semibold))
-        }.padding(.horizontal, 9)
-        ScrollView {
-          VStack(alignment: .leading, spacing: 17) {
-            sidebarGroup("素材", "square.grid.2x2") {
-              sidebarItem("灵感库", "lightbulb", .feed)
-              sidebarItem("风格库", "swatchpalette", .assets(.styles))
-              sidebarItem("元素库", "square.3.layers.3d", .assets(.elements))
-              sidebarItem("Skill 库", "books.vertical", .directory(.skills))
-              sidebarItem("工具库", "wrench.and.screwdriver", .directory(.tools))
-              sidebarItem("站点参考", "bookmark", .assets(.inspirations))
+      if sidebarVisible {
+        VStack(alignment: .leading, spacing: 10) {
+          HStack(spacing: 6) {
+            Image(systemName: "square.3.layers.3d")
+              .font(.system(size: 17, weight: .semibold)).frame(width: 22).foregroundStyle(Color.accentColor)
+              .accessibilityHidden(true)
+            Text("DesignSpec").font(.system(size: 16, weight: .semibold)).fixedSize()
+            Spacer(minLength: 2)
+            sidebarToggle
+          }.padding(.horizontal, 7).frame(height: 31)
+          ScrollView {
+            VStack(alignment: .leading, spacing: 11) {
+              sidebarGroup("素材", "square.grid.2x2") {
+                sidebarItem("灵感库", "lightbulb", .feed)
+                sidebarItem("风格库", "swatchpalette", .assets(.styles))
+                sidebarItem("元素库", "square.3.layers.3d", .assets(.elements))
+                sidebarItem("Skill 库", "books.vertical", .directory(.skills))
+                sidebarItem("工具库", "wrench.and.screwdriver", .directory(.tools))
+                sidebarItem("站点参考", "bookmark", .assets(.inspirations))
+              }
+              sidebarGroup("风格", "swatchpalette") {
+                Button { referenceImport = .style } label: { sidebarLabel("提取风格", "eyedropper") }
+                sidebarItem("我的风格", "folder", .personalStyles)
+              }
+              sidebarGroup("设计", "rectangle.on.rectangle") {
+                creationButton("新建设计", kind: .prototypes)
+                Button { referenceImport = .prototype } label: { sidebarLabel("复刻页面", "document.on.document") }
+                sidebarItem("我的设计", "folder", .assets(.prototypes))
+              }
+              sidebarGroup("文档", "doc.text") {
+                creationButton("新建文档", kind: .docs)
+                sidebarItem("模板管理", "doc.on.doc", .assets(.templates))
+                sidebarItem("我的文档", "doc.text", .assets(.docs))
+              }
             }
-            sidebarGroup("风格", "swatchpalette") {
-              sidebarItem("我的风格", "folder", .personalStyles)
+          }
+          .scrollIndicators(.never)
+          VStack(alignment: .leading, spacing: 3) {
+            Divider().padding(.bottom, 4)
+            Button {
+              showConnection = true
+            } label: {
+              sidebarLabel("连接 Codex", "link")
             }
-            sidebarGroup("设计", "rectangle.on.rectangle") {
-              creationButton("新建设计", kind: .prototypes)
-              sidebarItem("我的设计", "folder", .assets(.prototypes))
+            Menu {
+              Button("模型设置", systemImage: "slider.horizontal.3") { showModelSettings = true }
+              Button("解读截图", systemImage: "photo.badge.magnifyingglass") { showScreenshotAnalysis = true }
+              Divider()
+              Button("迁移旧资料库", systemImage: "square.and.arrow.down") { showMigration = true }
+              Button("打开资产目录", systemImage: "folder") { NSWorkspace.shared.open(library.root) }
+            } label: {
+              sidebarLabel("设置与工具", "gearshape")
             }
-            sidebarGroup("文档", "doc.text") {
-              creationButton("新建文档", kind: .docs)
-              sidebarItem("模板管理", "doc.on.doc", .assets(.templates))
-              sidebarItem("我的文档", "doc.text", .assets(.docs))
-            }
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).padding(.leading, 6)
           }
         }
-        .scrollIndicators(.hidden)
-        Spacer()
-        VStack(alignment: .leading, spacing: 5) {
-          Divider().padding(.bottom, 7)
-          Button {
-            showConnection = true
-          } label: {
-            sidebarLabel("连接 Codex", "link")
-          }
-          Button {
-            showScreenshotAnalysis = true
-          } label: {
-            sidebarLabel("解读截图", "photo.badge.magnifyingglass")
-          }
-          Button {
-            showModelSettings = true
-          } label: {
-            sidebarLabel("模型设置", "slider.horizontal.3")
-          }
-          Button {
-            showMigration = true
-          } label: {
-            sidebarLabel("迁移旧资料库", "square.and.arrow.down")
-          }
-          Button {
-            NSWorkspace.shared.open(library.root)
-          } label: {
-            sidebarLabel("打开资产目录", "folder")
-          }
-          .help(library.root.path)
-        }
+        .buttonStyle(.plain)
+        .padding(.top, 36).padding(.bottom, 10).padding(.horizontal, 8).frame(width: 190)
+        .background(
+          scheme == .light ? Color(red: 0.958, green: 0.965, blue: 0.977) : Color(white: 0.115))
+        Divider()
       }
-      .buttonStyle(.plain)
-      .padding(.top, 43).padding(.bottom, 12).padding(.horizontal, 9).frame(width: 182)
-      .background(
-        scheme == .light ? Color(red: 0.96, green: 0.956, blue: 0.945) : Color(white: 0.115))
-      Divider()
       VStack(alignment: .leading, spacing: 0) {
+        if !sidebarVisible {
+          sidebarToggle.padding(.leading, 20).padding(.top, 34).padding(.bottom, 3)
+        }
         if page == .feed {
-          InspirationFeedView(library: library)
+          InspirationFeedView(library: library) { asset in select(.personalStyles, id: asset.id) }
         } else if case .directory(let kind) = page {
           ResourceDirectoryView(library: library, kind: kind).id(kind)
         } else if let selected {
@@ -226,6 +226,12 @@ struct LibraryView: View {
     .sheet(isPresented: $showModelSettings) { ModelSettingsView() }
     .sheet(isPresented: $showScreenshotAnalysis) { DesignAnalysisView(library: library) }
     .sheet(isPresented: $showMigration, onDismiss: reload) { MigrationView(library: library) }
+    .sheet(item: $referenceImport) { kind in
+      ReferenceImportView(library: library, kind: kind) { asset in
+        if kind == .style { select(.personalStyles, id: asset.id) }
+        else { navigate(to: .prototypes, id: asset.id) }
+      }
+    }
     .sheet(item: $creation) { request in
       CreateAssetView(
         library: library, document: request.collection == .docs,
@@ -368,13 +374,24 @@ struct LibraryView: View {
     }
   }
 
+  private var sidebarToggle: some View {
+    Button {
+      sidebarVisible.toggle()
+    } label: {
+      Image(systemName: "sidebar.left").frame(width: 25, height: 25).contentShape(.rect)
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel(sidebarVisible ? "隐藏侧栏" : "显示侧栏")
+    .help(sidebarVisible ? "隐藏侧栏" : "显示侧栏")
+  }
+
   private func sidebarGroup<Content: View>(
     _ title: String, _ symbol: String, @ViewBuilder items: () -> Content
   ) -> some View {
-    VStack(alignment: .leading, spacing: 2) {
+    VStack(alignment: .leading, spacing: 1) {
       Label(title, systemImage: symbol)
         .font(.system(size: 13, weight: .semibold))
-        .padding(.leading, 7).padding(.bottom, 4)
+        .padding(.leading, 9).padding(.bottom, 4)
       items()
     }
   }
@@ -386,8 +403,9 @@ struct LibraryView: View {
       select(destination)
     } label: {
       sidebarLabel(title, symbol)
+        .foregroundStyle(page == destination ? Color.accentColor : Color.primary)
         .background(
-          page == destination ? Color.primary.opacity(0.075) : .clear,
+          page == destination ? Color.accentColor.opacity(0.11) : .clear,
           in: .rect(cornerRadius: 7))
     }.accessibilityAddTraits(page == destination ? .isSelected : [])
   }
@@ -405,8 +423,8 @@ struct LibraryView: View {
     HStack(spacing: 10) {
       Image(systemName: symbol).frame(width: 18)
       Text(title)
-    }.font(.system(size: 13)).padding(.horizontal, 11).frame(
-      maxWidth: .infinity, minHeight: 32, alignment: .leading
+    }.font(.system(size: 13)).padding(.horizontal, 10).frame(
+      maxWidth: .infinity, minHeight: 26, alignment: .leading
     )
     .contentShape(.rect)
   }
