@@ -70,6 +70,8 @@ struct LibraryView: View {
   @State private var errorText = ""
   @State private var catalogWarning = ""
   @State private var showConnection = false
+  @State private var showModelSettings = false
+  @State private var showScreenshotAnalysis = false
   @State private var showMigration = false
   @State private var creation: AssetCreation?
   @State private var version: Date?
@@ -119,6 +121,16 @@ struct LibraryView: View {
             showConnection = true
           } label: {
             sidebarLabel("连接 Codex", "link")
+          }
+          Button {
+            showScreenshotAnalysis = true
+          } label: {
+            sidebarLabel("解读截图", "photo.badge.magnifyingglass")
+          }
+          Button {
+            showModelSettings = true
+          } label: {
+            sidebarLabel("模型设置", "slider.horizontal.3")
           }
           Button {
             showMigration = true
@@ -211,6 +223,8 @@ struct LibraryView: View {
     .ignoresSafeArea(.container, edges: .top)
     .frame(minWidth: 780, minHeight: 470)
     .sheet(isPresented: $showConnection) { ConnectionView(library: library) }
+    .sheet(isPresented: $showModelSettings) { ModelSettingsView() }
+    .sheet(isPresented: $showScreenshotAnalysis) { DesignAnalysisView(library: library) }
     .sheet(isPresented: $showMigration, onDismiss: reload) { MigrationView(library: library) }
     .sheet(item: $creation) { request in
       CreateAssetView(

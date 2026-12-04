@@ -57,7 +57,9 @@ extension Library {
     return id
   }
 
-  public func importReference(capture: String?, localPath: String?, style: Bool, title: String?)
+  public func importReference(
+    capture: String?, localPath: String?, style: Bool, title: String?, extractedRules: String? = nil
+  )
     throws -> Asset
   {
     let fm = FileManager.default
@@ -180,7 +182,8 @@ extension Library {
           + (meta.palette ?? []).joined(separator: " · ") + "\n\n## 字体\n"
           + (source.fonts.isEmpty ? "请对照原始参考确认字体。" : source.fonts.joined(separator: "\n"))
           + "\n\n完整布局见 source/ 中的原始参考。\n"
-        try rules.write(
+        let design = extractedRules.map { rules + "\n## 布局与组件规范\n\n" + $0 + "\n" } ?? rules
+        try design.write(
           to: dir.appendingPathComponent("DESIGN.md"), atomically: true, encoding: .utf8)
         let preview: String
         if let image, let mime = imageType.preferredMIMEType {
@@ -205,6 +208,17 @@ extension Library {
         try html.write(
           to: dir.appendingPathComponent("draft/index.html"), atomically: true, encoding: .utf8)
       }
+    }
+  }
+
+  func validateModelHTML(_ html: String) throws {
+    let document = html.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    guard document.hasPrefix("<!doctype html>"), document.contains("<html"),
+      document.contains("<body"), document.hasSuffix("</html>")
+    else { throw LibraryIssue("模型没有返回完整的单文件 HTML。请重试或缩小生成范围。") }
+    let missing = externalReferences(in: html)
+    guard missing.isEmpty else {
+      throw LibraryIssue("模型返回的 HTML 含外部资源：\(missing.prefix(3).joined(separator: "、"))")
     }
   }
 

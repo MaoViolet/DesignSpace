@@ -64,7 +64,8 @@ def verify(binary, root):
             assert init["serverInfo"]["name"] == "designspec"
             send("notifications/initialized", {}, True)
             catalog = {item["name"]: item for item in send("tools/list", {})["tools"]}
-            assert len(catalog) == 26
+            assert len(catalog) == 27
+            assert catalog["analyze_design"]["annotations"]["readOnlyHint"]
             for name in ("list_inspirations", "get_inspiration"):
                 hints = catalog[name]["annotations"]
                 assert not hints["readOnlyHint"] and hints["openWorldHint"] and not hints["destructiveHint"]
@@ -217,6 +218,8 @@ def verify(binary, root):
             sha = info(tool("get_prototype",args))["draft_sha256"]
             tool("publish_prototype",dict(args,digest=sha,checks="结构测试"))
             assert len(info(tool("get_prototype",args))["published_pages"]) == 2
+            visual = info(tool("analyze_design", dict(args, page=other.name)))
+            assert visual["kind"] == "html" and Path(visual["path"]).name == other.name
             doc = info(tool("create_doc", dict(args, scope="页面需求")))
             assert Path(doc["template_path"]).is_file()
             Path(doc["doc_path"]).write_text("# 范围\n\n支持查看列表。")
@@ -227,6 +230,13 @@ def verify(binary, root):
             assert recovered["doc_path"] == doc["doc_path"] and "prototype_issue" in recovered
             image = root / "mark.png"
             image.write_bytes(base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR4nGNQqfMnCTGMahjVMHw1AAD1oPEBvP3S8AAAAABJRU5ErkJggg=="))
+            analysis = send("tools/call", {"name": "analyze_design", "arguments": {"file": str(image)}})
+            meta, picture = analysis["content"]
+            assert info(meta["text"])["kind"] == "image"
+            assert picture["type"] == "image" and picture["mimeType"] == "image/png"
+            assert base64.b64decode(picture["data"]).startswith(b"\x89PNG\r\n\x1a\n")
+            tool("analyze_design", {"style": "figma", "file": str(image)}, error=True)
+            tool("analyze_design", {"file": str(image), "page": "home"}, error=True)
             image_card = info(tool("extract_style", {"file": str(image), "title": "绿色参考"}))
             assert image_card["palette"] == "#247E4F"
             image_draft = info(tool("import_prototype", {"file": str(image)}))
@@ -268,7 +278,7 @@ def verify(binary, root):
             cover.parent.mkdir(exist_ok=True)
             cover.write_bytes(image.read_bytes())
             assert info(tool("get_inspiration", args))["posterURL"] == cover.resolve().as_uri()
-            print("Passed: MCP handshake, 26 tools, personal templates, style collection and mixing, shared resource catalogs, multipage publishing, local imports and native browser saves.")
+            print("Passed: MCP handshake, 27 tools, image analysis material, personal templates, style collection and mixing, shared resource catalogs, multipage publishing, local imports and native browser saves.")
         finally:
             server.stdin.close()
             try:

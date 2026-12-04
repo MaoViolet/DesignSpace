@@ -6,6 +6,7 @@ struct OfflinePreview: NSViewRepresentable {
   let html: String
   var linkedPages: [String: String] = [:]
   var feedback: PrototypePreviewSession?
+  var allowsSnapshotScripts = false
   var onSnapshot: ((NSImage) -> Void)?
   final class Coordinator: NSObject, WKNavigationDelegate, WKURLSchemeHandler, WKScriptMessageHandler {
     var source: String?
@@ -97,7 +98,7 @@ struct OfflinePreview: NSViewRepresentable {
   func makeCoordinator() -> Coordinator { Coordinator() }
   func makeNSView(context: Context) -> WKWebView {
     let config = WKWebViewConfiguration()
-    config.defaultWebpagePreferences.allowsContentJavaScript = onSnapshot == nil
+    config.defaultWebpagePreferences.allowsContentJavaScript = onSnapshot == nil || allowsSnapshotScripts
     config.websiteDataStore = .nonPersistent()
     config.setURLSchemeHandler(context.coordinator, forURLScheme: "designspec-page")
     if feedback != nil {

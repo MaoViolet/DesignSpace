@@ -258,6 +258,8 @@ private struct InspirationPreview: View {
   let work: InspirationWork
   @State private var player: AVPlayer?
   @State private var playbackIssue: String?
+  @State private var analysis: DesignAnalysis?
+  @State private var analysisIssue = ""
   @Environment(\.dismiss) private var dismiss
 
   var body: some View {
@@ -304,11 +306,24 @@ private struct InspirationPreview: View {
           Text(playbackIssue).font(.caption).foregroundStyle(.secondary)
         }
         Spacer()
+        Button("解读作品") {
+          do {
+            analysis = try library.designAnalysis(for: work)
+            analysisIssue = ""
+          } catch { analysisIssue = error.localizedDescription }
+        }
         Link(destination: work.sourceURL) { Label("打开原站", systemImage: "arrow.up.right") }
       }
+      if !analysisIssue.isEmpty { Text(analysisIssue).font(.caption).foregroundStyle(.secondary) }
     }
     .padding(20).frame(minWidth: 540, idealWidth: 740, minHeight: 370, idealHeight: 530)
     .onDisappear { player?.pause() }
+    .sheet(isPresented: Binding(get: { analysis != nil }, set: { if !$0 { analysis = nil } })) {
+      if let analysis {
+        DesignAnalysisView(
+          library: library, initialSource: analysis, codexArgument: "work=\(work.id)", allowStyleExtraction: true)
+      }
+    }
   }
 }
 

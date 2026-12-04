@@ -33,6 +33,9 @@ do {
   }
   await server.withMethodHandler(CallTool.self) { request in
     do {
+      if request.name == "analyze_design" {
+        return .init(content: try service.analyze(request.arguments ?? [:]))
+      }
       let output = try await service.run(request.name, request.arguments ?? [:])
       return .init(content: [.text(text: output, annotations: nil, _meta: nil)])
     } catch {

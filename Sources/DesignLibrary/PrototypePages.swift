@@ -93,6 +93,48 @@ extension Library {
     return try pageDigest(pages, contents)
   }
 
+  public func prototypeWorkingHTML(_ prototype: Asset, page: PrototypePage) throws -> String? {
+    let draft = try file(prototype, "draft/" + page.filename)
+    if FileManager.default.fileExists(atPath: draft.path) {
+      return try String(contentsOf: requiredFile(prototype, "draft/" + page.filename), encoding: .utf8)
+    }
+    if FileManager.default.fileExists(atPath: try file(prototype, page.filename).path) {
+      return try String(contentsOf: requiredFile(prototype, page.filename), encoding: .utf8)
+    }
+    return nil
+  }
+
+  public func saveModelRevision(
+    _ prototype: Asset, page: PrototypePage, original: String, html: String
+  ) throws {
+    try validateModelHTML(html)
+    try locked {
+      let pages = try pages(prototype, draft: true)
+      guard pages.contains(page), try prototypeWorkingHTML(prototype, page: page) == original else {
+        throw LibraryIssue("工作稿在模型生成期间已变更。请重新读取后修改。")
+      }
+      for other in pages where other != page {
+        let draft = try file(prototype, "draft/" + other.filename)
+        if !FileManager.default.fileExists(atPath: draft.path),
+          let existing = try prototypeWorkingHTML(prototype, page: other)
+        {
+          try existing.write(to: draft, atomically: true, encoding: .utf8)
+        }
+      }
+      try html.write(to: file(prototype, "draft/" + page.filename), atomically: true, encoding: .utf8)
+    }
+  }
+
+  public func prototypeDraftPreview(_ prototype: Asset) throws -> (html: [String: String], digest: String) {
+    try locked {
+      guard let digest = try draftDigest(prototype) else { throw LibraryIssue("工作稿尚未写齐。") }
+      let pages = try pages(prototype, draft: true)
+      return (try Dictionary(uniqueKeysWithValues: pages.map { page in
+        (page.filename, try text(prototype, "draft/" + page.filename))
+      }), digest)
+    }
+  }
+
   public func publishedPreview(_ prototype: Asset) throws -> (
     html: [String: String], checks: String?
   ) {

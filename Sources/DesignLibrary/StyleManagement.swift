@@ -223,6 +223,9 @@ extension Library {
           throw LibraryIssue("名称、slug、平台和色板由卡片管理。请保留这些字段，修改规范正文或其他字段。")
         }
         updated = design
+      } else if let existing = try StyleFrontMatter(current) {
+        let header = current.components(separatedBy: "\n").dropLast(existing.body.count - 1)
+        updated = header.joined(separator: "\n") + "\n\n" + design
       } else {
         updated = try personalStyleHeader(design, meta: style.meta)
       }

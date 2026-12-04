@@ -311,7 +311,7 @@ public struct Library: Sendable {
 
   public func createPrototype(
     requirement: String, style: Asset, title: String? = nil, mix: String? = nil,
-    platform: String? = nil, references: [URL] = []
+    platform: String? = nil, references: [URL] = [], generatedHTML: String? = nil
   ) throws -> Asset {
     let brief = requirement.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !brief.isEmpty else { throw LibraryIssue("请输入页面需求。") }
@@ -329,10 +329,18 @@ public struct Library: Sendable {
     meta.references = references.enumerated().map {
       "references/\($0.offset)-" + $0.element.lastPathComponent
     }
-    return try create(.prototypes, meta, references: references)
+    return try create(.prototypes, meta, references: references) { dir in
+      if let generatedHTML {
+        try validateModelHTML(generatedHTML)
+        try generatedHTML.write(
+          to: dir.appendingPathComponent("draft/index.html"), atomically: true, encoding: .utf8)
+      }
+    }
   }
 
-  public func createDocument(template: Asset, prototype: Asset?, scope: String?) throws -> Asset {
+  public func createDocument(
+    template: Asset, prototype: Asset?, scope: String?, markdown: String? = nil
+  ) throws -> Asset {
     _ = try requiredFile(template, "template.md")
     let title =
       prototype.map { $0.meta.name + " · " + template.meta.name }
@@ -341,7 +349,14 @@ public struct Library: Sendable {
     meta.template = template.id
     meta.prototype = prototype?.id
     meta.requirement = scope
-    return try create(.docs, meta)
+    return try create(.docs, meta) { dir in
+      if let markdown {
+        guard !markdown.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+          throw LibraryIssue("模型没有生成可保存的需求文档。")
+        }
+        try markdown.write(to: dir.appendingPathComponent("doc.md"), atomically: true, encoding: .utf8)
+      }
+    }
   }
 
   public func createTemplate(from document: Asset, title: String, markdown: String) throws -> Asset {

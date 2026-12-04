@@ -19,6 +19,17 @@ struct AssetDetail: View {
   @State private var issue = ""
   @State private var checks: String?
   @State private var copiedTemplateRequest = false
+  @State private var modelAction: ModelAssetAction?
+  @State private var analysis: AnalysisRequest?
+  @State private var showDraft = false
+  @State private var hasDraft = false
+  @State private var publishedPages: [PrototypePage] = []
+
+  private struct AnalysisRequest: Identifiable {
+    let id = UUID()
+    let source: DesignAnalysis
+    let argument: String
+  }
   private var filename: String {
     switch asset.collection {
     case .styles: showText ? "DESIGN.md" : "preview.html"
@@ -67,6 +78,14 @@ struct AssetDetail: View {
         }
         .labelsHidden().pickerStyle(.segmented).fixedSize()
       }
+      if asset.collection == .styles {
+        HStack {
+          Button("解读设计") { analyze(page: nil) }
+          if asset.meta.isBuiltIn != true {
+            Button("用模型精修") { modelAction = .refine }
+          }
+        }
+      }
       if asset.collection == .inspirations, let url = URL(string: asset.meta.sourceURL ?? ""),
         ["https", "http"].contains(url.scheme)
       {
@@ -84,6 +103,8 @@ struct AssetDetail: View {
               "请从 DesignSpec 文档 \(asset.id) 提取章节、填写要求和可复用的表格结构，并用 create_template 保存个人模板。",
               forType: .string)
           }.disabled(!issue.isEmpty || content.isEmpty)
+          Button("用模型提取模板") { modelAction = .template }
+            .disabled(!issue.isEmpty || content.isEmpty)
         }
       }
       if asset.collection == .templates {
@@ -94,6 +115,23 @@ struct AssetDetail: View {
           DisclosureGroup("查看交互验证记录") { Text(checks).font(.callout).textSelection(.enabled) }
         } else {
           Text("尚无交互验证记录").font(.caption).foregroundStyle(.secondary)
+        }
+      }
+      if asset.collection == .prototypes {
+        HStack {
+          if !publishedPages.isEmpty {
+            Menu("解读页面") {
+              ForEach(publishedPages, id: \.id) { page in
+                Button(page.title) { analyze(page: page.id) }
+              }
+            }.fixedSize()
+          }
+          if hasDraft || !publishedPages.isEmpty {
+            Button("用模型修改") { modelAction = .revise }
+          }
+          if hasDraft {
+            Button("预览工作稿") { showDraft = true }
+          }
         }
       }
       if !asset.meta.migrationNotes.isEmpty {
@@ -142,11 +180,30 @@ struct AssetDetail: View {
     .sheet(isPresented: $bind) {
       PrototypeBindingView(library: library, document: asset, reportError: reportError)
     }
+    .sheet(item: $analysis) { item in
+      DesignAnalysisView(library: library, initialSource: item.source, codexArgument: item.argument)
+    }
+    .sheet(item: $modelAction) { action in
+      ModelAssetView(library: library, asset: asset, action: action, saved: read)
+    }
+    .sheet(isPresented: $showDraft) {
+      PrototypeDraftView(library: library, asset: asset, published: read)
+    }
+  }
+
+  private func analyze(page: String?) {
+    do {
+      let source = try library.designAnalysis(for: asset, page: page)
+      let argument = page.map { "prototype=\(asset.id), page=\($0)" } ?? "style=\(asset.id)"
+      analysis = AnalysisRequest(source: source, argument: argument)
+    } catch { reportError(error.localizedDescription) }
   }
 
   private func read() {
     do {
       if asset.collection == .prototypes {
+        hasDraft = (try? library.draftDigest(asset)) != nil
+        publishedPages = try library.pages(asset)
         let preview = try library.publishedPreview(asset)
         checks = preview.checks
         linkedPages = preview.html
@@ -161,7 +218,7 @@ struct AssetDetail: View {
         issue =
           asset.collection == .prototypes
           ? ((asset.meta.missingResources ?? []).isEmpty
-            ? "等待生成并发布原型。可在 Codex 中按 ID 继续：\(asset.id)"
+            ? (hasDraft ? "已有工作稿，检查交互后即可发布。" : "等待生成并发布原型。可在 Codex 中按 ID 继续：\(asset.id)")
             : "待补资源：" + (asset.meta.missingResources ?? []).joined(separator: "、") + "。原型 ID："
               + asset.id)
           : asset.collection == .docs ? "等待写入需求文档。可在 Codex 中按 ID 继续：\(asset.id)" : "当前资产没有此预览。"

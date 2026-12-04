@@ -60,9 +60,15 @@ App 左下角选择「连接 Codex」，可一键登记或复制配置。在当�
 
 风格、元素、站点参考、模板、多页原型和 Markdown 文档均在本地复制。导入后的关联使用旧库来源和标识匹配。缺少关联时，报告保留候选的源标识，补导缺项后会自动接回。可在 App 正常浏览已迁入的资产，也可用已有的 Codex 工具查回原型和关联文档。
 
+## 解读设计和自带模型
+
+从侧栏「解读截图」、风格卡的「解读设计」、已发布原型的「解读页面」或灵感作品的「解读作品」进入。选择「复制解读任务给 Codex」后，把任务发到 Codex。MCP 的 `analyze_design` 对本地截图和已缓存封面返回实际图片，对 HTML 返回需要离线渲染的页面路径。
+
+在「模型设置」填写 OpenAI 兼容的完整 `/chat/completions` 地址和模型 ID。解读截图需要支持图片的模型。API Key 由系统钥匙串保存，发起模型操作时会显示接收所选材料的主机。新建原型、修改原型、提取或精修风格、生成文档和提取模板都可使用该模型。模型生成的原型保存在工作稿中，进入「预览工作稿」验证交互后发布。
+
 ## MCP 工具
 
-共 26 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `publish_prototype`、`list_comments`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style` 和 `create_template`。各项实测进度见[开发任务](docs/tickets.md)。
+共 27 项。13 项兼容工具覆盖原型创建、读取、检索、修订和加页，文档创建、读取和检索，风格与元素的读取和检索，以及灵感读取。另有 `analyze_design`、`publish_prototype`、`list_comments`、`list_inspirations`、`list_capture_tabs`、`capture_webpage`、`extract_style`、`import_prototype`，以及 `search_catalog`、`set_style_favorite`、`save_style`、`refine_style`、`trash_style` 和 `create_template`。各项实测进度见[开发任务](docs/tickets.md)。
 
 ## 验证
 
