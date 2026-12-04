@@ -39,22 +39,22 @@ extension CollectionKind {
 private enum LibraryPage: Equatable {
   case feed
   case directory(ResourceDirectoryKind)
+  case newPrototype
   case personalStyles
   case assets(CollectionKind)
 
   var collection: CollectionKind? {
     switch self {
-    case .feed, .directory: nil
+    case .feed, .directory, .newPrototype: nil
     case .personalStyles: .styles
     case .assets(let kind): kind
     }
   }
 }
 
-private struct AssetCreation: Identifiable {
-  let collection: CollectionKind
+private struct DocumentCreation: Identifiable {
   var template: String?
-  var id: CollectionKind { collection }
+  let id = UUID()
 }
 
 struct LibraryView: View {
@@ -75,7 +75,8 @@ struct LibraryView: View {
   @State private var showMigration = false
   @State private var sidebarVisible = true
   @State private var referenceImport: ReferenceImport?
-  @State private var creation: AssetCreation?
+  @State private var creation: DocumentCreation?
+  @State private var creatingPrototype = false
   @State private var version: Date?
   @State private var covers: [String: CoverFile] = [:]
   @FocusState private var searching: Bool
@@ -110,12 +111,17 @@ struct LibraryView: View {
                 sidebarItem("我的风格", "folder", .personalStyles)
               }
               sidebarGroup("设计", "rectangle.on.rectangle") {
-                creationButton("新建设计", kind: .prototypes)
+                sidebarItem("新建设计", "square.and.pencil", .newPrototype)
                 Button { referenceImport = .prototype } label: { sidebarLabel("复刻页面", "document.on.document") }
                 sidebarItem("我的设计", "folder", .assets(.prototypes))
               }
               sidebarGroup("文档", "doc.text") {
-                creationButton("新建文档", kind: .docs)
+                Button {
+                  navigate(to: .docs)
+                  creation = DocumentCreation()
+                } label: {
+                  sidebarLabel("新建文档", "square.and.pencil")
+                }
                 sidebarItem("模板管理", "doc.on.doc", .assets(.templates))
                 sidebarItem("我的文档", "doc.text", .assets(.docs))
               }
@@ -145,6 +151,7 @@ struct LibraryView: View {
         .padding(.top, 36).padding(.bottom, 10).padding(.horizontal, 8).frame(width: 190)
         .background(
           scheme == .light ? Color(red: 0.958, green: 0.965, blue: 0.977) : Color(white: 0.115))
+        .disabled(creatingPrototype)
         Divider()
       }
       VStack(alignment: .leading, spacing: 0) {
@@ -153,6 +160,10 @@ struct LibraryView: View {
         }
         if page == .feed {
           InspirationFeedView(library: library) { asset in select(.personalStyles, id: asset.id) }
+        } else if page == .newPrototype {
+          CreatePrototypeView(library: library, saving: $creatingPrototype) { asset in
+            navigate(to: .prototypes, id: asset.id)
+          }
         } else if case .directory(let kind) = page {
           ResourceDirectoryView(library: library, kind: kind).id(kind)
         } else if let selected {
@@ -169,7 +180,7 @@ struct LibraryView: View {
             openPrototype: { navigate(to: .prototypes, id: $0) },
             openStyle: { select(.personalStyles, id: $0) },
             useTemplate: { id in
-              creation = AssetCreation(collection: .docs, template: id)
+              creation = DocumentCreation(template: id)
             },
             isFavorite: favorites.contains(selected.id),
             toggleFavorite: { toggleFavorite(selected) }, reportError: { errorText = $0 }
@@ -233,11 +244,8 @@ struct LibraryView: View {
       }
     }
     .sheet(item: $creation) { request in
-      CreateAssetView(
-        library: library, document: request.collection == .docs,
-        preferredTemplate: request.template
-      ) { asset in
-        navigate(to: asset.collection, id: asset.id)
+      CreateDocumentView(library: library, preferredTemplate: request.template) { asset in
+        navigate(to: .docs, id: asset.id)
       }
     }
     .onAppear { reload() }
@@ -262,7 +270,8 @@ struct LibraryView: View {
           gallerySearch
           if collection == .prototypes || collection == .docs {
             Button(collection == .docs ? "新建文档" : "新建原型", systemImage: "plus") {
-              creation = AssetCreation(collection: collection)
+              if collection == .prototypes { select(.newPrototype) }
+              else { creation = DocumentCreation() }
             }.controlSize(.regular)
           }
         }
@@ -367,6 +376,7 @@ struct LibraryView: View {
   private var pageTitle: String {
     switch page {
     case .feed: "灵感库"
+    case .newPrototype: "新建设计"
     case .directory(let kind): kind == .skills ? "Skill 库" : "工具库"
     case .personalStyles: "我的风格"
     case .assets(.inspirations): "站点参考"
@@ -408,15 +418,6 @@ struct LibraryView: View {
           page == destination ? Color.accentColor.opacity(0.11) : .clear,
           in: .rect(cornerRadius: 7))
     }.accessibilityAddTraits(page == destination ? .isSelected : [])
-  }
-
-  private func creationButton(_ title: String, kind: CollectionKind) -> some View {
-    Button {
-      navigate(to: kind)
-      creation = AssetCreation(collection: kind)
-    } label: {
-      sidebarLabel(title, "square.and.pencil")
-    }
   }
 
   private func sidebarLabel(_ title: String, _ symbol: String) -> some View {
